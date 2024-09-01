@@ -48,9 +48,9 @@ public class ShowSession implements ProgramOrder {
         // mirar que la sesion no sea la activa o si no poner un * al lado del nombres
 
         if (session.equals(SessionManager.getActiveSession())) {
-            System.out.print(id + "* -> PLayers: " + players + " | Map: " + mapPath);
+            System.out.print(id + "* -> Players: " + players + " | Map: " + mapPath);
         } else {
-            System.out.print(id + " -> PLayers: " + players + " | Map: " + mapPath);
+            System.out.print(id + " -> Players: " + players + " | Map: " + mapPath);
         }
 
         if (seed == null) {
