@@ -12,6 +12,7 @@ public interface Field {
      * Displays the signature or representation of the field. This method is used to print
      * the field's visual representation to the console or graphical interface, indicating
      * its type or status.
+     * @return the signature to show to the user acoording to the state of the game.
      */
     String signatureDisplay();
 

@@ -4,7 +4,6 @@ import campuschaos.gameboard.field.Field;
 import campuschaos.program.session.Session;
 import campuschaos.program.session.SessionManager;
 
-import java.util.Arrays;
 
 /**
  * The {@code Show} class implements the {@code GameOrder} interface to handle the

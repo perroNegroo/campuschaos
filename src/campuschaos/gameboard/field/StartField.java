@@ -37,7 +37,7 @@ public class StartField implements Field {
             return String.valueOf(figureOnTheField.getFigureId().charAt(1));
         }
         if (playerOnTheField != null && playerOnTheField != currentplayer) {
-            System.out.print(playerOnTheField.getPlayerId().toUpperCase());
+            //System.out.print(playerOnTheField.getPlayerId().toUpperCase());
         }
         return playerOnTheField.getPlayerId().toUpperCase();
 
