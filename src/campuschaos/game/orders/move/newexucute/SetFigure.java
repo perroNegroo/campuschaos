@@ -47,7 +47,7 @@ public final class SetFigure {
             SessionManager.getActiveSession().getGame().getTurn().setDidSomeoneWin(true);
 
             String currentPlayerId  = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
-            System.out.println("player " + currentPlayerId + " has won!");
+            System.out.println("Player " + currentPlayerId + " has won!");
         }
     }
 
