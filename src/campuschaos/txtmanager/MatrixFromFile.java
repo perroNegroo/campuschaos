@@ -25,7 +25,7 @@ public final class MatrixFromFile {
      * @return 2D {@code String} array representing the matrix, or {@code null} if an error occurs
      */
     public static String[][] matrixGenerator(String adresse) {
-        
+
         try {
 
             Path path = Paths.get(adresse);
@@ -47,16 +47,6 @@ public final class MatrixFromFile {
                     fillCell.accept(i, j);
                 }
             }
-            /*
-
-            for (int i = 0; i < rows; i++) {
-                for (int j = 0; j < columns; j++) {
-                    System.out.print(matrix[i][j]);
-                }
-                System.out.println();
-            }
-
-             */
             return matrix;
 
         } catch (IOException e) {
