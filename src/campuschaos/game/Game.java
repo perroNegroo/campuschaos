@@ -71,7 +71,7 @@ public class Game {
     public void gameLoop() {
         if (isThereWinner() && turn.isTurnCompleted()) {
             increaseCurrentPlayerIndex();
-            System.out.println("It’s player " + playersId[currentPlayerIndex % players.size()].toUpperCase() + "'s turn.");
+            System.out.println("It's player " + playersId[currentPlayerIndex % players.size()].toUpperCase() + "'s turn.");
             turn.turnReset();
         }
     }
