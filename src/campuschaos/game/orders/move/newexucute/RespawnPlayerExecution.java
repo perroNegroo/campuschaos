@@ -34,8 +34,6 @@ public final class RespawnPlayerExecution {
             String playerOnTheCell = ((PathField) newCell).getPlayerOnTheField().getPlayerId().toUpperCase();
             System.out.println("Player " + currentPlayerId + " has hit Player " + playerOnTheCell + ".");
 
-            System.out.println("player on the cell: " + ((PathField) newCell).getPlayerOnTheField().getPlayerId());
-            System.out.println("figures: " + ((PathField) newCell).getPlayerOnTheField().getFigures().toString());
         }
         if (newCell instanceof PathTownField && ((PathTownField) newCell).getFigureOnTheField() != null) {
             Figure figure = ((PathTownField) newCell).getFigureOnTheField();
@@ -46,8 +44,6 @@ public final class RespawnPlayerExecution {
             String playerOnTheCell = ((PathTownField) newCell).getPlayerOnTheField().getPlayerId().toUpperCase();
             System.out.println("Player " + currentPlayerId + " has hit Player " + playerOnTheCell + ".");
 
-            System.out.println("player on the cell: " + ((PathTownField) newCell).getPlayerOnTheField().getPlayerId());
-            System.out.println("figures: " + ((PathTownField) newCell).getPlayerOnTheField().getFigures().toString());
         }
 
     }
