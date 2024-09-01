@@ -6,7 +6,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
-import java.util.function.BinaryOperator;
+
 
 /**
  * Provides methods to generate a matrix from a file.
@@ -31,7 +31,7 @@ public final class MatrixFromFile {
             List<String> lines = Files.readAllLines(path);
 
             int rows = lines.size();
-            int columns = findMaxLength(lines, (s1, s2) -> s1.length() > s2.length() ? s1 : s2);
+            int columns = findMaxLength(lines);
 
             String[][] matrix = new String[rows][columns];
 
@@ -50,16 +50,23 @@ public final class MatrixFromFile {
             return null;
         }
     }
-    private  static int findMaxLength(List<String> list, BinaryOperator<String> comparator) {
+
+    private static int findMaxLength(List<String> list) {
         if (list == null || list.isEmpty()) {
             return 0;
         }
-        String longestString = list.get(0);
+
+        int maxLength = 0;
+
         for (String str : list) {
-            longestString = comparator.apply(longestString, str);
+            if (str != null && str.length() > maxLength) {
+                maxLength = str.length();
+            }
         }
-        return longestString.length();
+
+        return maxLength;
     }
+
 
 
 }
