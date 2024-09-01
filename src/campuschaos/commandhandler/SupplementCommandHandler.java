@@ -1,0 +1,222 @@
+package campuschaos.commandhandler;
+
+
+import campuschaos.game.orders.CurrentPlayer;
+import campuschaos.game.orders.NewFigure;
+import campuschaos.game.orders.MoveObstacle;
+import campuschaos.game.orders.RollDice;
+import campuschaos.game.orders.Show;
+import campuschaos.game.orders.SkipTurn;
+import campuschaos.game.orders.move.NewMove;
+import campuschaos.program.orders.DeleteSession;
+import campuschaos.program.orders.ShowSession;
+import campuschaos.program.orders.StartSession;
+import campuschaos.program.orders.SwitchSession;
+
+import java.util.Arrays;
+import java.util.Objects;
+import java.util.Scanner;
+/**
+ * Handles command input and executes corresponding actions.
+ * @author uktup
+ */
+
+public class SupplementCommandHandler {
+    private enum Command {
+        HELP,
+        SHOW,
+        REMATCH,
+        MOVE,
+        START_SESSION,
+        DELETE_SESSION,
+        SHOW_SESSION,
+        SWITCH_SESSION,
+        ROLL_DICE,
+        NEW_FIGURE,
+        MOVE_OBSTACLE,
+        CURRENT_PLAYER,
+        SKIP_TURN,
+        UNKNOWN;
+
+        private static Command fromString(String commandStr) {
+            return switch (commandStr.toLowerCase()) {
+                case "help" -> HELP;
+                case "show" -> SHOW;
+                case "rematch" -> REMATCH;
+                case "move" -> MOVE;
+                case "start session" -> START_SESSION;
+                case "delete session" -> DELETE_SESSION;
+                case "show session" -> SHOW_SESSION;
+                case "switch session" -> SWITCH_SESSION;
+                case "roll dice" -> ROLL_DICE;
+                case "new figure" -> NEW_FIGURE;
+                case "move obstacle" -> MOVE_OBSTACLE;
+                case "current player" -> CURRENT_PLAYER;
+                case "skip turn" -> SKIP_TURN;
+                default -> UNKNOWN;
+            };
+        }
+    }
+
+    /**
+     * Starts the command handling process.
+     * Continuously reads user input, processes commands, and executes corresponding actions.
+     */
+    public void start() {
+        Scanner scanner = new Scanner(System.in);
+        String commandInput;
+
+        while (true) {
+            commandInput = scanner.nextLine().trim();
+            if (commandInput.equals("quit")) {
+                break;
+            }
+            executeCommand(commandInput);
+        }
+
+        scanner.close();
+    }
+
+    private void executeCommand(String commandInput) {
+        String[] parts = commandInput.split(" ");
+        Command command = Command.UNKNOWN;
+        String[] arguments = new String[0];
+        if (parts.length == 1) {
+            command = Command.fromString(parts[0]);
+        } else if (parts.length > 1 && Objects.equals(parts[0], "move") && !Objects.equals(parts[1], "obstacle")) {
+            command = Command.MOVE;
+            arguments = Arrays.copyOfRange(parts, 1, parts.length);
+        } else if (parts.length > 1) {
+            String action = parts[0] + " " + parts[1];
+            command = Command.fromString(action);
+            arguments = Arrays.copyOfRange(parts, 2, parts.length);
+        }
+        switch (command) {
+            case HELP:
+                handleHelp();
+                break;
+            case SHOW:
+                handleShow();
+                break;
+            case REMATCH:
+                handleRematch();
+                break;
+            case MOVE:
+                handleMove(arguments);
+                break;
+            case START_SESSION:
+                handleStartSession(arguments);
+                break;
+            case DELETE_SESSION:
+                handleDeleteSession(arguments);
+                break;
+            case SHOW_SESSION:
+                handleShowSession(arguments);
+                break;
+            case SWITCH_SESSION:
+                handleSwitchSession(arguments);
+                break;
+            case ROLL_DICE:
+                handleRollDice(arguments);
+                break;
+            case NEW_FIGURE:
+                handleNewFigure(arguments);
+                break;
+            case MOVE_OBSTACLE:
+                handleMoveObstacle(arguments);
+                break;
+            case CURRENT_PLAYER:
+                handleCurrentPlayer();
+                break;
+            case SKIP_TURN:
+                handleSkipTurn();
+                break;
+            case UNKNOWN:
+            default:
+                System.out.println("Error, Unknown command: " + commandInput);
+                break;
+        }
+    }
+
+    private void handleHelp() {
+        // Implement help functionality
+    }
+
+    private void handleShow() {
+        Show show = new Show();
+        if (show.availability() && show.argumentsTester(null)) {
+            show.execute(null);
+        }
+    }
+
+    private void handleRematch() {
+        // Implement rematch functionality
+    }
+
+    private void handleMove(String[] arguments) {
+        /*
+        Move move = new Move();
+        move.execute(arguments);
+         */
+        NewMove move = new NewMove();
+        move.execute(arguments);
+    }
+
+    private void handleStartSession(String[] arguments) {
+        StartSession newSession = new StartSession();
+        if (newSession.availability() && newSession.argumentsTester(arguments)) {
+            newSession.execute(arguments);
+        }
+    }
+
+    private void handleDeleteSession(String[] arguments) {
+        DeleteSession deleteSession = new DeleteSession();
+        if (deleteSession.availability() && deleteSession.argumentsTester(arguments)) {
+            deleteSession.execute(arguments);
+        }
+    }
+
+    private void handleShowSession(String[] arguments) {
+        ShowSession showSession = new ShowSession();
+        if (showSession.availability() && showSession.argumentsTester(arguments)) {
+            showSession.execute(arguments);
+        }
+    }
+
+    private void handleSwitchSession(String[] arguments) {
+        SwitchSession switchSession = new SwitchSession();
+        if (switchSession.availability() && switchSession.argumentsTester(arguments)) {
+            switchSession.execute(arguments);
+        }
+    }
+
+    private void handleRollDice(String[] arguments) {
+        RollDice rollDice = new RollDice();
+        if (rollDice.availability() && rollDice.argumentsTester(arguments)) {
+            rollDice.execute(arguments);
+        }
+    }
+
+    private void handleNewFigure(String[] arguments) {
+        NewFigure newFigure = new NewFigure();
+        if (newFigure.availability() && newFigure.argumentsTester(arguments)) {
+            newFigure.execute(arguments);
+        }
+    }
+
+    private void handleMoveObstacle(String[] arguments) {
+        MoveObstacle moveObstacle = new MoveObstacle();
+        moveObstacle.execute(arguments);
+    }
+
+    private void handleCurrentPlayer() {
+        CurrentPlayer currentPlayer = new CurrentPlayer();
+        currentPlayer.execute(null);
+    }
+
+    private void handleSkipTurn() {
+        SkipTurn skipTurn = new SkipTurn();
+        skipTurn.execute(null);
+    }
+}
+

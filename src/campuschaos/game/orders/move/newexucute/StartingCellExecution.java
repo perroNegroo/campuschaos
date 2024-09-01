@@ -1,0 +1,36 @@
+package campuschaos.game.orders.move.newexucute;
+
+import campuschaos.gameboard.field.Field;
+import campuschaos.gameboard.field.GameField;
+import campuschaos.gameboard.field.StartField;
+import campuschaos.gameboard.field.TownField;
+
+/**
+ * The {@code StartingCellExecution} class provides a utility method for clearing the player and figure
+ * from a starting cell on the game board. This class cannot be instantiated.
+ * @author uktup
+ */
+public final class StartingCellExecution {
+
+    private StartingCellExecution() { }
+    /**
+     * Clears the player and figure from the specified cell on the game board. This is used to
+     * reset the state of the cell after a player or figure has moved.
+     *
+     * @param oldCell the cell to be cleared.
+     */
+    public static void startingCell(Field oldCell) {
+        if (oldCell instanceof GameField) {
+            ((GameField) oldCell).setPlayerOnTheField(null);
+            ((GameField) oldCell).setFigureOnTheField(null);
+        }
+        if (oldCell instanceof TownField) {
+            ((TownField) oldCell).setPlayerOnTheField(null);
+            ((TownField) oldCell).setFigureOnTheField(null);
+        }
+        if (oldCell instanceof StartField) {
+            ((StartField) oldCell).setPlayerOnTheField(null);
+            ((StartField) oldCell).setFigureOnTheField(null);
+        }
+    }
+}
