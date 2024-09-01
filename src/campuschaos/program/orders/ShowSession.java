@@ -4,7 +4,6 @@ import campuschaos.program.session.Session;
 import campuschaos.program.session.SessionManager;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 
@@ -63,8 +62,14 @@ public class ShowSession implements ProgramOrder {
 
     private List<Session> sessionOrganizer(HashMap<String, Session> sessions) {
         List<Session> sortedSessions = new ArrayList<>(sessions.values());
+        sortedSessions.sort((s1, s2) -> Integer.compare(s1.getSessionNumber(), s2.getSessionNumber()));
+        return sortedSessions;
+        /*
+        List<Session> sortedSessions = new ArrayList<>(sessions.values());
         sortedSessions.sort(Comparator.comparingInt(Session::getSessionNumber));
         return sortedSessions;
+
+         */
     }
 
     private boolean areArgumentsCorrect(String[] arguments) {
