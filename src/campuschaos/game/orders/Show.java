@@ -44,7 +44,19 @@ public class Show implements GameOrder {
         }
 
         for (String row : printableGameboard) {
-            System.out.println(row.trim());
+            System.out.println(keepLeadingSpaces(row));
         }
+    }
+
+    private String keepLeadingSpaces(String input) {
+        // Find the number of leading spaces
+        int leadingSpaces = 0;
+        while (leadingSpaces < input.length() && Character.isWhitespace(input.charAt(leadingSpaces))) {
+            leadingSpaces++;
+        }
+        // Remove trailing spaces from the substring that starts after the leading spaces
+        String trimmedString = input.substring(leadingSpaces).replaceAll("\\s+$", "");
+        // Reconstruct the string with leading spaces
+        return " ".repeat(leadingSpaces) + trimmedString;
     }
 }
