@@ -69,7 +69,6 @@ public class Game {
      * If the current turn is completed, moves to the next player and resets the turn.
      */
     public void gameLoop() {
-        System.out.println(turn.isTurnCompleted());
         if (isThereWinner() && turn.isTurnCompleted()) {
             increaseCurrentPlayerIndex();
             System.out.println("It’s player " + playersId[currentPlayerIndex % players.size()].toUpperCase() + "'s turn.");
