@@ -17,8 +17,9 @@ public class EmptyField implements Field {
         this.signature = signature;
     }
     @Override
-    public void signatureDisplay() {
-        System.out.print(signature);
+    public String signatureDisplay() {
+        return signature;
+        //System.out.print(signature);
     }
 
     @Override

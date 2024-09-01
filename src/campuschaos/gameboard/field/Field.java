@@ -13,7 +13,7 @@ public interface Field {
      * the field's visual representation to the console or graphical interface, indicating
      * its type or status.
      */
-    void signatureDisplay();
+    String signatureDisplay();
 
     /**
      * Determines whether the field is jumpable. A jumpable field allows campuschaos.commandhandler.game pieces or figures

@@ -4,6 +4,8 @@ import campuschaos.gameboard.field.Field;
 import campuschaos.program.session.Session;
 import campuschaos.program.session.SessionManager;
 
+import java.util.Arrays;
+
 /**
  * The {@code Show} class implements the {@code GameOrder} interface to handle the
  * action of displaying the current game board. This class is responsible for printing
@@ -31,11 +33,19 @@ public class Show implements GameOrder {
     }
 
     private void gameBoardPrinter(Field[][] gameBoard) {
+        String[] printableGameboard = new String[gameBoard.length];
+        int rowIndex = 0;
         for (Field[] row: gameBoard) {
+            StringBuilder printableRow = new StringBuilder();
             for (Field cell: row) {
-                cell.signatureDisplay();
+                printableRow.append(cell.signatureDisplay());
             }
-            System.out.println();
+            printableGameboard[rowIndex] = String.valueOf(printableRow);
+            rowIndex++;
+        }
+
+        for (String row : printableGameboard) {
+            System.out.println(row.trim());
         }
     }
 }

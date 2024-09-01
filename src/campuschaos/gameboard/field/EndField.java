@@ -25,11 +25,13 @@ public class EndField implements Field {
     }
 
     @Override
-    public void signatureDisplay() {
+    public String signatureDisplay() {
         if (figureOnTheField == null) {
-            System.out.print(signature);
+            return signature;
+            //System.out.print(signature);
         } else {
-            System.out.print(figureOnTheField.getFigureId().charAt(1));
+            //System.out.print(figureOnTheField.getFigureId().charAt(1));
+            return String.valueOf(figureOnTheField.getFigureId().charAt(1));
         }
 
     }

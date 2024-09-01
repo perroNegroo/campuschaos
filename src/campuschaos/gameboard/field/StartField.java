@@ -26,17 +26,20 @@ public class StartField implements Field {
 
 
     @Override
-    public void signatureDisplay() {
+    public String signatureDisplay() {
         Player currentplayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
         if (playerOnTheField == null) {
-            System.out.print(signature);
+            //System.out.print(signature);
+            return signature;
         }
         if (playerOnTheField == currentplayer) {
-            System.out.print(figureOnTheField.getFigureId().charAt(1));
+            //System.out.print(figureOnTheField.getFigureId().charAt(1));
+            return String.valueOf(figureOnTheField.getFigureId().charAt(1));
         }
         if (playerOnTheField != null && playerOnTheField != currentplayer) {
             System.out.print(playerOnTheField.getPlayerId().toUpperCase());
         }
+        return playerOnTheField.getPlayerId().toUpperCase();
 
     }
 
