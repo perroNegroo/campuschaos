@@ -41,7 +41,7 @@ public class StartSession implements ProgramOrder {
 
             session.getGame().gameLoop();
             String currentPlayerId = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
-            System.out.println("It’s player " + currentPlayerId + "'s turn.");
+            System.out.println("It's player " + currentPlayerId + "'s turn.");
 
         }
     }
