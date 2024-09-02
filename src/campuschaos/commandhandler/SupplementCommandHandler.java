@@ -1,7 +1,14 @@
 package campuschaos.commandhandler;
 
 
-import campuschaos.game.orders.*;
+
+import campuschaos.game.orders.Show;
+import campuschaos.game.orders.Rematch;
+import campuschaos.game.orders.RollDice;
+import campuschaos.game.orders.MoveObstacle;
+import campuschaos.game.orders.NewFigure;
+import campuschaos.game.orders.SkipTurn;
+import campuschaos.game.orders.CurrentPlayer;
 import campuschaos.game.orders.move.NewMove;
 import campuschaos.program.orders.DeleteSession;
 import campuschaos.program.orders.ShowSession;
@@ -156,10 +163,6 @@ public class SupplementCommandHandler {
     }
 
     private void handleMove(String[] arguments) {
-        /*
-        Move move = new Move();
-        move.execute(arguments);
-         */
         NewMove move = new NewMove();
         move.execute(arguments);
     }
