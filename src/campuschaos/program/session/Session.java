@@ -7,6 +7,7 @@ import campuschaos.gameboard.fieldmanager.BoardLauncher;
 import campuschaos.txtmanager.MatrixFromFile;
 
 import java.util.HashMap;
+import java.util.Random;
 import java.util.TreeSet;
 
 /**
@@ -18,7 +19,8 @@ public class Session {
     private final String mapPath;
     private final int numberOfPlayers;
     private int sessionNumber;
-    private Long seed = null;
+    private Long seed;
+    private Random randomGenerator;
     private String[][] mapMatrix;
     private Game game;
     private HashMap<String, Player> players;
@@ -41,6 +43,7 @@ public class Session {
         this.players = MaxNumberOfPlayersGetter.playersFiller(mapMatrix);
         this.playersId = ActivePlayersIds.activePlayersIds(new TreeSet<>(players.keySet()), numberOfPlayers);
         this.game = new Game(id, mapMatrix, numberOfPlayers);
+        this.seed = null;
     }
 
     /**
@@ -149,6 +152,15 @@ public class Session {
      */
     public void setSeed(long seed) {
         this.seed = seed;
+        this.randomGenerator = new Random(seed);
+    }
+    /**
+     * Retrieves the random for randomization, if set.
+     *
+     * @return random generated number, or {@code null} if not set
+     */
+    public Random getRandomGenerator() {
+        return randomGenerator;
     }
 
 }

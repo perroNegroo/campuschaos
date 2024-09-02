@@ -26,8 +26,7 @@ public class RollDice implements GameOrder {
             System.out.println(dieValue);
 
         } else {
-            Long seed = currentSession.getSeed();
-            Random random = new Random(seed);
+            Random random = currentSession.getRandomGenerator();
             int dieValue = random.nextInt(6) + 1;
             currentTurn.setDieValue(dieValue);
             currentTurn.setDidTheDieRolled(true);
