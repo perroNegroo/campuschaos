@@ -47,6 +47,9 @@ public class NewFigure implements GameOrder {
 
     @Override
     public boolean argumentsTester(String[] arguments) {
+        if (arguments.length != 0) {
+            return false;
+        }
         Player activePlayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
         int startRowPosition = activePlayer.getStartRowNumber();
         int startColPosition = activePlayer.getStartColNumber();

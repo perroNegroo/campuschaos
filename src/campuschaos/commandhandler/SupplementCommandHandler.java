@@ -126,10 +126,10 @@ public class SupplementCommandHandler {
                 handleMoveObstacle(arguments);
                 break;
             case CURRENT_PLAYER:
-                handleCurrentPlayer();
+                handleCurrentPlayer(arguments);
                 break;
             case SKIP_TURN:
-                handleSkipTurn();
+                handleSkipTurn(arguments);
                 break;
             case UNKNOWN:
             default:
@@ -221,16 +221,16 @@ public class SupplementCommandHandler {
         moveObstacle.execute(arguments);
     }
 
-    private void handleCurrentPlayer() {
+    private void handleCurrentPlayer(String[] arguments) {
         CurrentPlayer currentPlayer = new CurrentPlayer();
-        if (currentPlayer.availability() && currentPlayer.argumentsTester(null)) {
+        if (currentPlayer.availability() && currentPlayer.argumentsTester(arguments)) {
             currentPlayer.execute(null);
         } else {
             System.out.println("Error, current player is not avaliable or areguments are incorrect");
         }
     }
 
-    private void handleSkipTurn() {
+    private void handleSkipTurn(String[] arguments) {
         SkipTurn skipTurn = new SkipTurn();
         skipTurn.execute(null);
     }
