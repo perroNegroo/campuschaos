@@ -219,7 +219,9 @@ public class SupplementCommandHandler {
 
     private void handleCurrentPlayer() {
         CurrentPlayer currentPlayer = new CurrentPlayer();
-        currentPlayer.execute(null);
+        if (currentPlayer.availability() && currentPlayer.argumentsTester(null)) {
+            currentPlayer.execute(null);
+        }
     }
 
     private void handleSkipTurn() {

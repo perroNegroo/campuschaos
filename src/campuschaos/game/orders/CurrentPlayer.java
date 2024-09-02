@@ -1,6 +1,7 @@
 package campuschaos.game.orders;
 
 import campuschaos.game.pleyer.Player;
+import campuschaos.program.session.Session;
 import campuschaos.program.session.SessionManager;
 
 /**
@@ -41,7 +42,7 @@ public class CurrentPlayer implements GameOrder {
      */
     @Override
     public boolean argumentsTester(String[] arguments) {
-        return false;
+        return true;
     }
 
     /**
@@ -51,7 +52,11 @@ public class CurrentPlayer implements GameOrder {
      */
     @Override
     public boolean availability() {
-        return false;
+        Session currentsession = SessionManager.getActiveSession();
+        if (currentsession == null || SessionManager.getActiveSession().getGame().getTurn().isDidSomeoneWin()) {
+            return false;
+        }
+        return true;
     }
 }
 
