@@ -221,6 +221,8 @@ public class SupplementCommandHandler {
         CurrentPlayer currentPlayer = new CurrentPlayer();
         if (currentPlayer.availability() && currentPlayer.argumentsTester(null)) {
             currentPlayer.execute(null);
+        } else {
+            System.out.println("Error, current player is not avaliable or areguments are incorrect");
         }
     }
 
