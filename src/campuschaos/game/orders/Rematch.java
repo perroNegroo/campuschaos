@@ -24,11 +24,6 @@ public class Rematch implements GameOrder {
 
         SessionManager.setSession(sessionId, newSession);
         SessionManager.setActiveSession(newSession);
-        Show show = new Show();
-        show.execute(null);
-
-        System.out.println(sessionId);
-
         newSession.getGame().gameLoop();
         String currentPlayerId = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
         System.out.println("It's player " + currentPlayerId + "'s turn.");
