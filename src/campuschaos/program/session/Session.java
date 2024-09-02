@@ -17,7 +17,9 @@ import java.util.TreeSet;
 public class Session {
     private final String id;
     private final String mapPath;
+
     private final int numberOfPlayers;
+
     private int sessionNumber;
     private Long seed;
     private Random randomGenerator;
@@ -88,7 +90,8 @@ public class Session {
      * @param sessionNumber the number to add to the current session number
      */
     public void setSessionNumber(int sessionNumber) {
-        this.sessionNumber += sessionNumber;
+        this.sessionNumber = sessionNumber + 1;
+        //this.sessionNumber += sessionNumber;
     }
 
     /**
@@ -99,7 +102,14 @@ public class Session {
     public int getSessionNumber() {
         return sessionNumber;
     }
-
+    /**
+     * Sets the session number, incrementing it by the given value.
+     *
+     * @param sessionNumber the number to add to the current session number
+     */
+    public void setRematchSessionNumber(int sessionNumber) {
+        this.sessionNumber = sessionNumber;
+    }
     /**
      * Retrieves the path to the campuschaos.commandhandler.game map file.
      *
@@ -161,6 +171,14 @@ public class Session {
      */
     public Random getRandomGenerator() {
         return randomGenerator;
+    }
+    /**
+     * Retrieves numberOfPlayers.
+     *
+     * @return the numberOfPlayers value
+     */
+    public int getNumberOfPlayers() {
+        return numberOfPlayers;
     }
 
 }

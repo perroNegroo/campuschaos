@@ -53,10 +53,14 @@ public class RollDice implements GameOrder {
     @Override
     public boolean availability() {
         Session currentSession = SessionManager.getActiveSession();
+        if (currentSession == null) {
+            return false;
+        }
         Turn currentTurn = currentSession.getGame().getTurn();
         if (!currentSession.getGame().isThereWinner())  {
             return false;
         }
+
         return !currentTurn.isDidTheDieRolled();
     }
     private int parseInteger(String input) {

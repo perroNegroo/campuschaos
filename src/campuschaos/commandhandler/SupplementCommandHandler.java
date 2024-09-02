@@ -1,12 +1,7 @@
 package campuschaos.commandhandler;
 
 
-import campuschaos.game.orders.CurrentPlayer;
-import campuschaos.game.orders.NewFigure;
-import campuschaos.game.orders.MoveObstacle;
-import campuschaos.game.orders.RollDice;
-import campuschaos.game.orders.Show;
-import campuschaos.game.orders.SkipTurn;
+import campuschaos.game.orders.*;
 import campuschaos.game.orders.move.NewMove;
 import campuschaos.program.orders.DeleteSession;
 import campuschaos.program.orders.ShowSession;
@@ -152,7 +147,12 @@ public class SupplementCommandHandler {
     }
 
     private void handleRematch() {
-        // Implement rematch functionality
+        Rematch rematch = new Rematch();
+        if (rematch.availability() && rematch.argumentsTester(null)) {
+            rematch.execute(null);
+        } else {
+            System.out.println("Error, rematch is not avaliable or areguments are incorrect");
+        }
     }
 
     private void handleMove(String[] arguments) {

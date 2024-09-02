@@ -69,7 +69,7 @@ public class NewFigure implements GameOrder {
     @Override
     public boolean availability() {
         Session currentsession = SessionManager.getActiveSession();
-        if (currentsession == null || SessionManager.getActiveSession().getGame().getTurn().isDidSomeoneWin()) {
+        if (currentsession == null || currentsession.getGame().getTurn().isDidSomeoneWin()) {
             return false;
         }
         return true;
