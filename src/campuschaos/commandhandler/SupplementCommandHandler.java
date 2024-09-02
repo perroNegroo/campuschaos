@@ -166,6 +166,8 @@ public class SupplementCommandHandler {
         StartSession newSession = new StartSession();
         if (newSession.availability() && newSession.argumentsTester(arguments)) {
             newSession.execute(arguments);
+        } else {
+            System.out.println("Error, start session is not avaliable or areguments are incorrect");
         }
     }
 
@@ -173,6 +175,8 @@ public class SupplementCommandHandler {
         DeleteSession deleteSession = new DeleteSession();
         if (deleteSession.availability() && deleteSession.argumentsTester(arguments)) {
             deleteSession.execute(arguments);
+        } else {
+            System.out.println("Error, delete session is not avaliable or areguments are incorrect");
         }
     }
 
@@ -180,6 +184,8 @@ public class SupplementCommandHandler {
         ShowSession showSession = new ShowSession();
         if (showSession.availability() && showSession.argumentsTester(arguments)) {
             showSession.execute(arguments);
+        } else {
+            System.out.println("Error, show session is not avaliable or areguments are incorrect");
         }
     }
 
@@ -187,6 +193,8 @@ public class SupplementCommandHandler {
         SwitchSession switchSession = new SwitchSession();
         if (switchSession.availability() && switchSession.argumentsTester(arguments)) {
             switchSession.execute(arguments);
+        } else {
+            System.out.println("Error, switch session is not avaliable or areguments are incorrect");
         }
     }
 
