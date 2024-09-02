@@ -17,11 +17,12 @@ public class Rematch implements GameOrder {
         Session currentSession = SessionManager.getActiveSession();
         String sessionId = currentSession.getId();
         String mapPath = currentSession.getMapPath();
+        Long seed = currentSession.getSeed();
         int numberOfPlayers = currentSession.getNumberOfPlayers();
         int sessionNumber = currentSession.getSessionNumber();
         Session newSession = new Session(sessionId, mapPath, numberOfPlayers);
         newSession.setRematchSessionNumber(sessionNumber);
-
+        newSession.setSeed(seed);
         SessionManager.setSession(sessionId, newSession);
         SessionManager.setActiveSession(newSession);
         newSession.getGame().gameLoop();
