@@ -36,7 +36,7 @@ public class Rematch implements GameOrder {
 
     @Override
     public boolean argumentsTester(String[] arguments) {
-        return false;
+        return true;
     }
 
     @Override
@@ -49,6 +49,6 @@ public class Rematch implements GameOrder {
             return false;
         }
 
-        return false;
+        return true;
     }
 }
