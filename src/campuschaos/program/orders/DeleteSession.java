@@ -34,6 +34,6 @@ public class DeleteSession implements ProgramOrder {
         return arguments.length == 1 && SessionManager.getSessions().containsKey(arguments[0]);
     }
     private boolean isAvailable() {
-        return SessionManager.getSessions().size() > 1;
+        return !SessionManager.getSessions().isEmpty();
     }
 }
