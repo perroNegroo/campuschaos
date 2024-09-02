@@ -207,6 +207,8 @@ public class SupplementCommandHandler {
         RollDice rollDice = new RollDice();
         if (rollDice.availability() && rollDice.argumentsTester(arguments)) {
             rollDice.execute(arguments);
+        } else {
+            System.out.println("Error, roll dice is not avaliable or areguments are incorrect");
         }
     }
 
