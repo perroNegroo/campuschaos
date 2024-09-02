@@ -17,6 +17,8 @@ public class Player {
     private Integer lastDieRolled = null;
     private ArrayList<Figure> figures = new ArrayList<>();
     private ArrayList<Figure> figuresOnAction = new ArrayList<>();
+    private final int startRowNumber;
+    private final int startColNumber;
 
     /**
      * Constructs a new {@code Player} with the specified ID and starting position for their figures.
@@ -28,6 +30,9 @@ public class Player {
     public Player(String playerId, int startRowNumber, int startColumnNumber) {
         this.playerId = playerId;
         figuresCreator(playerId, startRowNumber, startColumnNumber);
+        this.startRowNumber = startRowNumber;
+        this.startColNumber = startColumnNumber;
+
     }
 
     /**
@@ -106,6 +111,23 @@ public class Player {
      */
     public void setFiguresOnAction(ArrayList<Figure> figuresOnAction) {
         this.figuresOnAction = figuresOnAction;
+    }
+    /**
+     * Returns the start position of the player.
+     *
+     * @return start Position Column
+     */
+    public int getStartColNumber() {
+        return startColNumber;
+    }
+
+    /**
+     * Returns the start position of the player.
+     *
+     * @return start Position Row
+     */
+    public int getStartRowNumber() {
+        return startRowNumber;
     }
 
     /**

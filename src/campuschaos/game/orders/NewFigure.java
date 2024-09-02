@@ -42,24 +42,34 @@ public class NewFigure implements GameOrder {
         nextFigure.assignRowAndColumnNumber(rowNumber, colNumber);
 
         System.out.println(nextFigure.getFigureId().toUpperCase());
-
-        /*
-        for (Figure figure: currentPlayer.getFiguresOnAction()) {
-            System.out.println("figure ID:  " + figure.getFigureId());
-            System.out.println("currentRow:  " + figure.getRowNumberCurrentPosition());
-            System.out.println("currentColumn:  " + figure.getColumnNumberCurrentPosition());
-        }
-         */
     }
 
 
     @Override
     public boolean argumentsTester(String[] arguments) {
+        Player activePlayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
+        int startRowPosition = activePlayer.getStartRowNumber();
+        int startColPosition = activePlayer.getStartColNumber();
+        Field startField = SessionManager.getActiveSession().getGame().getGameBoard()[startRowPosition][startColPosition];
+
+        if (activePlayer.getFigures().isEmpty()) {
+            return false;
+        }
+        if (startField instanceof StartField) {
+            if (((StartField) startField).getPlayerOnTheField() != null) {
+                return false;
+            }
+        }
         return true;
     }
 
     @Override
     public boolean availability() {
+        Session currentsession = SessionManager.getActiveSession();
+        if (currentsession == null || SessionManager.getActiveSession().getGame().getTurn().isDidSomeoneWin()) {
+            return false;
+        }
         return true;
+
     }
 }

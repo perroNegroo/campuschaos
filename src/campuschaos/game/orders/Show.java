@@ -28,7 +28,8 @@ public class Show implements GameOrder {
 
     @Override
     public boolean availability() {
-        return true;
+        Session currentsession = SessionManager.getActiveSession();
+        return currentsession != null;
     }
 
     private void gameBoardPrinter(Field[][] gameBoard) {

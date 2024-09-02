@@ -146,6 +146,8 @@ public class SupplementCommandHandler {
         Show show = new Show();
         if (show.availability() && show.argumentsTester(null)) {
             show.execute(null);
+        } else {
+            System.out.println("Error, show is not avaliable or areguments are incorrect");
         }
     }
 
@@ -209,6 +211,8 @@ public class SupplementCommandHandler {
         NewFigure newFigure = new NewFigure();
         if (newFigure.availability() && newFigure.argumentsTester(arguments)) {
             newFigure.execute(arguments);
+        } else {
+            System.out.println("Error, new figure is not avaliable or areguments are incorrect");
         }
     }
 
