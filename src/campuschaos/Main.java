@@ -16,9 +16,14 @@ public final class Main {
      * @param args command line arguments are ignored.
      */
     public static void main(String[] args) {
-        SupplementCommandHandler supplementCommandHandler = new SupplementCommandHandler();
-        System.out.println("Welcome to CampusChaos 2024. Enter 'help' for more details.");
-        supplementCommandHandler.start();
+        if (args.length == 0) {
+            SupplementCommandHandler supplementCommandHandler = new SupplementCommandHandler();
+            System.out.println("Welcome to CampusChaos 2024. Enter 'help' for more details.");
+            supplementCommandHandler.start();
+        } else {
+            System.out.println("Error, the program contain arguments");
+        }
+
 
     }
 }
