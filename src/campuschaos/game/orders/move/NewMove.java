@@ -102,7 +102,7 @@ public class NewMove implements GameOrder {
 
     @Override
     public boolean argumentsTester(String[] arguments) {
-        return false;
+        return true;
     }
 
     @Override
@@ -124,6 +124,8 @@ public class NewMove implements GameOrder {
         if (currentPlayer.getFiguresOnAction().isEmpty()) {
             return false;
         }
+
+
         return true;
     }
 }
