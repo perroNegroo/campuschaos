@@ -51,8 +51,10 @@ public class TestIsIttownConnected implements Test {
     }
     private static void dfs(String[][] matrix, boolean[][] visited, int i, int j, int rows, int cols) {
         // Boundary and visited check
-        if (i < 0 || i >= rows || j < 0 || j >= cols || visited[i][j]
-                || (!matrix[i][j].equals(PATH_TOWN_SIGNATURE)
+        if (i < 0 || i >= rows || j < 0 || j >= cols) {
+            return;
+        }
+        if (visited[i][j] || (!matrix[i][j].equals(PATH_TOWN_SIGNATURE)
                 && !matrix[i][j].equals(OBSTACLE_TOWN_SIGNATURE))) {
             return;
         }
