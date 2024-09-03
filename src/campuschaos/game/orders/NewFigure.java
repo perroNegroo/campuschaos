@@ -50,6 +50,15 @@ public class NewFigure implements GameOrder {
         if (arguments.length != 0) {
             return false;
         }
+        return true;
+    }
+
+    @Override
+    public boolean availability() {
+        Session currentsession = SessionManager.getActiveSession();
+        if (currentsession == null || currentsession.getGame().getTurn().isDidSomeoneWin()) {
+            return false;
+        }
         Player activePlayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
         int startRowPosition = activePlayer.getStartRowNumber();
         int startColPosition = activePlayer.getStartColNumber();
@@ -62,15 +71,6 @@ public class NewFigure implements GameOrder {
             if (((StartField) startField).getPlayerOnTheField() != null) {
                 return false;
             }
-        }
-        return true;
-    }
-
-    @Override
-    public boolean availability() {
-        Session currentsession = SessionManager.getActiveSession();
-        if (currentsession == null || currentsession.getGame().getTurn().isDidSomeoneWin()) {
-            return false;
         }
         return true;
 
