@@ -114,10 +114,10 @@ public class NewMove implements GameOrder {
         if (!currentSession.getGame().isThereWinner())  {
             return false;
         }
-        if (currentSession.getGame().getTurn().isDidTheDieRolled()) {
+        if (!currentSession.getGame().getTurn().isDidTheDieRolled()) {
             return false;
         }
-        if (!currentSession.getGame().getTurn().isDidThePlayerMoved()) {
+        if (currentSession.getGame().getTurn().isDidThePlayerMoved()) {
             return false;
         }
         Player currentPlayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
