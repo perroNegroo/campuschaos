@@ -23,7 +23,5 @@ public final class Main {
         } else {
             System.out.println("Error, the program contain arguments");
         }
-
-
     }
 }

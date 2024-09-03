@@ -18,6 +18,6 @@ public class Quit implements GameOrder {
 
     @Override
     public boolean availability() {
-        return false;
+        return true;
     }
 }

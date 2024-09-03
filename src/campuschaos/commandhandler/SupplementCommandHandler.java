@@ -10,10 +10,7 @@ import campuschaos.game.orders.NewFigure;
 import campuschaos.game.orders.SkipTurn;
 import campuschaos.game.orders.CurrentPlayer;
 import campuschaos.game.orders.move.NewMove;
-import campuschaos.program.orders.DeleteSession;
-import campuschaos.program.orders.ShowSession;
-import campuschaos.program.orders.StartSession;
-import campuschaos.program.orders.SwitchSession;
+import campuschaos.program.orders.*;
 
 import java.util.Arrays;
 import java.util.Objects;
@@ -141,7 +138,8 @@ public class SupplementCommandHandler {
     }
 
     private void handleHelp() {
-        // Implement help functionality
+        Help help = new Help();
+        help.execute(null);
     }
 
     private void handleShow() {
