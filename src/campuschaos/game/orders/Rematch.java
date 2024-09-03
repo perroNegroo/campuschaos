@@ -3,6 +3,8 @@ package campuschaos.game.orders;
 import campuschaos.program.session.Session;
 import campuschaos.program.session.SessionManager;
 
+import java.util.Random;
+
 /**
  * The {@code Rematch} class implements the {@code GameOrder} interface to handle the
  * rematch functionality within the campuschaos.commandhandler.game. This class is responsible for executing the
@@ -18,11 +20,14 @@ public class Rematch implements GameOrder {
         String sessionId = currentSession.getId();
         String mapPath = currentSession.getMapPath();
         Long seed = currentSession.getSeed();
+        Random randomgenerator = currentSession.getRandomGenerator();
         int numberOfPlayers = currentSession.getNumberOfPlayers();
         int sessionNumber = currentSession.getSessionNumber();
         Session newSession = new Session(sessionId, mapPath, numberOfPlayers);
         newSession.setRematchSessionNumber(sessionNumber);
         newSession.setSeed(seed);
+        newSession.setRandom(randomgenerator);
+
         SessionManager.setSession(sessionId, newSession);
         SessionManager.setActiveSession(newSession);
         newSession.getGame().gameLoop();

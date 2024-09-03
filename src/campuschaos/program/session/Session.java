@@ -165,6 +165,15 @@ public class Session {
         this.randomGenerator = new Random(seed);
     }
     /**
+     * Sets the random generator for rematch.
+     *
+     * @param random random value from the current session
+     */
+    public void setRandom(Random random) {
+        this.randomGenerator = random;
+    }
+
+    /**
      * Retrieves the random for randomization, if set.
      *
      * @return random generated number, or {@code null} if not set
