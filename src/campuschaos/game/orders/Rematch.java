@@ -21,6 +21,7 @@ public class Rematch implements GameOrder {
         String mapPath = currentSession.getMapPath();
         Long seed = currentSession.getSeed();
         Random randomgenerator = currentSession.getRandomGenerator();
+
         int numberOfPlayers = currentSession.getNumberOfPlayers();
         int sessionNumber = currentSession.getSessionNumber();
         Session newSession = new Session(sessionId, mapPath, numberOfPlayers);

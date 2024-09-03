@@ -5,7 +5,7 @@ package campuschaos.commandhandler;
 import campuschaos.game.orders.Show;
 import campuschaos.game.orders.Rematch;
 import campuschaos.game.orders.RollDice;
-import campuschaos.game.orders.MoveObstacle;
+import campuschaos.game.orders.move.MoveObstacle;
 import campuschaos.game.orders.NewFigure;
 import campuschaos.game.orders.SkipTurn;
 import campuschaos.game.orders.CurrentPlayer;
@@ -223,7 +223,12 @@ public class SupplementCommandHandler {
 
     private void handleMoveObstacle(String[] arguments) {
         MoveObstacle moveObstacle = new MoveObstacle();
-        moveObstacle.execute(arguments);
+        if (moveObstacle.availability() && moveObstacle.argumentsTester(arguments)) {
+            moveObstacle.execute(arguments);
+        } else {
+            System.out.println("Error, move obstacle is not available or arguments are incorrect");
+        }
+
     }
 
     private void handleCurrentPlayer(String[] arguments) {
@@ -231,7 +236,7 @@ public class SupplementCommandHandler {
         if (currentPlayer.availability() && currentPlayer.argumentsTester(arguments)) {
             currentPlayer.execute(null);
         } else {
-            System.out.println("Error, current player is not avaliable or areguments are incorrect");
+            System.out.println("Error, current player is not available or arguments are incorrect");
         }
     }
 
