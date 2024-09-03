@@ -33,8 +33,13 @@ public class SwitchSession implements ProgramOrder {
     }
 
     private boolean argumentstester(String[] arguments) {
-
-        if (arguments.length == 1 && !SessionManager.getActiveSession().getId().equals(arguments[0])) {
+        if (arguments.length != 1) {
+            return false;
+        }
+        if (SessionManager.getActiveSession() == null) {
+            return SessionManager.getSessions().containsKey(arguments[0]);
+        }
+        if (!SessionManager.getActiveSession().getId().equals(arguments[0])) {
             return SessionManager.getSessions().containsKey(arguments[0]);
         }
         return false;
