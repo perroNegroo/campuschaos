@@ -4,14 +4,21 @@ import campuschaos.game.pleyer.figure.Figure;
 import campuschaos.gameboard.field.Field;
 import campuschaos.program.session.SessionManager;
 
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 /**
  * The {@code LegalPathGPT} class provides functionality to determine if a movement path for a figure is legal
  * based on the given directions and game rules.
  * @author uktup
  */
 public class LegalPathGPT {
+    private Set<List<Integer>> coordinatesMoves = new HashSet<>();
+
     /**
-     * Tests if the movement path for the specified figure is legal according to the game rules.
+     * Tests if the movement path for the specified figure is legal, according to the game rules.
      *
      * @param chosenFigure the figure to be moved.
      * @param directions   an array of strings where each pair represents the direction and the number of steps.
@@ -23,15 +30,21 @@ public class LegalPathGPT {
         final Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
         final int maxSteps = SessionManager.getActiveSession().getGame().getTurn().getDieValue();
 
-        int stepsTaken = 1;
+        int stepsTaken = 0;
 
         for (int i = 0; i < directions.length; i += 2) {
+
             if (stepsTaken >= maxSteps) {
+
                 break;
             }
 
-            Direction direction = Direction.fromString(directions[i]);
-            int numberOfSteps = parseInteger(directions[i + 1]);
+            Direction direction = Direction.fromString(directions[i + 1]);
+            int numberOfSteps = parseInteger(directions[i]);
+
+            if (stepsTaken + numberOfSteps == maxSteps) {
+                numberOfSteps--;
+            }
 
             if (!validateMovement(direction, numberOfSteps, gameBoard,
                     currentRowPosition, currentColumnPosition)) {
@@ -43,7 +56,15 @@ public class LegalPathGPT {
                     currentRowPosition, currentColumnPosition);
             currentRowPosition = newPosition[0];
             currentColumnPosition = newPosition[1];
+
             stepsTaken += numberOfSteps;
+        }
+        //posible de borrar
+        if (stepsTaken == maxSteps) {
+            if (!isCellInbound(gameBoard, currentRowPosition, currentColumnPosition)
+                    || !gameBoard[currentRowPosition][currentColumnPosition].isItAccessible()) {
+                return false;
+            }
         }
 
         return true;
@@ -54,31 +75,33 @@ public class LegalPathGPT {
 
         for (int step = 1; step <= numberOfSteps; step++) {
 
-
             int newRow = startRow;
             int newColumn = startColumn;
-
             switch (direction) {
                 case UP:
-                    newColumn -= step;
-                    break;
-                case DOWN:
-                    newColumn += step;
-                    break;
-                case LEFT:
                     newRow -= step;
                     break;
-                case RIGHT:
+                case DOWN:
                     newRow += step;
+                    break;
+                case LEFT:
+                    newColumn -= step;
+                    break;
+                case RIGHT:
+                    newColumn += step;
                     break;
                 default:
                     break;
             }
-
             if (!isCellInbound(gameBoard, newRow, newColumn)
                     || !gameBoard[newRow][newColumn].isItJumpable()) {
                 return false;
             }
+
+            coordinatesMoves.add(Arrays.asList(newRow, newColumn));
+
+
+
         }
         return true;
     }
@@ -89,16 +112,16 @@ public class LegalPathGPT {
 
         switch (direction) {
             case UP:
-                newColumn -= numberOfSteps;
-                break;
-            case DOWN:
-                newColumn += numberOfSteps;
-                break;
-            case LEFT:
                 newRow -= numberOfSteps;
                 break;
-            case RIGHT:
+            case DOWN:
                 newRow += numberOfSteps;
+                break;
+            case LEFT:
+                newColumn -= numberOfSteps;
+                break;
+            case RIGHT:
+                newColumn += numberOfSteps;
                 break;
             default:
                 break;
@@ -119,6 +142,13 @@ public class LegalPathGPT {
         } catch (NumberFormatException e) {
             return Integer.MIN_VALUE;
         }
+    }
+    /**
+     *  returns the set of the coordinates of the moves.
+     *  @return coordinates moves set
+     */
+    public Set<List<Integer>> getCoordinatesMoves() {
+        return coordinatesMoves;
     }
 
     // Enum for directions

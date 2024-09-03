@@ -59,6 +59,8 @@ public class NewFigure implements GameOrder {
         if (currentsession == null || currentsession.getGame().getTurn().isDidSomeoneWin()) {
             return false;
         }
+
+        
         Player activePlayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
         int startRowPosition = activePlayer.getStartRowNumber();
         int startColPosition = activePlayer.getStartColNumber();
@@ -72,6 +74,8 @@ public class NewFigure implements GameOrder {
                 return false;
             }
         }
+
+
         return true;
 
     }
