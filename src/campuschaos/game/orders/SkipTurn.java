@@ -25,6 +25,7 @@ public class SkipTurn implements GameOrder {
 
     @Override
     public boolean availability() {
-        return true;
+
+        return SessionManager.getActiveSession().getGame().getTurn().isDidSomeoneWin();
     }
 }
