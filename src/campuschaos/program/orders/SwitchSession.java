@@ -42,10 +42,14 @@ public class SwitchSession implements ProgramOrder {
 
     private boolean isFuctionAvailable() {
         // que la lista de sesiones tenga mas de dos sesiones
-
-        if (SessionManager.getSessions().size() >= 2) {
+        Session currentSession = SessionManager.getActiveSession();
+        if (currentSession == null && !SessionManager.getSessions().isEmpty()) {
             return true;
         }
+        if (currentSession != null && SessionManager.getSessions().size() >= 2) {
+            return true;
+        }
+
         return false;
     }
 }
