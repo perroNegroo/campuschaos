@@ -27,7 +27,9 @@ public class SwitchSession implements ProgramOrder {
         //since the arguments are already testet
         Session newActiveSession = SessionManager.getSessions().get(arguments[0]);
         Session curretActiveSession = SessionManager.getActiveSession();
-        SessionManager.setSession(curretActiveSession.getId(), curretActiveSession);
+        if (curretActiveSession != null) {
+            SessionManager.setSession(curretActiveSession.getId(), curretActiveSession);
+        }
         SessionManager.setActiveSession(newActiveSession);
         System.out.println(newActiveSession.getId());
     }
