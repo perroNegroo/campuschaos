@@ -4,6 +4,7 @@ import campuschaos.game.orders.GameOrder;
 import campuschaos.game.pleyer.Player;
 import campuschaos.game.pleyer.figure.Figure;
 import campuschaos.gameboard.field.Field;
+import campuschaos.program.session.Session;
 import campuschaos.program.session.SessionManager;
 
 import java.util.Arrays;
@@ -106,6 +107,18 @@ public class NewMove implements GameOrder {
 
     @Override
     public boolean availability() {
-        return false;
+        Session currentSession = SessionManager.getActiveSession();
+        if (currentSession == null) {
+            return false;
+        }
+        if (!currentSession.getGame().isThereWinner())  {
+            return false;
+        }
+        boolean didPLayerMOved = currentSession.getGame().getTurn().isDidThePlayerMoved();
+        if (didPLayerMOved) {
+            return false;
+        }
+
+        return true;
     }
 }

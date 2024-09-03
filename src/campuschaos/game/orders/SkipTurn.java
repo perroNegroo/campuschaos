@@ -1,5 +1,6 @@
 package campuschaos.game.orders;
 
+import campuschaos.program.session.Session;
 import campuschaos.program.session.SessionManager;
 
 /**
@@ -25,7 +26,20 @@ public class SkipTurn implements GameOrder {
 
     @Override
     public boolean availability() {
+        Session currentSession = SessionManager.getActiveSession();
+        if (currentSession == null) {
+            return false;
+        }
+        if (currentSession.getGame().getTurn().isDidSomeoneWin()) {
+            return false;
+        }
+        if (!currentSession.getGame().getTurn().isDidTheDieRolled()) {
+            return false;
+        }
+        if (currentSession.getGame().getTurn().isDidThePlayerMoved()) {
+            return false;
+        }
 
-        return SessionManager.getActiveSession().getGame().getTurn().isDidSomeoneWin();
+        return true;
     }
 }
