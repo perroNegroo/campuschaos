@@ -15,10 +15,15 @@ public class ValidDirections implements MoveTest {
     }
     private boolean allDirectionsAreValid(String[] directions) {
         final HashSet<String> validDirections = new HashSet<>(Set.of("up", "down", "left", "right"));
+        String lastDirection = "";
         for (int index = 1; index < directions.length; index += 2) {
             if (!validDirections.contains(directions[index])) {
                 return false;
             }
+            if (lastDirection.equals(directions[index])) {
+                return false;
+            }
+            lastDirection = directions[index];
         }
         return true;
     }
