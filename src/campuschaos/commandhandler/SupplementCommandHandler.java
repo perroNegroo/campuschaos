@@ -1,7 +1,5 @@
 package campuschaos.commandhandler;
 
-
-
 import campuschaos.game.orders.Show;
 import campuschaos.game.orders.Rematch;
 import campuschaos.game.orders.RollDice;
@@ -168,7 +166,12 @@ public class SupplementCommandHandler {
 
     private void handleMove(String[] arguments) {
         NewMove move = new NewMove();
-        move.execute(arguments);
+        if (move.availability() && move.argumentsTester(arguments))  {
+            move.execute(arguments);
+        }  else {
+            System.out.println("Error, move is not avaliable or areguments are incorrect");
+        }
+
     }
 
     private void handleStartSession(String[] arguments) {
@@ -246,7 +249,12 @@ public class SupplementCommandHandler {
 
     private void handleSkipTurn(String[] arguments) {
         SkipTurn skipTurn = new SkipTurn();
-        skipTurn.execute(null);
+        if (skipTurn.availability() && skipTurn.argumentsTester(null)) {
+            skipTurn.execute(null);
+        } else {
+            System.out.println("Error, skip turn is not available or arguments are incorrect");
+        }
+
     }
 }
 

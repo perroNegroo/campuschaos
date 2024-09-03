@@ -120,8 +120,10 @@ public class NewMove implements GameOrder {
         if (currentSession.getGame().getTurn().isDidThePlayerMoved()) {
             return false;
         }
-
-
+        Player currentPlayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
+        if (currentPlayer.getFiguresOnAction().isEmpty()) {
+            return false;
+        }
         return true;
     }
 }
