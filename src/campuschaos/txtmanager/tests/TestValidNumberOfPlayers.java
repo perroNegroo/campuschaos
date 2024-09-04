@@ -39,7 +39,7 @@ public class TestValidNumberOfPlayers implements Test {
         }
 
         int uniqueCount = uniqueLetters.size();
-        if (uniqueCount < avalibleCells * 5) {
+        if (uniqueCount * 5 < avalibleCells) {
             return false;
         }
         return uniqueCount >= 2 && uniqueCount <= 21;
