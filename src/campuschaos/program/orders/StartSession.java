@@ -109,6 +109,7 @@ public class StartSession implements ProgramOrder {
 
         int maxNumberOfPlayers = 0;
         String[][] matrix = MatrixFromFile.matrixGenerator(path);
+        assert matrix != null;
         for (String[] row: matrix) {
             for (String cell: row) {
                 if (validPLayersIds.contains(cell)) {
