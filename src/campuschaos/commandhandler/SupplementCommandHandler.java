@@ -166,25 +166,23 @@ public class SupplementCommandHandler {
 
     private void handleMove(String[] arguments) {
         NewMove move = new NewMove();
-        move.execute(arguments);
-        /*
         if (move.availability() && move.argumentsTester(arguments))  {
             move.execute(arguments);
         }  else {
             System.out.println("Error, move is not avaliable or areguments are incorrect");
         }
-
-         */
-
     }
 
     private void handleStartSession(String[] arguments) {
         StartSession newSession = new StartSession();
+        newSession.execute(arguments);
+        /*
         if (newSession.availability() && newSession.argumentsTester(arguments)) {
             newSession.execute(arguments);
         } else {
             System.out.println("Error, start session is not avaliable or areguments are incorrect");
         }
+         */
     }
 
     private void handleDeleteSession(String[] arguments) {
