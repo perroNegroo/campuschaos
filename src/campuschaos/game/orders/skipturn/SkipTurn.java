@@ -43,6 +43,9 @@ public class SkipTurn implements GameOrder {
             return false;
         }
         Player currentPlayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
+        if (currentPlayer.getFiguresOnAction().isEmpty()) {
+            return false;
+        }
         for (Figure figure: currentPlayer.getFiguresOnAction()) {
             if (GameMoveChecker.canMoveWithBFS(figure)) {
                 return false;
