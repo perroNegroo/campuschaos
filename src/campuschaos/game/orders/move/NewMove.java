@@ -38,7 +38,6 @@ public class NewMove implements GameOrder {
         int oldColPosition = chosenFigure.getColumnNumberCurrentPosition();
         Field oldCell = gameBoard[oldRowPosition][oldColPosition];
 
-
         int [] newPosition = newPosition(chosenFigure, directions);
         int newRowPosition = newPosition[0];
         int newColPosition = newPosition[1];
@@ -62,7 +61,7 @@ public class NewMove implements GameOrder {
                 return;
         }
         // este metodo fue llamado desde executeMethoiden del antiguo move
-        startingCell(oldCell);
+        startingCell(oldCell, figureId);
 
         //
         SessionManager.getActiveSession().getGame().getTurn().setDidThePlayerMoved(true);

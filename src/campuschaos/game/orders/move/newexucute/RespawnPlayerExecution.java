@@ -12,6 +12,8 @@ import campuschaos.program.session.SessionManager;
  * @author uktup
  */
 public final class RespawnPlayerExecution {
+    private static int forestRowPosition;
+    private static int forestColPosition;
     private RespawnPlayerExecution() { }
     /**
      * Handles the player's respawn at the specified position on the game board.
@@ -40,6 +42,8 @@ public final class RespawnPlayerExecution {
             ForestField forestField = forestFieldGetter();
             assert forestField != null;
             forestField.getFiguresInTheForest().add(figure);
+            figure.assignRowAndColumnNumber(forestRowPosition, forestColPosition);
+
 
             String playerOnTheCell = ((PathTownField) newCell).getPlayerOnTheField().getPlayerId().toUpperCase();
             System.out.println("Player " + currentPlayerId + " has hit Player " + playerOnTheCell + ".");
@@ -50,12 +54,18 @@ public final class RespawnPlayerExecution {
 
     private static ForestField forestFieldGetter() {
         Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
+        int rowNumber = 0;
         for (Field[] row: gameBoard) {
+            int colNumber = 0;
             for (Field cell: row) {
                 if (cell instanceof ForestField) {
+                    forestRowPosition = rowNumber;
+                    forestColPosition = colNumber;
                     return (ForestField) cell;
                 }
+                colNumber++;
             }
+            rowNumber++;
         }
         return null;
     }

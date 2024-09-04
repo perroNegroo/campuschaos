@@ -3,6 +3,7 @@ package campuschaos.gameboard.field;
 import campuschaos.game.pleyer.figure.Figure;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 /**
  * The {@code ForestField} class implements the {@code Field} interface to represent a
@@ -13,6 +14,7 @@ import java.util.ArrayList;
  */
 public class ForestField implements Field {
     private final String signature;
+
     private ArrayList<Figure> figuresInTheForest = new ArrayList<>();
     /**
      * Constructs a {@code ForestField} with the specified signature.
@@ -62,5 +64,13 @@ public class ForestField implements Field {
      */
     public void setFiguresInTheForest(ArrayList<Figure> figuresInTheForest) {
         this.figuresInTheForest = figuresInTheForest;
+    }
+
+    /**
+     * remove  a figure on the list by a given figure Id.
+     * @param figureId
+     */
+    public void removeFigureinTheForest(String figureId) {
+        figuresInTheForest.removeIf(figure -> Objects.equals(figure.getFigureId(), figureId));
     }
 }

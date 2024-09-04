@@ -1,9 +1,11 @@
 package campuschaos.game.orders.move.newexucute;
 
+
 import campuschaos.gameboard.field.Field;
 import campuschaos.gameboard.field.GameField;
-import campuschaos.gameboard.field.StartField;
 import campuschaos.gameboard.field.TownField;
+import campuschaos.gameboard.field.StartField;
+import campuschaos.gameboard.field.ForestField;
 
 /**
  * The {@code StartingCellExecution} class provides a utility method for clearing the player and figure
@@ -18,8 +20,9 @@ public final class StartingCellExecution {
      * reset the state of the cell after a player or figure has moved.
      *
      * @param oldCell the cell to be cleared.
+     * @param figureId gives the id of the current figure.
      */
-    public static void startingCell(Field oldCell) {
+    public static void startingCell(Field oldCell, String figureId) {
         if (oldCell instanceof GameField) {
             ((GameField) oldCell).setPlayerOnTheField(null);
             ((GameField) oldCell).setFigureOnTheField(null);
@@ -31,6 +34,9 @@ public final class StartingCellExecution {
         if (oldCell instanceof StartField) {
             ((StartField) oldCell).setPlayerOnTheField(null);
             ((StartField) oldCell).setFigureOnTheField(null);
+        }
+        if (oldCell instanceof ForestField) {
+            ((ForestField) oldCell).removeFigureinTheForest(figureId);
         }
     }
 }
