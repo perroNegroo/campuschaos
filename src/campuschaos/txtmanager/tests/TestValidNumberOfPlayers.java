@@ -32,14 +32,15 @@ public class TestValidNumberOfPlayers implements Test {
                     }
                     uniqueLetters.add(cell);
                 }
-                if (cell != null && NOT_VALID_PLAYER_ID.contains(cell.toLowerCase()) && !cell.isEmpty()) {
+                assert cell != null;
+                if (NOT_VALID_PLAYER_ID.contains(cell.toLowerCase())) {
                     avalibleCells++;
                 }
             }
         }
 
         int uniqueCount = uniqueLetters.size();
-        if (uniqueCount * 5 < avalibleCells) {
+        if (uniqueCount * 5 > avalibleCells) {
             return false;
         }
         return uniqueCount >= 2 && uniqueCount <= 21;

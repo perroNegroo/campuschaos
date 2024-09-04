@@ -22,7 +22,7 @@ public final class GameBoardTestManager {
      * @param matrix is the give matrix of the map.
      * @return true if the matrix is valid.
      */
-    public static boolean gameboardTester(String[][] matrix)  {
+    public static boolean gameBoardTester(String[][] matrix)  {
         Test2X2 test2X2 = new Test2X2();
         TestNoIsolatedField noIsolatedField = new TestNoIsolatedField();
         TestUniqueEndfield uniqueEndfield = new TestUniqueEndfield();

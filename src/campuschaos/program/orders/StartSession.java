@@ -30,7 +30,7 @@ public class StartSession implements ProgramOrder {
             }
             String[][] matrix = MatrixFromFile.matrixGenerator(filePath);
 
-            if (GameBoardTestManager.gameboardTester(matrix)) {
+            if (GameBoardTestManager.gameBoardTester(matrix)) {
                 SessionManager.setSession(id, session);
                 SessionManager.setActiveSession(session);
                 setterSessionNumber(session);
@@ -51,7 +51,7 @@ public class StartSession implements ProgramOrder {
                     System.out.println(formattedRow);
                 }
 
-                System.out.println("Error, the board is not valid");
+                System.out.println("Error, the board is not valid inside");
             }
         } else {
             String[][] matrix = MatrixFromFile.matrixGenerator(filePath);
@@ -61,7 +61,7 @@ public class StartSession implements ProgramOrder {
                 System.out.println(formattedRow);
             }
 
-            System.out.println("Error, the board is not valid");
+            System.out.println("Error, the board is not valid outside");
         }
 
     }
