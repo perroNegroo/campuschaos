@@ -7,7 +7,6 @@ import campuschaos.txtmanager.GameBoardTestManager;
 import campuschaos.txtmanager.MatrixFromFile;
 
 import java.io.File;
-import java.util.Arrays;
 import java.util.Set;
 import java.util.regex.Pattern;
 
@@ -48,9 +47,11 @@ public class StartSession implements ProgramOrder {
         } else {
             assert matrix != null;
             for (String[] row: matrix) {
-                System.out.println(Arrays.toString(row));
+                for (String signature: row) {
+                    System.out.println(signature);
+                }
             }
-            System.out.println("Error, the board is not valid");
+            //System.out.println("Error, the board is not valid");
         }
     }
 
