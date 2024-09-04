@@ -48,8 +48,9 @@ public class StartSession implements ProgramOrder {
             assert matrix != null;
             for (String[] row: matrix) {
                 for (String signature: row) {
-                    System.out.println(signature);
+                    System.out.print(signature);
                 }
+                System.out.println();
             }
             //System.out.println("Error, the board is not valid");
         }
