@@ -1,9 +1,10 @@
 package campuschaos.game.orders.move.newexucute;
 
 import campuschaos.gameboard.field.Field;
-import campuschaos.gameboard.field.EndField;
 import campuschaos.gameboard.field.PathField;
 import campuschaos.gameboard.field.PathTownField;
+import campuschaos.gameboard.field.EndField;
+import campuschaos.gameboard.field.SecurityField;
 import campuschaos.gameboard.field.ObstacleField;
 import campuschaos.gameboard.field.ObstacletownField;
 import campuschaos.program.session.SessionManager;
@@ -46,6 +47,9 @@ public final class ActinDefiner {
         }
         if (newCell instanceof PathTownField && ((PathTownField) newCell).getPlayerOnTheField() != null) {
             return "player";
+        }
+        if (newCell instanceof SecurityField && ((SecurityField) newCell).getPlayerOnTheField() == null) {
+            return "free";
         }
         return "unknown";
     }

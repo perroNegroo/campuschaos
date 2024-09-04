@@ -58,7 +58,8 @@ public class NewMove implements GameOrder {
                 setFigureOnTheNewCell(newRowPosition, newColPosition, figureId);
                 break;
             default:
-                break;
+                System.out.println("void");
+                return;
         }
         // este metodo fue llamado desde executeMethoiden del antiguo move
         startingCell(oldCell);

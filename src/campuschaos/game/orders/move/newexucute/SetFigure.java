@@ -2,12 +2,14 @@ package campuschaos.game.orders.move.newexucute;
 
 import campuschaos.game.pleyer.Player;
 import campuschaos.game.pleyer.figure.Figure;
+
 import campuschaos.gameboard.field.Field;
 import campuschaos.gameboard.field.GameField;
-import campuschaos.gameboard.field.EndField;
 import campuschaos.gameboard.field.PathField;
 import campuschaos.gameboard.field.PathTownField;
 import campuschaos.gameboard.field.TownField;
+import campuschaos.gameboard.field.EndField;
+import campuschaos.gameboard.field.SecurityField;
 import campuschaos.program.session.SessionManager;
 
 /**
@@ -48,6 +50,10 @@ public final class SetFigure {
 
             String currentPlayerId  = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
             System.out.println("Player " + currentPlayerId + " has won!");
+        }
+        if (newCell instanceof SecurityField) {
+            ((SecurityField) newCell).setPlayerOnTheField(currentPlayer);
+            ((SecurityField) newCell).setFigureOnTheField(chosenFigure);
         }
     }
 
