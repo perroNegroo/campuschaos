@@ -46,7 +46,6 @@ public final class MatrixFromFile {
             return matrix;
 
         } catch (IOException e) {
-            //System.err.println("Error, file is empty or could not be read.");
             return new String[][] {};
         }
     }

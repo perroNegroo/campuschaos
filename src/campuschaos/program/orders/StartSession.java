@@ -23,29 +23,38 @@ public class StartSession implements ProgramOrder {
         String id = arguments[0];
         String filePath = arguments[1];
         int numberOfPLayers = parseInteger(arguments[2]);
+        if (arguments(arguments)) {
+            Session session = new Session(id, filePath, numberOfPLayers);
+            if (arguments.length == 4) {
+                session.setSeed(parseLong(arguments[3]));
+            }
+            String[][] matrix = MatrixFromFile.matrixGenerator(filePath);
 
-        Session session = new Session(id, filePath, numberOfPLayers);
-        if (arguments.length == 4) {
-            session.setSeed(parseLong(arguments[3]));
-        }
-        String[][] matrix = MatrixFromFile.matrixGenerator(filePath);
+            if (GameBoardTestManager.gameboardTester(matrix)) {
+                SessionManager.setSession(id, session);
+                SessionManager.setActiveSession(session);
+                setterSessionNumber(session);
 
-        if (GameBoardTestManager.gameboardTester(matrix)) {
-            SessionManager.setSession(id, session);
-            SessionManager.setActiveSession(session);
-            setterSessionNumber(session);
+                Show show = new Show();
+                show.execute(null);
 
-            Show show = new Show();
-            show.execute(null);
+                System.out.println(id);
 
-            System.out.println(id);
+                session.getGame().gameLoop();
+                String currentPlayerId = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
+                System.out.println("It's player " + currentPlayerId + "'s turn.");
 
-            session.getGame().gameLoop();
-            String currentPlayerId = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
-            System.out.println("It's player " + currentPlayerId + "'s turn.");
+            } else {
+                for (String[] row: matrix) {
+                    String formattedRow = String.join("", row);
+                    formattedRow = formattedRow.replaceAll("\\s+$", "");
+                    System.out.println(formattedRow);
+                }
 
+                System.out.println("Error, the board is not valid");
+            }
         } else {
-            assert matrix != null;
+            String[][] matrix = MatrixFromFile.matrixGenerator(filePath);
             for (String[] row: matrix) {
                 String formattedRow = String.join("", row);
                 formattedRow = formattedRow.replaceAll("\\s+$", "");
@@ -54,6 +63,7 @@ public class StartSession implements ProgramOrder {
 
             System.out.println("Error, the board is not valid");
         }
+
     }
 
     @Override

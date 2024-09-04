@@ -166,11 +166,15 @@ public class SupplementCommandHandler {
 
     private void handleMove(String[] arguments) {
         NewMove move = new NewMove();
+        move.execute(arguments);
+        /*
         if (move.availability() && move.argumentsTester(arguments))  {
             move.execute(arguments);
         }  else {
             System.out.println("Error, move is not avaliable or areguments are incorrect");
         }
+
+         */
 
     }
 
