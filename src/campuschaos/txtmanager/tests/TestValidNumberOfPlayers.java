@@ -11,9 +11,10 @@ import java.util.Set;
  */
 public class TestValidNumberOfPlayers implements Test {
 
-    private static final Set<String> ALPHABET_SET = Set.of(
+    private static final Set<String> VALID_PLAYER_ID = Set.of(
             "a", "b", "c", "d", "e", "g", "h", "i", "j", "k", "l", "m", "n", "q", "r", "s", "u", "v", "w", "x", "y"
     );
+    private static final Set<String> NOT_VALID_PLAYER_ID = Set.of("p", "o", "z", "t");
 
     @Override
     public boolean test(String[][] matrix) {
@@ -22,18 +23,25 @@ public class TestValidNumberOfPlayers implements Test {
 
     private boolean validateMatrixString(String[][] matrix) {
         Set<String> uniqueLetters = new HashSet<>();
-
+        int avalibleCells = 0;
         for (String[] strings : matrix) {
             for (String cell : strings) {
-                if (ALPHABET_SET.contains(cell) && cell != null && !cell.isEmpty()) {
+                if (VALID_PLAYER_ID.contains(cell) && cell != null && !cell.isEmpty()) {
                     if (uniqueLetters.contains(cell)) {
                         return false; // Letter appears more than once
                     }
                     uniqueLetters.add(cell);
                 }
+                if (cell != null && NOT_VALID_PLAYER_ID.contains(cell.toLowerCase()) && !cell.isEmpty()) {
+                    avalibleCells++;
+                }
             }
         }
+
         int uniqueCount = uniqueLetters.size();
+        if (uniqueCount < avalibleCells * 5) {
+            return false;
+        }
         return uniqueCount >= 2 && uniqueCount <= 21;
     }
 }

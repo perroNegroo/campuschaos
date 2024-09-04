@@ -149,12 +149,9 @@ public class StartSession implements ProgramOrder {
     }
     private int parseInteger(String input) {
         try {
-            // Attempt to parse the input string to an integer
             return Integer.parseInt(input);
         } catch (NumberFormatException e) {
-            // Handle the case where the string is not a valid integer
-            System.out.println("Invalid input: '" + input + "' is not a valid integer.");
-            return Integer.MIN_VALUE; // Return null or handle the error as needed
+            return Integer.MIN_VALUE;
         }
     }
 }
