@@ -2,6 +2,8 @@ package campuschaos.game.orders.skipturn;
 
 import campuschaos.game.pleyer.figure.Figure;
 import campuschaos.gameboard.field.Field;
+import campuschaos.gameboard.field.PathField;
+import campuschaos.gameboard.field.PathTownField;
 import campuschaos.program.session.SessionManager;
 
 import java.util.LinkedList;
@@ -44,34 +46,34 @@ public final class GameMoveChecker {
         int diceValue = SessionManager.getActiveSession().getGame().getTurn().getDieValue();
         int numRows = board.length;
         int numCols = board[0].length;
-
         // Start position of the figure
         //int startRow = figure.getRowNumberCurrentPosition();
         //int startCol = figure.getColumnNumberCurrentPosition();
-
         // Directions for moving (up, down, left, right)
         int[] rowDir = {-1, 1, 0, 0};
         int[] colDir = {0, 0, -1, 1};
-
         // BFS Queue to explore each position
         Queue<Position> queue = new LinkedList<>();
         boolean[][] visited = new boolean[numRows][numCols];
-
         // Enqueue the start position
         queue.add(new Position(startRow, startCol, 0));
         visited[startRow][startCol] = true;
 
         while (!queue.isEmpty()) {
             Position current = queue.poll();
-
             // If we've moved exactly the number of dice steps, check if it's an accessible field
             if (current.steps == diceValue) {
-                if (board[current.row][current.col].isItAccessible()) {
+                Field landingCell = board[current.row][current.col];
+                if (landingCell.isItAccessible()) {
+                    if (landingCell instanceof PathField && ((PathField) landingCell).getPlayerOnTheField() != null) {
+                        continue;
+                    } else if (landingCell instanceof PathTownField && ((PathTownField) landingCell).getPlayerOnTheField() != null) {
+                        continue;
+                    }
                     return true; // A valid move is found
                 }
                 continue; // If not accessible, continue checking other positions
             }
-
             // Explore all 4 possible directions (up, down, left, right)
             for (int i = 0; i < 4; i++) {
                 int newRow = current.row + rowDir[i];
