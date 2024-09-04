@@ -52,7 +52,7 @@ public class StartSession implements ProgramOrder {
                 System.out.println(formattedRow);
             }
 
-            //System.out.println("Error, the board is not valid");
+            System.out.println("Error, the board is not valid");
         }
     }
 
