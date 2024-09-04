@@ -43,6 +43,8 @@ public class StartSession implements ProgramOrder {
             String currentPlayerId = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
             System.out.println("It's player " + currentPlayerId + "'s turn.");
 
+        } else {
+            System.out.println("Error, the board is not valid");
         }
     }
 
