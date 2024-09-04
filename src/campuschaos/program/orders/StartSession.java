@@ -7,6 +7,7 @@ import campuschaos.txtmanager.GameBoardTestManager;
 import campuschaos.txtmanager.MatrixFromFile;
 
 import java.io.File;
+import java.util.Arrays;
 import java.util.Set;
 import java.util.regex.Pattern;
 
@@ -29,6 +30,7 @@ public class StartSession implements ProgramOrder {
             session.setSeed(parseLong(arguments[3]));
         }
         String[][] matrix = MatrixFromFile.matrixGenerator(filePath);
+
         if (GameBoardTestManager.gameboardTester(matrix)) {
             SessionManager.setSession(id, session);
             SessionManager.setActiveSession(session);
@@ -44,8 +46,9 @@ public class StartSession implements ProgramOrder {
             System.out.println("It's player " + currentPlayerId + "'s turn.");
 
         } else {
+            assert matrix != null;
             for (String[] row: matrix) {
-                System.out.println(row);
+                System.out.println(Arrays.toString(row));
             }
             System.out.println("Error, the board is not valid");
         }
