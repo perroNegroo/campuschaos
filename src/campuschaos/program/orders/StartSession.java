@@ -44,6 +44,9 @@ public class StartSession implements ProgramOrder {
             System.out.println("It's player " + currentPlayerId + "'s turn.");
 
         } else {
+            for (String[] row: matrix) {
+                System.out.println(row);
+            }
             System.out.println("Error, the board is not valid");
         }
     }
