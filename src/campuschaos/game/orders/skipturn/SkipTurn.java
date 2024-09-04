@@ -1,5 +1,8 @@
-package campuschaos.game.orders;
+package campuschaos.game.orders.skipturn;
 
+import campuschaos.game.orders.GameOrder;
+import campuschaos.game.pleyer.Player;
+import campuschaos.game.pleyer.figure.Figure;
 import campuschaos.program.session.Session;
 import campuschaos.program.session.SessionManager;
 
@@ -21,7 +24,7 @@ public class SkipTurn implements GameOrder {
 
     @Override
     public boolean argumentsTester(String[] arguments) {
-        return true;
+        return arguments.length == 0;
     }
 
     @Override
@@ -39,7 +42,12 @@ public class SkipTurn implements GameOrder {
         if (currentSession.getGame().getTurn().isDidThePlayerMoved()) {
             return false;
         }
-
+        Player currentPlayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
+        for (Figure figure: currentPlayer.getFiguresOnAction()) {
+            if (GameMoveChecker.canMoveWithBFS(figure)) {
+                return false;
+            }
+        }
         return true;
     }
 }

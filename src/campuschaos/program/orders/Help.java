@@ -6,7 +6,7 @@ import campuschaos.game.orders.Rematch;
 import campuschaos.game.orders.RollDice;
 import campuschaos.game.orders.NewFigure;
 import campuschaos.game.orders.Show;
-import campuschaos.game.orders.SkipTurn;
+import campuschaos.game.orders.skipturn.SkipTurn;
 
 import campuschaos.game.orders.move.MoveObstacle;
 import campuschaos.game.orders.move.NewMove;

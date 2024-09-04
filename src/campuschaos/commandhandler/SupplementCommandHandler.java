@@ -5,7 +5,7 @@ import campuschaos.game.orders.Rematch;
 import campuschaos.game.orders.RollDice;
 import campuschaos.game.orders.move.MoveObstacle;
 import campuschaos.game.orders.NewFigure;
-import campuschaos.game.orders.SkipTurn;
+import campuschaos.game.orders.skipturn.SkipTurn;
 import campuschaos.game.orders.CurrentPlayer;
 import campuschaos.game.orders.move.NewMove;
 
@@ -251,7 +251,7 @@ public class SupplementCommandHandler {
 
     private void handleSkipTurn(String[] arguments) {
         SkipTurn skipTurn = new SkipTurn();
-        if (skipTurn.availability() && skipTurn.argumentsTester(null)) {
+        if (skipTurn.availability() && skipTurn.argumentsTester(arguments)) {
             skipTurn.execute(null);
         } else {
             System.out.println("Error, skip turn is not available or arguments are incorrect");
