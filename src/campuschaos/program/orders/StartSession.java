@@ -110,9 +110,6 @@ public class StartSession implements ProgramOrder {
         int maxNumberOfPlayers = 0;
         String[][] matrix = MatrixFromFile.matrixGenerator(path);
         for (String[] row: matrix) {
-            if (row == null) {
-                return false;
-            }
             for (String cell: row) {
                 if (validPLayersIds.contains(cell)) {
                     maxNumberOfPlayers++;
@@ -137,7 +134,7 @@ public class StartSession implements ProgramOrder {
         try {
             return Long.parseLong(number);
         } catch (NumberFormatException e) {
-            return null;
+            return Long.MIN_VALUE;
         }
     }
     private int parseInteger(String input) {
@@ -147,7 +144,7 @@ public class StartSession implements ProgramOrder {
         } catch (NumberFormatException e) {
             // Handle the case where the string is not a valid integer
             System.out.println("Invalid input: '" + input + "' is not a valid integer.");
-            return 0; // Return null or handle the error as needed
+            return Integer.MIN_VALUE; // Return null or handle the error as needed
         }
     }
 }
