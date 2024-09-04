@@ -28,10 +28,8 @@ public class ForestField implements Field {
     @Override
     public String signatureDisplay() {
         if (figuresInTheForest.isEmpty()) {
-            //System.out.print(signature);
             return signature;
         } else {
-            //System.out.print(signature.toUpperCase());
             return signature.toUpperCase();
         }
 
