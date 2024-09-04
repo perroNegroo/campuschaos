@@ -35,17 +35,19 @@ public final class GameMoveChecker {
      * The first (diceValue - 1) steps must be on jumpable fields, and the final step must be on an accessible field.
      *
      * @param figure the figure to check for possible moves
+     * @param startRow row position of the figure
+     * @param startCol column position of the figure
      * @return true if the figure can move based on the dice value, false otherwise
      */
-    public static boolean canMoveWithBFS(Figure figure) {
+    public static boolean canMoveWithBFS(Figure figure, int startRow, int startCol) {
         Field[][] board = SessionManager.getActiveSession().getGame().getGameBoard();
         int diceValue = SessionManager.getActiveSession().getGame().getTurn().getDieValue();
         int numRows = board.length;
         int numCols = board[0].length;
 
         // Start position of the figure
-        int startRow = figure.getRowNumberCurrentPosition();
-        int startCol = figure.getColumnNumberCurrentPosition();
+        //int startRow = figure.getRowNumberCurrentPosition();
+        //int startCol = figure.getColumnNumberCurrentPosition();
 
         // Directions for moving (up, down, left, right)
         int[] rowDir = {-1, 1, 0, 0};

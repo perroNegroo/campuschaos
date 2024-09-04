@@ -6,6 +6,8 @@ import campuschaos.game.pleyer.figure.Figure;
 import campuschaos.program.session.Session;
 import campuschaos.program.session.SessionManager;
 
+import static campuschaos.game.orders.skipturn.GameMoveChecker.canMoveWithBFS;
+
 /**
  * The {@code SkipTurn} class implements the {@code GameOrder} interface to handle
  * the action of skipping the current player's turn in the campuschaos.commandhandler.game. This class is responsible
@@ -43,12 +45,16 @@ public class SkipTurn implements GameOrder {
             return false;
         }
         Player currentPlayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
-        if (currentPlayer.getFiguresOnAction().isEmpty()) {
-            return false;
-        }
         for (Figure figure: currentPlayer.getFiguresOnAction()) {
-            if (GameMoveChecker.canMoveWithBFS(figure)) {
+            int startRow = figure.getRowNumberCurrentPosition();
+            int startCol = figure.getColumnNumberCurrentPosition();
+            if (canMoveWithBFS(figure, startRow, startCol)) {
                 return false;
+            }
+            if (!currentPlayer.getFigures().isEmpty()) {
+                if (canMoveWithBFS(figure, figure.getRowNumberStartPosition(), figure.getColumnNumberStartPosition())) {
+                    return false;
+                }
             }
         }
         return true;
