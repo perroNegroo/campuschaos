@@ -1,6 +1,8 @@
 package campuschaos.game.orders.move;
 
 import campuschaos.game.orders.GameOrder;
+import campuschaos.game.orders.move.movetests.LegalPathGPT;
+import campuschaos.game.orders.move.movetests.ValidDirections;
 import campuschaos.game.pleyer.Player;
 import campuschaos.game.pleyer.figure.Figure;
 import campuschaos.gameboard.field.Field;
@@ -8,6 +10,8 @@ import campuschaos.program.session.Session;
 import campuschaos.program.session.SessionManager;
 
 import java.util.Arrays;
+import java.util.List;
+import java.util.Set;
 
 import static campuschaos.game.orders.move.newexucute.RespawnPlayerExecution.playerRespawn;
 import static campuschaos.game.orders.move.newexucute.StartingCellExecution.startingCell;
@@ -54,7 +58,6 @@ public class NewMove implements GameOrder {
                 setFigureOnTheNewCell(newRowPosition, newColPosition, figureId);
                 break;
             default:
-                //System.out.println(cellType);
                 break;
         }
         // este metodo fue llamado desde executeMethoiden del antiguo move
@@ -102,7 +105,74 @@ public class NewMove implements GameOrder {
 
     @Override
     public boolean argumentsTester(String[] arguments) {
+        //test the size of the arguments
+        if (arguments.length < 3) {
+            return false;
+        }
+        //Checks if the Id of the figure is on the current player fugures on action
+        String figureId = arguments[0];
+        Player currentplayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
+        if (currentplayer.getSpecificFigureOnAction(figureId) == null) {
+            return false;
+        }
+        //check if the directions are Valid
+        final String[] directions = Arrays.copyOfRange(arguments, 1, arguments.length);
+        ValidDirections validDirections = new ValidDirections();
+        if (!validDirections.valid(directions)) {
+            return false;
+        }
+        // is the summ all commands same as the Die
+        if (!isTheSumOfCommandsEqualToTheDieValue(directions)) {
+            return false;
+        }
+
+        // legalPathOntheway
+        LegalPathGPT legalPath = new LegalPathGPT();
+        Figure chosenFigure = currentplayer.getSpecificFigureOnAction(figureId);
+        if (!legalPath.test(chosenFigure, directions)) {
+            return false;
+        }
+
+        // celda de caida
+        int[] targetPosition = newPosition(chosenFigure, directions);
+        Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
+        Field targetCell = gameBoard[targetPosition[0]][targetPosition[1]];
+        if (!targetCell.isItAccessible()) {
+            return false;
+        }
+        // ver como probar que no se repita celda
+        Set<List<Integer>> coordinatesMoves = legalPath.getCoordinatesMoves();
+        coordinatesMoves.add(Arrays.asList(targetPosition[0], targetPosition[1]));
+        final int dieValue = SessionManager.getActiveSession().getGame().getTurn().getDieValue();
+
+        if (coordinatesMoves.size() != dieValue) {
+            return false;
+        }
+
         return true;
+    }
+
+
+    private boolean isTheSumOfCommandsEqualToTheDieValue(String[] directionsValues) {
+        int possibleDirectionsValue = 0;
+        for (int index = 0; index < directionsValues.length; index += 2) {
+            if (tryParseInt(directionsValues[index])) {
+                possibleDirectionsValue += Integer.parseInt(directionsValues[index]);
+            } else {
+                return false;
+            }
+        }
+        final int currentDieValue = SessionManager.getActiveSession().getGame().getTurn().getDieValue();
+
+        return possibleDirectionsValue == currentDieValue;
+    }
+    private boolean tryParseInt(String value) {
+        try {
+            Integer.parseInt(value);
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 
     @Override
@@ -124,7 +194,6 @@ public class NewMove implements GameOrder {
         if (currentPlayer.getFiguresOnAction().isEmpty()) {
             return false;
         }
-
 
         return true;
     }
