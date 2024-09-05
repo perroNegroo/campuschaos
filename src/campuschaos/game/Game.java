@@ -18,7 +18,7 @@ import java.util.TreeSet;
  * @author uktup
  */
 public class Game {
-    private static final String TURN_MESSAGE_FORMAT = "It's player %s's turn.";
+    private static final String TURN_MESSAGE_FORMAT = "It's player %s's turn.%n";
     private final HashMap<String, Player> players;
     private Field[][] gameBoard;
     private final int numberOfPlayers;
