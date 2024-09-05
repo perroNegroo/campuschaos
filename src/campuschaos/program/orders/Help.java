@@ -1,6 +1,9 @@
 package campuschaos.program.orders;
 
 
+
+
+import campuschaos.game.orders.GameOrder;
 import campuschaos.game.orders.CurrentPlayer;
 import campuschaos.game.orders.Rematch;
 import campuschaos.game.orders.RollDice;
@@ -19,7 +22,7 @@ import java.util.TreeMap;
  * This class implements the {@code ProgramOrder} interface.
  * @author uktup
  */
-public class Help implements ProgramOrder {
+public class Help implements GameOrder {
     private enum Command {
         CURRENT_PLAYER("Displays the current player's turn.", "CurrentPlayer"),
         DELETE_SESSION("Deletes the current session.", "DeleteSession"),
