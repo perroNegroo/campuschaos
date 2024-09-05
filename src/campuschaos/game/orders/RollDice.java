@@ -41,6 +41,7 @@ public class RollDice implements GameOrder {
         }
         return false;
     }
+
     @Override
     public boolean availability() {
         Session currentSession = SessionManager.getActiveSession();
@@ -54,21 +55,26 @@ public class RollDice implements GameOrder {
         Turn currentTurn = currentGame.getTurn();
         return !currentTurn.didTheDieRolled();
     }
+
     private boolean isValidSingleArgument(String[] arguments) {
         return arguments.length == 1;
     }
+
     private void rollDie(Turn turn, int dieValue) {
         turn.setDieValue(dieValue);
         turn.setDidTheDieRolled(true);
         System.out.println(dieValue);
     }
+
     private int rollDieWithRandom(Session session) {
         Random random = session.getRandomGenerator();
         return random.nextInt(DIE_MAX_VALUE) + 1;
     }
+
     private boolean isSeedAvailable(Session session) {
         return session.getSeed() != null;
     }
+
     private boolean isValidDieValue(String argument, Session session) {
         if (session.getSeed() == null) {
             int dieValue = parseInteger(argument);
@@ -76,9 +82,11 @@ public class RollDice implements GameOrder {
         }
         return false;
     }
+
     private boolean isDieValueWithinRange(int dieValue) {
         return dieValue >= DIE_MIN_VALUE && dieValue <= DIE_MAX_VALUE;
     }
+
     private int parseInteger(String input) {
         try {
             return Integer.parseInt(input);
@@ -86,4 +94,5 @@ public class RollDice implements GameOrder {
             return Integer.MIN_VALUE;
         }
     }
+
 }
