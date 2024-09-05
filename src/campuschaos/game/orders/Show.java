@@ -8,10 +8,11 @@ import campuschaos.program.session.SessionManager;
 /**
  * The {@code Show} class implements the {@code GameOrder} interface to handle the
  * action of displaying the current game board. This class is responsible for printing
- * the gameboard to the console, providing a visual representation of the game's state.
+ * the game-board to the console, providing a visual representation of the game's state.
  * @author uktup
  */
 public class Show implements GameOrder {
+    private static final String SPACE = " ";
 
     @Override
     public void execute(String[] arguments) {
@@ -31,31 +32,33 @@ public class Show implements GameOrder {
 
     private void gameBoardPrinter() {
         Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
-        String[] printableGameboard = new String[gameBoard.length];
-        int rowIndex = 0;
-        for (Field[] row: gameBoard) {
-            StringBuilder printableRow = new StringBuilder();
-            for (Field cell: row) {
-                printableRow.append(cell.signatureDisplay());
-            }
-            printableGameboard[rowIndex] = String.valueOf(printableRow);
-            rowIndex++;
-        }
 
-        for (String row : printableGameboard) {
-            System.out.println(keepLeadingSpaces(row));
+        for (Field[] row : gameBoard) {
+            String rowOutput = buildRowOutput(row);
+            System.out.println(rowOutput);
         }
+    }
+
+    private String buildRowOutput(Field[] row) {
+        StringBuilder rowBuilder = new StringBuilder();
+        for (Field cell : row) {
+            rowBuilder.append(cell.signatureDisplay());
+        }
+        return keepLeadingSpaces(rowBuilder.toString());
     }
 
     private String keepLeadingSpaces(String input) {
-        // Find the number of leading spaces
-        int leadingSpaces = 0;
-        while (leadingSpaces < input.length() && Character.isWhitespace(input.charAt(leadingSpaces))) {
-            leadingSpaces++;
-        }
-        // Remove trailing spaces from the substring that starts after the leading spaces
-        String trimmedString = input.substring(leadingSpaces).replaceAll("\\s+$", "");
-        // Reconstruct the string with leading spaces
-        return " ".repeat(leadingSpaces) + trimmedString;
+        int leadingSpaces = countLeadingSpaces(input);
+        String trimmedString = input.trim();
+        return SPACE.repeat(leadingSpaces) + trimmedString;
     }
+
+    private int countLeadingSpaces(String input) {
+        int count = 0;
+        while (count < input.length() && Character.isWhitespace(input.charAt(count))) {
+            count++;
+        }
+        return count;
+    }
+
 }
