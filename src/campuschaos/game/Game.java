@@ -13,12 +13,12 @@ import java.util.TreeSet;
 
 
 /**
- * The {@code Game} class manages the overall state and flow of a campuschaos.commandhandler.game session,
- * including player management, campuschaos.commandhandler.game board state, and turn progression.
+ * The {@code Game} class manages the overall state and flow of a game session,
+ * including player management, game board state, and turn progression.
  * @author uktup
  */
 public class Game {
-
+    private static final String TURN_MESSAGE_FORMAT = "It's player %s's turn.";
     private final HashMap<String, Player> players;
     private Field[][] gameBoard;
     private final int numberOfPlayers;
@@ -59,7 +59,7 @@ public class Game {
     public void gameLoop() {
         if (isThereWinner() && turn.isTurnCompleted()) {
             increaseCurrentPlayerIndex();
-            System.out.println("It's player " + playersId[currentPlayerIndex % players.size()].toUpperCase() + "'s turn.");
+            outputPrinter();
             turn.turnReset();
         }
     }
@@ -123,6 +123,11 @@ public class Game {
      */
     public Player getCurrentPlayer() {
         return currentPlayer;
+    }
+
+    private void outputPrinter() {
+        String currentPlayerId = playersId[currentPlayerIndex % players.size()].toUpperCase();
+        System.out.printf(TURN_MESSAGE_FORMAT, currentPlayerId);
     }
 
 }
