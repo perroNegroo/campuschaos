@@ -3,7 +3,6 @@ package campuschaos.game.orders.move.newexucute;
 
 import campuschaos.gameboard.field.Field;
 import campuschaos.gameboard.field.GameField;
-import campuschaos.gameboard.field.TownField;
 import campuschaos.gameboard.field.StartField;
 import campuschaos.gameboard.field.ForestField;
 
@@ -26,10 +25,6 @@ public final class StartingCellExecution {
         if (oldCell instanceof GameField) {
             ((GameField) oldCell).setPlayerOnTheField(null);
             ((GameField) oldCell).setFigureOnTheField(null);
-        }
-        if (oldCell instanceof TownField) {
-            ((TownField) oldCell).setPlayerOnTheField(null);
-            ((TownField) oldCell).setFigureOnTheField(null);
         }
         if (oldCell instanceof StartField) {
             ((StartField) oldCell).setPlayerOnTheField(null);
