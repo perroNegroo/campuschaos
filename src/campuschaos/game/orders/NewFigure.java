@@ -70,9 +70,7 @@ public class NewFigure implements GameOrder {
             return false;
         }
         if (startField instanceof StartField) {
-            if (((StartField) startField).getPlayerOnTheField() != null) {
-                return false;
-            }
+            return ((StartField) startField).getPlayerOnTheField() == null;
         }
 
 
