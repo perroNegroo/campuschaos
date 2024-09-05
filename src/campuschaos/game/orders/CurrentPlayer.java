@@ -23,7 +23,7 @@ public class CurrentPlayer implements GameOrder {
         Player currentPlayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
         String dieValue = getDieValue();
 
-        System.out.println("It's player " + currentPlayer.getPlayerId().toUpperCase() + "'s turn. Dice Roll: " + dieValue);
+        //System.out.println("It's player " + currentPlayer.getPlayerId().toUpperCase() + "'s turn. Dice Roll: " + dieValue);
         System.out.println(String.format(PLAYER_TURN_MESSAGE, currentPlayer.getPlayerId().toUpperCase(), dieValue));
     }
 
