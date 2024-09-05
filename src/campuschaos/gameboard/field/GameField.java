@@ -5,13 +5,10 @@ import campuschaos.game.player.figure.Figure;
 import campuschaos.program.session.SessionManager;
 
 /**
- * Abstract base class for fields on the campuschaos.commandhandler.game board. Implements the {@code Field} interface
- * and provides common functionality for all types of campuschaos.commandhandler.game fields. This class manages the
+ * Abstract base class for fields on the game board. Implements the {@code Field} interface
+ * and provides common functionality for all types of game fields. This class manages the
  * visual signature of the field, and tracks the player and figure currently occupying the field.
  *
- * <p>Subclasses must provide concrete implementations for the methods
- * {@code isItJumpable()} and {@code isItAccessible()} to define the specific behavior
- * of different types of campuschaos.commandhandler.game fields.</p>
  * @author uktup
  */
 public abstract class GameField implements Field {
@@ -23,18 +20,10 @@ public abstract class GameField implements Field {
     public String signatureDisplay() {
         Player currentplayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
         if (playerOnTheField == null) {
-            //System.out.print(signature);
             return signature;
         }
         if (playerOnTheField == currentplayer) {
-            // imprimir el numero de figura en la celda
-
-            //System.out.print(figureOnTheField.getFigureId().charAt(1));
             return String.valueOf(figureOnTheField.getFigureId().charAt(1));
-        }
-        if (playerOnTheField != null && playerOnTheField != currentplayer) {
-            //System.out.print(playerOnTheField.getPlayerId().toUpperCase());
-
         }
         return playerOnTheField.getPlayerId().toUpperCase();
 
