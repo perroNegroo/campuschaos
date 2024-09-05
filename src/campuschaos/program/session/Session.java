@@ -44,7 +44,7 @@ public class Session {
         this.gameBoard = BoardLauncher.lauchBoard(mapMatrix);
         this.players = MaxNumberOfPlayersGetter.playersFiller(mapMatrix);
         this.playersId = ActivePlayersIds.activePlayersIds(new TreeSet<>(players.keySet()), numberOfPlayers);
-        this.game = new Game(id, mapMatrix, numberOfPlayers);
+        this.game = new Game(mapMatrix, numberOfPlayers);
         this.seed = null;
     }
 

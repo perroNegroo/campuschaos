@@ -1,7 +1,5 @@
 package campuschaos.game.turn;
 
-
-
 /**
  * The {@code Turn} class represents a single turn in the campuschaos.commandhandler.game, managing the state of
  * various actions such as rolling the die, moving the player, and handling obstacles.

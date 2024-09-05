@@ -19,11 +19,10 @@ import java.util.TreeSet;
  */
 public class Game {
 
-    private HashMap<String, Player> players;
+    private final HashMap<String, Player> players;
     private Field[][] gameBoard;
-    private int numberOfPlayers;
+    private final int numberOfPlayers;
     private final String[] playersId;
-    private final String id;
     private Player currentPlayer;
     private int currentPlayerIndex = 0;
     private Turn turn;
@@ -31,27 +30,16 @@ public class Game {
     /**
      * Constructs a new {@code Game} instance with the specified ID, map layout, and number of players.
      *
-     * @param id the unique identifier for the campuschaos.commandhandler.game
-     * @param mapMatrix a 2D array representing the layout of the campuschaos.commandhandler.game board
-     * @param numberOfPlayers the number of players in the campuschaos.commandhandler.game
+     * @param mapMatrix a 2D array representing the layout of the game board
+     * @param numberOfPlayers the number of players in the game
      */
-    public Game(String id, String[][] mapMatrix, int numberOfPlayers) {
-        this.id = id;
+    public Game(String[][] mapMatrix, int numberOfPlayers) {
         this.gameBoard = BoardLauncher.lauchBoard(mapMatrix);
         this.numberOfPlayers = numberOfPlayers;
         this.players = MaxNumberOfPlayersGetter.playersFiller(mapMatrix);
         this.playersId = ActivePlayersIds.activePlayersIds(new TreeSet<>(players.keySet()), numberOfPlayers);
         this.currentPlayer = players.get(playersId[0]);
         this.turn = new Turn();
-    }
-
-    /**
-     * Returns the current player's index.
-     *
-     * @return the current player's index
-     */
-    public int getCurrentPlayerIndex() {
-        return currentPlayerIndex;
     }
 
     /**
@@ -65,7 +53,7 @@ public class Game {
     }
 
     /**
-     * Manages the campuschaos.commandhandler.game's main loop, progressing turns and switching players as needed.
+     * Manages the game's main loop, progressing turns and switching players as needed.
      * If the current turn is completed, moves to the next player and resets the turn.
      */
     public void gameLoop() {
@@ -77,7 +65,7 @@ public class Game {
     }
 
     /**
-     * Checks if there is a winner in the  by evaluating the end fields on the game board.
+     * Checks if there is a winner in the by evaluating the end fields on the game board.
      *
      * @return {@code true} if a player has won, {@code false} otherwise
      */
@@ -93,27 +81,18 @@ public class Game {
     }
 
     /**
-     * Returns the IDs of all players in the game.
+     * Returns the current state of the game-board.
      *
-     * @return an array of player IDs
-     */
-    public String[] getPlayersId() {
-        return playersId;
-    }
-
-    /**
-     * Returns the current state of the campuschaos.commandhandler.game board.
-     *
-     * @return a 2D array representing the campuschaos.commandhandler.game board
+     * @return a 2D array representing the game-board
      */
     public Field[][] getGameBoard() {
         return gameBoard;
     }
 
     /**
-     * Sets the campuschaos.commandhandler.game board to a new state.
+     * Sets the game board to a new state.
      *
-     * @param gameBoard a 2D array representing the new state of the campuschaos.commandhandler.game board
+     * @param gameBoard a 2D array representing the new state of the game board
      */
     public void setGameBoard(Field[][] gameBoard) {
         this.gameBoard = gameBoard;
@@ -146,13 +125,5 @@ public class Game {
         return currentPlayer;
     }
 
-    /**
-     * Sets the current player to a specific player.
-     *
-     * @param currentPlayer the player to set as the current player
-     */
-    public void setCurrentPlayer(Player currentPlayer) {
-        this.currentPlayer = currentPlayer;
-    }
 }
 
