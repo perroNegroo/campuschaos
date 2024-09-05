@@ -55,7 +55,7 @@ public class StartSession implements ProgramOrder {
                 System.out.println("Error, the board is not valid inside");
             }
         } else {
-            if (arguments.length >= 3) {
+            if (arguments.length >= 3 && arguments.length <= 4) {
                 String filePath = arguments[1];
                 String[][] matrix = MatrixFromFile.matrixGenerator(filePath);
                 for (String[] row: matrix) {
