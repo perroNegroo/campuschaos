@@ -10,6 +10,8 @@ import campuschaos.program.session.SessionManager;
  * @author uktup
  */
 public class CurrentPlayer implements GameOrder {
+    private static final String UNKNOWN_DIE_VALUE = "?";
+    private static final String PLAYER_TURN_MESSAGE = "It's player %s's turn. Dice Roll: %s";
 
     /**
      * Executes the current player's turn by displaying the player's ID and dice roll value.
@@ -18,10 +20,11 @@ public class CurrentPlayer implements GameOrder {
      */
     @Override
     public void execute(String[] arguments) {
-        Player currentplayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
-        String dieValue = dieValue();
+        Player currentPlayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
+        String dieValue = getDieValue();
 
-        System.out.println("It's player " + currentplayer.getPlayerId().toUpperCase() + "'s turn. Dice Roll: " + dieValue);
+        System.out.println("It's player " + currentPlayer.getPlayerId().toUpperCase() + "'s turn. Dice Roll: " + dieValue);
+        System.out.println(String.format(PLAYER_TURN_MESSAGE, currentPlayer.getPlayerId().toUpperCase(), dieValue));
     }
 
     /**
@@ -29,9 +32,9 @@ public class CurrentPlayer implements GameOrder {
      *
      * @return the dice roll value as a String, or "?" if the value is not set
      */
-    private String dieValue() {
+    private String getDieValue() {
         Integer dieValue = SessionManager.getActiveSession().getGame().getTurn().getDieValue();
-        return dieValue == null ? "?" : dieValue.toString();
+        return dieValue == null ? UNKNOWN_DIE_VALUE : dieValue.toString();
     }
 
     /**
@@ -53,10 +56,7 @@ public class CurrentPlayer implements GameOrder {
     @Override
     public boolean availability() {
         Session currentsession = SessionManager.getActiveSession();
-        if (currentsession == null || SessionManager.getActiveSession().getGame().getTurn().isDidSomeoneWin()) {
-            return false;
-        }
-        return true;
+        return currentsession != null && !SessionManager.getActiveSession().getGame().getTurn().isDidSomeoneWin();
     }
 }
 
