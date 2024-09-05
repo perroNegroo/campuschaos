@@ -51,11 +51,14 @@ public class SkipTurn implements GameOrder {
             if (canMoveWithBFS(figure, startRow, startCol)) {
                 return false;
             }
+            /*
             if (!currentPlayer.getFigures().isEmpty()) {
                 if (canMoveWithBFS(figure, figure.getRowNumberStartPosition(), figure.getColumnNumberStartPosition())) {
                     return false;
                 }
             }
+
+             */
         }
         return true;
     }

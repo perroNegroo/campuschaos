@@ -1,5 +1,6 @@
 package campuschaos.game.orders.skipturn;
 
+import campuschaos.game.pleyer.Player;
 import campuschaos.game.pleyer.figure.Figure;
 import campuschaos.gameboard.field.Field;
 import campuschaos.gameboard.field.PathField;
@@ -64,10 +65,10 @@ public final class GameMoveChecker {
             // If we've moved exactly the number of dice steps, check if it's an accessible field
             if (current.steps == diceValue) {
                 Field landingCell = board[current.row][current.col];
+                Player player = SessionManager.getActiveSession().getGame().getCurrentPlayer();
                 if (landingCell.isItAccessible()) {
-                    if (landingCell instanceof PathField && ((PathField) landingCell).getPlayerOnTheField() != null) {
-                        continue;
-                    } else if (landingCell instanceof PathTownField && ((PathTownField) landingCell).getPlayerOnTheField() != null) {
+                    if (landingCell instanceof PathField && ((PathField) landingCell).getPlayerOnTheField() == player
+                        || landingCell instanceof PathTownField && ((PathTownField) landingCell).getPlayerOnTheField() == player) {
                         continue;
                     }
                     return true; // A valid move is found
