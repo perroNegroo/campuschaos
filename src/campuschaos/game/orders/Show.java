@@ -15,10 +15,7 @@ public class Show implements GameOrder {
 
     @Override
     public void execute(String[] arguments) {
-        Session currentSession = SessionManager.getActiveSession();
-        Field[][] gameBoard = currentSession.getGame().getGameBoard();
-        gameBoardPrinter(gameBoard);
-
+        gameBoardPrinter();
     }
 
     @Override
@@ -32,7 +29,8 @@ public class Show implements GameOrder {
         return currentsession != null;
     }
 
-    private void gameBoardPrinter(Field[][] gameBoard) {
+    private void gameBoardPrinter() {
+        Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
         String[] printableGameboard = new String[gameBoard.length];
         int rowIndex = 0;
         for (Field[] row: gameBoard) {
