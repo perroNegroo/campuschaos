@@ -24,29 +24,11 @@ public class NewFigure implements GameOrder {
         Player currentPlayer = currentGame.getCurrentPlayer();
         Figure nextFigure = getNextFigure(currentPlayer);
 
+        assert nextFigure != null;
         placeFigureOnBoard(nextFigure, currentPlayer, currentGame.getGameBoard());
         currentPlayer.getFiguresOnAction().add(nextFigure);
         System.out.println(nextFigure.getFigureId().toUpperCase());
     }
-    private Figure getNextFigure(Player player) {
-        if (player.getFigures().isEmpty()) {
-            return null;
-        }
-        return player.getFigures().remove(0);
-    }
-    private void placeFigureOnBoard(Figure figure, Player player, Field[][] gameBoard) {
-        int row = figure.getRowNumberStartPosition();
-        int col = figure.getColumnNumberStartPosition();
-
-        StartField startField = (StartField) gameBoard[row][col];
-        startField.setPlayerOnTheField(player);
-        startField.setFigureOnTheField(figure);
-
-        // Set the figure's current position on the board
-        figure.assignRowAndColumnNumber(row, col);
-    }
-
-
 
     @Override
     public boolean argumentsTester(String[] arguments) {
@@ -70,6 +52,23 @@ public class NewFigure implements GameOrder {
         Field startField = getStartFieldForPlayer(activePlayer, currentSession.getGame());
 
         return isStartFieldAvailable(startField);
+    }
+    private Figure getNextFigure(Player player) {
+        if (player.getFigures().isEmpty()) {
+            return null;
+        }
+        return player.getFigures().remove(0);
+    }
+    private void placeFigureOnBoard(Figure figure, Player player, Field[][] gameBoard) {
+        int row = figure.getRowNumberStartPosition();
+        int col = figure.getColumnNumberStartPosition();
+
+        StartField startField = (StartField) gameBoard[row][col];
+        startField.setPlayerOnTheField(player);
+        startField.setFigureOnTheField(figure);
+
+        // Set the figure's current position on the board
+        figure.assignRowAndColumnNumber(row, col);
     }
     private boolean isSessionInvalid(Session session) {
         return session == null || session.getGame().getTurn().isDidSomeoneWin();
