@@ -1,15 +1,15 @@
 package campuschaos.game.orders;
 
 /**
- * The {@code GameOrder} interface defines the structure for executing commands
- * within a campuschaos.commandhandler.game. Implementations of this interface should handle specific campuschaos.commandhandler.game
+ * The {@code GameOrder} interface defines the structure for executing game commands
+ * within an Implementations of this interface should handle specific
  * orders, including validating arguments and checking command availability.
  * @author uktup
  */
 public interface GameOrder {
 
     /**
-     * Executes the campuschaos.commandhandler.game order based on the provided arguments.
+     * Executes the order based on the provided arguments.
      *
      * @param arguments an array of {@code String} arguments required to execute the command
      */
