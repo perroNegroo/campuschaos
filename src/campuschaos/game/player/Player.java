@@ -12,7 +12,7 @@ import java.util.ArrayList;
  * @author uktup
  */
 public class Player {
-
+    private static final int MAX_BOUND = 6;
     private final String playerId;
     private ArrayList<Figure> figures = new ArrayList<>();
     private ArrayList<Figure> figuresOnAction = new ArrayList<>();
@@ -103,7 +103,7 @@ public class Player {
      * @param startColumnNumber the starting column number for the figures
      */
     private void figuresCreator(String playerId, int startRowNumber, int startColumnNumber) {
-        for (int figureId = 1; figureId < 6; figureId++) {
+        for (int figureId = 1; figureId < MAX_BOUND; figureId++) {
             figures.add(new Figure((playerId + figureId), startRowNumber, startColumnNumber));
         }
     }
