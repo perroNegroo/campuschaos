@@ -56,9 +56,12 @@ public class SkipTurn implements GameOrder {
         if (!currentSession.getGame().getTurn().isDidTheDieRolled()) {
             return false;
         }
+        /*
         if (currentSession.getGame().getTurn().isDidThePlayerMoved()) {
             return false;
         }
+
+         */
         return true;
     }
 }
