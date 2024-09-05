@@ -7,14 +7,13 @@ import java.util.ArrayList;
 
 
 /**
- * The {@code Player} class represents a player in the campuschaos.commandhandler.game, managing their figures, actions,
- * and the last die roll. Each player is identified by a unique player ID.
+ * The {@code Player} class represents a player in the game, managing their figures and actions.
+ * Each player is identified by a unique player ID.
  * @author uktup
  */
 public class Player {
 
     private final String playerId;
-    private Integer lastDieRolled = null;
     private ArrayList<Figure> figures = new ArrayList<>();
     private ArrayList<Figure> figuresOnAction = new ArrayList<>();
     private final int startRowNumber;
@@ -36,24 +35,6 @@ public class Player {
     }
 
     /**
-     * Returns the value of the last die rolled by this player.
-     *
-     * @return the last die roll value, or {@code null} if the die has not been rolled
-     */
-    public Integer getLastDieRolled() {
-        return lastDieRolled;
-    }
-
-    /**
-     * Sets the value of the last die rolled by this player.
-     *
-     * @param lastDieRolled the new die roll value
-     */
-    public void setLastDieRolled(Integer lastDieRolled) {
-        this.lastDieRolled = lastDieRolled;
-    }
-
-    /**
      * Returns the unique identifier of this player.
      *
      * @return the player's ID
@@ -69,15 +50,6 @@ public class Player {
      */
     public ArrayList<Figure> getFigures() {
         return figures;
-    }
-
-    /**
-     * Removes a figure from the player's list of figures at the specified index.
-     *
-     * @param index the index of the figure to be removed
-     */
-    public void removeFigure(int index) {
-        figures.remove(index);
     }
 
     /**
@@ -105,14 +77,6 @@ public class Player {
     }
 
     /**
-     * Sets the list of figures that are currently in action for this player.
-     *
-     * @param figuresOnAction the new list of figures in action
-     */
-    public void setFiguresOnAction(ArrayList<Figure> figuresOnAction) {
-        this.figuresOnAction = figuresOnAction;
-    }
-    /**
      * Returns the start position of the player.
      *
      * @return start Position Column
@@ -139,8 +103,8 @@ public class Player {
      * @param startColumnNumber the starting column number for the figures
      */
     private void figuresCreator(String playerId, int startRowNumber, int startColumnNumber) {
-        for (int i = 1; i < 6; i++) {
-            figures.add(new Figure((playerId + i), startRowNumber, startColumnNumber));
+        for (int figureId = 1; figureId < 6; figureId++) {
+            figures.add(new Figure((playerId + figureId), startRowNumber, startColumnNumber));
         }
     }
 }
