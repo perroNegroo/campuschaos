@@ -4,11 +4,8 @@ package campuschaos.game.orders.move;
 import campuschaos.game.orders.GameOrder;
 import campuschaos.game.orders.move.movetests.NewObstaclePosition;
 import campuschaos.game.orders.move.movetests.ValidDirections;
-import campuschaos.gameboard.field.Field;
-import campuschaos.gameboard.field.ObstacleField;
-import campuschaos.gameboard.field.PathField;
-import campuschaos.gameboard.field.PathTownField;
-import campuschaos.gameboard.field.ObstacletownField;
+import campuschaos.gameboard.field.*;
+import campuschaos.gameboard.field.ObstacleTownField;
 import campuschaos.program.session.Session;
 import campuschaos.program.session.SessionManager;
 
@@ -97,7 +94,7 @@ public class MoveObstacle implements GameOrder {
             gameBoard[rowPosition][colPosition] = new ObstacleField("O");
         }
         if (gameBoard[rowPosition][colPosition] instanceof PathTownField) {
-            gameBoard[rowPosition][colPosition] = new ObstacletownField("o");
+            gameBoard[rowPosition][colPosition] = new ObstacleTownField("o");
         }
     }
 

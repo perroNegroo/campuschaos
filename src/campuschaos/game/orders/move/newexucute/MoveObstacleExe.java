@@ -1,10 +1,7 @@
 package campuschaos.game.orders.move.newexucute;
 
-import campuschaos.gameboard.field.Field;
-import campuschaos.gameboard.field.ObstacleField;
-import campuschaos.gameboard.field.PathField;
-import campuschaos.gameboard.field.ObstacletownField;
-import campuschaos.gameboard.field.PathTownField;
+import campuschaos.gameboard.field.*;
+import campuschaos.gameboard.field.ObstacleTownField;
 
 import campuschaos.program.session.SessionManager;
 
@@ -32,7 +29,7 @@ public final class MoveObstacleExe {
             SessionManager.getActiveSession().getGame().getTurn().setObstaclePosition(newRowPosition, newColPosition);
             gameBoard[newRowPosition][newColPosition] = new PathField("P");
         }
-        if (newCell instanceof ObstacletownField) {
+        if (newCell instanceof ObstacleTownField) {
             // aca ya se cambio el bool de Turn
             SessionManager.getActiveSession().getGame().getTurn().setObstaclePosition(newRowPosition, newColPosition);
             gameBoard[newRowPosition][newColPosition] = new PathTownField("p");

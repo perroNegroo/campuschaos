@@ -6,7 +6,7 @@ import campuschaos.gameboard.field.PathTownField;
 import campuschaos.gameboard.field.EndField;
 import campuschaos.gameboard.field.SecurityField;
 import campuschaos.gameboard.field.ObstacleField;
-import campuschaos.gameboard.field.ObstacletownField;
+import campuschaos.gameboard.field.ObstacleTownField;
 import campuschaos.program.session.SessionManager;
 
 /**
@@ -39,7 +39,7 @@ public final class ActinDefiner {
         if (newCell instanceof PathTownField && ((PathTownField) newCell).getPlayerOnTheField() == null) {
             return "free";
         }
-        if (newCell instanceof ObstacleField || newCell instanceof ObstacletownField) {
+        if (newCell instanceof ObstacleField || newCell instanceof ObstacleTownField) {
             return "obstacle";
         }
         if (newCell instanceof PathField && ((PathField) newCell).getPlayerOnTheField() != null) {

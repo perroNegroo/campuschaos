@@ -1,15 +1,7 @@
 package campuschaos.gameboard.fieldmanager;
 
-import campuschaos.gameboard.field.EndField;
-import campuschaos.gameboard.field.Field;
-import campuschaos.gameboard.field.ObstacleField;
-import campuschaos.gameboard.field.PathField;
-import campuschaos.gameboard.field.PathTownField;
-import campuschaos.gameboard.field.ObstacletownField;
-import campuschaos.gameboard.field.SecurityField;
-import campuschaos.gameboard.field.EmptyField;
-import campuschaos.gameboard.field.ForestField;
-import campuschaos.gameboard.field.StartField;
+import campuschaos.gameboard.field.*;
+import campuschaos.gameboard.field.ObstacleTownField;
 
 import java.util.Set;
 
@@ -65,7 +57,7 @@ public final class BoardLauncher {
             case "p":
                 return new PathTownField("p");
             case "o":
-                return new ObstacletownField("o");
+                return new ObstacleTownField("o");
             case "Z":
                 return new SecurityField("Z");
             case " ":

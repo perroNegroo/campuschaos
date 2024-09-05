@@ -2,9 +2,9 @@ package campuschaos.gameboard.field;
 
 
 /**
- * Represents a field on the campuschaos.commandhandler.game board that provides a special security function.
+ * Represents a field on the game board that provides a special security function.
  * This field type may be used to denote areas with specific rules or protections
- * within the campuschaos.commandhandler.game, influencing player actions or interactions.
+ * within the game, influencing player actions or interactions.
  * @author uktup
  */
 public class SecurityField extends GameField {
