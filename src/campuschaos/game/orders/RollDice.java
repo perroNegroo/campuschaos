@@ -14,39 +14,30 @@ import java.util.Random;
  * @author uktup
  */
 public class RollDice implements GameOrder {
+    private static final String DIE_ROLL_RESULT_FORMAT = "Die roll result: %d%n";
+    private static final int DIE_MIN_VALUE = 1;
+    private static final int DIE_MAX_VALUE = 6;
+
     @Override
     public void execute(String[] arguments) {
         Session currentSession = SessionManager.getActiveSession();
         Turn currentTurn = currentSession.getGame().getTurn();
 
-        if (arguments.length == 1) {
-            int dieValue = parseInteger(arguments[0]);
-            currentTurn.setDieValue(dieValue);
-            currentTurn.setDidTheDieRolled(true);
-            System.out.println(dieValue);
-
+        int dieValue;
+        if (isValidSingleArgument(arguments)) {
+            dieValue = parseInteger(arguments[0]);
         } else {
-            Random random = currentSession.getRandomGenerator();
-            int dieValue = random.nextInt(6) + 1;
-            currentTurn.setDieValue(dieValue);
-            currentTurn.setDidTheDieRolled(true);
-            System.out.println(dieValue);
-
+            dieValue = rollDieWithRandom(currentSession);
         }
+        rollDie(currentTurn, dieValue);
     }
     @Override
     public boolean argumentsTester(String[] arguments) {
         Session currentSession = SessionManager.getActiveSession();
         if (arguments.length == 0) {
-            if (currentSession.getSeed() != null) {
-                return true;
-            }
-        }
-        if (arguments.length == 1) {
-            if (currentSession.getSeed() == null) {
-                int possibleDieValue = parseInteger(arguments[0]);
-                return possibleDieValue >= 1 && possibleDieValue <= 6;
-            }
+            return isSeedAvailable(currentSession);
+        } else if (arguments.length == 1) {
+            return isValidDieValue(arguments[0], currentSession);
         }
         return false;
     }
@@ -56,12 +47,36 @@ public class RollDice implements GameOrder {
         if (currentSession == null) {
             return false;
         }
-
         if (!currentSession.getGame().isThereWinner())  {
             return false;
         }
         Turn currentTurn = currentSession.getGame().getTurn();
         return !currentTurn.didTheDieRolled();
+    }
+    private boolean isValidSingleArgument(String[] arguments) {
+        return arguments.length == 1;
+    }
+    private void rollDie(Turn turn, int dieValue) {
+        turn.setDieValue(dieValue);
+        turn.setDidTheDieRolled(true);
+        System.out.printf(DIE_ROLL_RESULT_FORMAT, dieValue);
+    }
+    private int rollDieWithRandom(Session session) {
+        Random random = session.getRandomGenerator();
+        return random.nextInt(DIE_MAX_VALUE) + 1;
+    }
+    private boolean isSeedAvailable(Session session) {
+        return session.getSeed() != null;
+    }
+    private boolean isValidDieValue(String argument, Session session) {
+        if (session.getSeed() == null) {
+            int dieValue = parseInteger(argument);
+            return isDieValueWithinRange(dieValue);
+        }
+        return false;
+    }
+    private boolean isDieValueWithinRange(int dieValue) {
+        return dieValue >= DIE_MIN_VALUE && dieValue <= DIE_MAX_VALUE;
     }
     private int parseInteger(String input) {
         try {
