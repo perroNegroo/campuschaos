@@ -13,7 +13,7 @@ import java.util.regex.Pattern;
 
 /**
  * Command for starting a new campuschaos.commandhandler.game session.
- * This class implements the {@code ProgramOrder} interface and provides functionality
+ * This class implements the {@code GameOrder} interface and provides functionality
  * to initialize and start a new session with specified parameters.
  * @author uktup
  */

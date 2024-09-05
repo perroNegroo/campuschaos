@@ -5,7 +5,7 @@ import campuschaos.program.session.SessionManager;
 
 /**
  * Command for deleting a session from the session manager.
- * This class implements the {@code ProgramOrder} interface to perform
+ * This class implements the {@code GameOrder} interface to perform
  * the deletion of a session based on the provided session ID.
  * @author uktup
  */

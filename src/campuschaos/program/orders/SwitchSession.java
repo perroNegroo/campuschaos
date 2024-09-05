@@ -4,7 +4,7 @@ import campuschaos.game.orders.GameOrder;
 import campuschaos.program.session.Session;
 import campuschaos.program.session.SessionManager;
 /**
- * The {@code SwitchSession} class implements the {@code ProgramOrder} interface
+ * The {@code SwitchSession} class implements the {@code GameOrder} interface
  * and provides functionality to switch between different game sessions.
  * @author uktup
  */

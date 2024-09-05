@@ -19,7 +19,7 @@ import java.util.TreeMap;
 
 /**
  * Command for displaying help information.
- * This class implements the {@code ProgramOrder} interface.
+ * This class implements the {@code GameOrder} interface.
  * @author uktup
  */
 public class Help implements GameOrder {

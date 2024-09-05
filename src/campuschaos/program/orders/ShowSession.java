@@ -11,7 +11,7 @@ import java.util.List;
 
 /**
  * Command for displaying information about the sessions.
- * This class implements the {@code ProgramOrder} interface and provides functionality
+ * This class implements the {@code GameOrder} interface and provides functionality
  * to show details about the active session.
  * @author uktup
  */
