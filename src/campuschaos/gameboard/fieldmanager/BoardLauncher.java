@@ -1,7 +1,16 @@
 package campuschaos.gameboard.fieldmanager;
 
-import campuschaos.gameboard.field.*;
+
+import campuschaos.gameboard.field.EndField;
+import campuschaos.gameboard.field.Field;
 import campuschaos.gameboard.field.ObstacleTownField;
+import campuschaos.gameboard.field.PathField;
+import campuschaos.gameboard.field.ObstacleField;
+import campuschaos.gameboard.field.PathTownField;
+import campuschaos.gameboard.field.SecurityField;
+import campuschaos.gameboard.field.EmptyField;
+import campuschaos.gameboard.field.ForestField;
+import campuschaos.gameboard.field.StartField;
 
 import java.util.Set;
 

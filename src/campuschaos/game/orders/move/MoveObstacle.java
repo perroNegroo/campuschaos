@@ -4,8 +4,12 @@ package campuschaos.game.orders.move;
 import campuschaos.game.orders.GameOrder;
 import campuschaos.game.orders.move.movetests.NewObstaclePosition;
 import campuschaos.game.orders.move.movetests.ValidDirections;
-import campuschaos.gameboard.field.*;
+
+import campuschaos.gameboard.field.Field;
+import campuschaos.gameboard.field.ObstacleField;
 import campuschaos.gameboard.field.ObstacleTownField;
+import campuschaos.gameboard.field.PathField;
+import campuschaos.gameboard.field.PathTownField;
 import campuschaos.program.session.Session;
 import campuschaos.program.session.SessionManager;
 

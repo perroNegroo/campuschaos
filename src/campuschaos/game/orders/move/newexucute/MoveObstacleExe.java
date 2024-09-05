@@ -1,8 +1,11 @@
 package campuschaos.game.orders.move.newexucute;
 
-import campuschaos.gameboard.field.*;
-import campuschaos.gameboard.field.ObstacleTownField;
 
+import campuschaos.gameboard.field.Field;
+import campuschaos.gameboard.field.ObstacleField;
+import campuschaos.gameboard.field.ObstacleTownField;
+import campuschaos.gameboard.field.PathTownField;
+import campuschaos.gameboard.field.PathField;
 import campuschaos.program.session.SessionManager;
 
 /**

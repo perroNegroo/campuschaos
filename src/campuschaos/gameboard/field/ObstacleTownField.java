@@ -1,8 +1,8 @@
 package campuschaos.gameboard.field;
 
 /**
- * Represents a field on the campuschaos.commandhandler.game board that combines the characteristics of a town field
- * with an obstacle. This field type is used to denote special locations on the campuschaos.commandhandler.game board
+ * Represents a field on the game board that combines the characteristics of a town field
+ * with an obstacle. This field type is used to denote special locations on the game board
  * that are both part of a town and act as obstacles.
  * @author uktup
  */
