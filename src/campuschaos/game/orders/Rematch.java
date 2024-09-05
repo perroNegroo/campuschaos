@@ -38,7 +38,7 @@ public class Rematch implements GameOrder {
         if (currentSession == null) {
             return false;
         }
-        return currentSession.getGame().getTurn().isDidSomeoneWin();
+        return currentSession.getGame().getTurn().didSomeoneWin();
     }
     private Session createRematchSession(Session currentSession) {
         Session newSession = new Session(

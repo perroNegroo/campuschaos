@@ -25,7 +25,7 @@ public class CurrentPlayer implements GameOrder {
     @Override
     public boolean availability() {
         Session currentsession = SessionManager.getActiveSession();
-        return currentsession != null && !SessionManager.getActiveSession().getGame().getTurn().isDidSomeoneWin();
+        return currentsession != null && !SessionManager.getActiveSession().getGame().getTurn().didSomeoneWin();
     }
     private String getDieValue() {
         Integer dieValue = SessionManager.getActiveSession().getGame().getTurn().getDieValue();

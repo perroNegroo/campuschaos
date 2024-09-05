@@ -50,10 +50,10 @@ public class SkipTurn implements GameOrder {
         if (currentSession == null) {
             return false;
         }
-        if (currentSession.getGame().getTurn().isDidSomeoneWin()) {
+        if (currentSession.getGame().getTurn().didSomeoneWin()) {
             return false;
         }
-        if (!currentSession.getGame().getTurn().isDidTheDieRolled()) {
+        if (!currentSession.getGame().getTurn().didTheDieRolled()) {
             return false;
         }
         /*

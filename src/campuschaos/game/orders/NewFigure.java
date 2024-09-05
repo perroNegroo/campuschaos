@@ -71,7 +71,7 @@ public class NewFigure implements GameOrder {
         figure.assignRowAndColumnNumber(row, col);
     }
     private boolean isSessionInvalid(Session session) {
-        return session == null || session.getGame().getTurn().isDidSomeoneWin();
+        return session == null || session.getGame().getTurn().didSomeoneWin();
     }
     private boolean isPlayerInactive(Player player) {
         return player.getFigures().isEmpty();

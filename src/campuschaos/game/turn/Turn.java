@@ -47,9 +47,6 @@ public class Turn {
      * @return {@code true} if the turn is completed, {@code false} otherwise
      */
     public boolean isTurnCompleted() {
-        //System.out.println("didTheDieRolled: " + didTheDieRolled);
-        //System.out.println("didThePlayerMoved: " + didThePlayerMoved);
-        //System.out.println("obstacleDoesNotNeedToBeMoved: " + obstacleDoesNotNeedToBeMoved);
         if (didTheDieRolled && didThePlayerMoved && obstacleDoesNotNeedToBeMoved) {
             isTurnCompleted = true;
             return true;
@@ -93,7 +90,7 @@ public class Turn {
      *
      * @return {@code true} if the die has been rolled, {@code false} otherwise
      */
-    public boolean isDidTheDieRolled() {
+    public boolean didTheDieRolled() {
         return didTheDieRolled;
     }
 
@@ -111,7 +108,7 @@ public class Turn {
      *
      * @return {@code true} if the player has moved, {@code false} otherwise
      */
-    public boolean isDidThePlayerMoved() {
+    public boolean didThePlayerMoved() {
         return didThePlayerMoved;
     }
 
@@ -165,7 +162,7 @@ public class Turn {
      *
      * @return {@code true} if someone has won, {@code false} otherwise
      */
-    public boolean isDidSomeoneWin() {
+    public boolean didSomeoneWin() {
         return didSomeoneWin;
     }
 
