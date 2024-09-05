@@ -45,14 +45,6 @@ public final class BoardLauncher {
             }
         }
 
-        /*
-        for (Field[] rows: gameBoard) {
-            for (Field cell: rows) {
-                System.out.print(cell.getClass().getName() +  "  ");
-            }
-            System.out.println();
-        }
-         */
         return gameBoard;
     }
 
@@ -65,7 +57,7 @@ public final class BoardLauncher {
     private static Field fieldRecognizer(String cell)  {
         switch (cell) {
             case "T":
-                return new EndField("T");
+                return new EndField();
             case "P":
                 return new PathField("P");
             case "O":

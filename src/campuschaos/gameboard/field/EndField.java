@@ -5,32 +5,25 @@ import campuschaos.game.player.figure.Figure;
 
 /**
  * The {@code EndField} class implements the {@code Field} interface to represent a special
- * type of cell on the campuschaos.commandhandler.game board that signifies an end or goal. It is characterized by its
- * signature, the ability to hold a player or figure, and whether it is considered a winning
- * field.
+ * type of cell on the game board that signifies an end or goal.
  * @author uktup
  */
 public class EndField implements Field {
-    private String signature;
+    private final String signature = "T";
     private Player playerOnTheField = null;
     private boolean isItAWinner = false;
     private Figure figureOnTheField = null;
+
     /**
      * Constructs an {@code EndField} with the specified signature.
-     *
-     * @param signature a {@code String} representing the visual signature of the field
      */
-    public EndField(String signature) {
-        this.signature = signature;
-    }
+    public EndField() { }
 
     @Override
     public String signatureDisplay() {
         if (figureOnTheField == null) {
             return signature;
-            //System.out.print(signature);
         } else {
-            //System.out.print(figureOnTheField.getFigureId().charAt(1));
             return String.valueOf(figureOnTheField.getFigureId().charAt(1));
         }
 
@@ -82,15 +75,6 @@ public class EndField implements Field {
      */
     public void setPlayerOnTheField(Player playerOnTheField) {
         this.playerOnTheField = playerOnTheField;
-    }
-
-    /**
-     * Gets the {@code Figure} currently occupying the end field.
-     *
-     * @return the {@code Figure} on the field, or {@code null} if no figure is on the field
-     */
-    public Figure getFigureOnTheField() {
-        return figureOnTheField;
     }
 
     /**
