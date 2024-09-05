@@ -7,7 +7,6 @@ import campuschaos.gameboard.field.Field;
 import campuschaos.gameboard.field.GameField;
 import campuschaos.gameboard.field.PathField;
 import campuschaos.gameboard.field.PathTownField;
-import campuschaos.gameboard.field.TownField;
 import campuschaos.gameboard.field.EndField;
 import campuschaos.gameboard.field.SecurityField;
 import campuschaos.program.session.SessionManager;
@@ -39,8 +38,8 @@ public final class SetFigure {
             ((GameField) newCell).setFigureOnTheField(chosenFigure);
         }
         if (newCell instanceof PathTownField) {
-            ((TownField) newCell).setPlayerOnTheField(currentPlayer);
-            ((TownField) newCell).setFigureOnTheField(chosenFigure);
+            ((GameField) newCell).setPlayerOnTheField(currentPlayer);
+            ((GameField) newCell).setFigureOnTheField(chosenFigure);
         }
         if (newCell instanceof EndField) {
             ((EndField) newCell).setPlayerOnTheField(currentPlayer);
