@@ -71,7 +71,7 @@ public final class BoardLauncher {
             case " ":
                 return new EmptyField();
             case "f":
-                return new ForestField("f");
+                return new ForestField();
             default:
                 if (ALPHABET_SET.contains(cell)) {
                     return new StartField(cell);

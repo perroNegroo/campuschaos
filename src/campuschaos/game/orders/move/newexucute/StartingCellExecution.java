@@ -36,7 +36,7 @@ public final class StartingCellExecution {
             ((StartField) oldCell).setFigureOnTheField(null);
         }
         if (oldCell instanceof ForestField) {
-            ((ForestField) oldCell).removeFigureinTheForest(figureId.toLowerCase());
+            ((ForestField) oldCell).removeFigureInTheForest(figureId.toLowerCase());
         }
     }
 }

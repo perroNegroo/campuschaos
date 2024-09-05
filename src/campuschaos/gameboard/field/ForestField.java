@@ -7,23 +7,19 @@ import java.util.Objects;
 
 /**
  * The {@code ForestField} class implements the {@code Field} interface to represent a
- * special type of field on the campuschaos.commandhandler.game board that is categorized as a forest field.
+ * special type of field on the game board that is categorized as a forest field.
  * This field can have its own visual signature and provides information about its
  * properties, such as whether it is jumpable or accessible.
  * @author uktup
  */
 public class ForestField implements Field {
-    private final String signature;
+    private final String signature = "f";
 
     private ArrayList<Figure> figuresInTheForest = new ArrayList<>();
     /**
      * Constructs a {@code ForestField} with the specified signature.
-     *
-     * @param signature a {@code String} representing the visual signature of the forest field
      */
-    public ForestField(String signature) {
-        this.signature = signature;
-    }
+    public ForestField() { }
 
     @Override
     public String signatureDisplay() {
@@ -55,20 +51,10 @@ public class ForestField implements Field {
     }
 
     /**
-     * Sets the list of figures that are currently located in the forest.
-     *
-     * @param figuresInTheForest an {@code ArrayList<Figure>} containing the figures to be set
-     *                           in the forest
+     * remove a figure on the list by a given figure id.
+     * @param figureId unique identifier from a figure
      */
-    public void setFiguresInTheForest(ArrayList<Figure> figuresInTheForest) {
-        this.figuresInTheForest = figuresInTheForest;
-    }
-
-    /**
-     * remove  a figure on the list by a given figure Id.
-     * @param figureId
-     */
-    public void removeFigureinTheForest(String figureId) {
+    public void removeFigureInTheForest(String figureId) {
         figuresInTheForest.removeIf(figure -> Objects.equals(figure.getFigureId(), figureId));
     }
 }
