@@ -26,6 +26,21 @@ public class SkipTurn implements GameOrder {
 
     @Override
     public boolean argumentsTester(String[] arguments) {
+        Player currentPlayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
+        if (currentPlayer.getFiguresOnAction().isEmpty()) {
+            int startRow = currentPlayer.getStartRowNumber();
+            int startCol = currentPlayer.getStartColNumber();
+            if (canMoveWithBFS(null, startRow, startCol)) {
+                return false;
+            }
+        }
+        for (Figure figure: currentPlayer.getFiguresOnAction()) {
+            int startRow = figure.getRowNumberCurrentPosition();
+            int startCol = figure.getColumnNumberCurrentPosition();
+            if (canMoveWithBFS(figure, startRow, startCol)) {
+                return false;
+            }
+        }
         return arguments.length == 0;
     }
 
@@ -43,21 +58,6 @@ public class SkipTurn implements GameOrder {
         }
         if (currentSession.getGame().getTurn().isDidThePlayerMoved()) {
             return false;
-        }
-        Player currentPlayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
-        if (currentPlayer.getFiguresOnAction().isEmpty()) {
-            int startRow = currentPlayer.getStartRowNumber();
-            int startCol = currentPlayer.getStartColNumber();
-            if (canMoveWithBFS(null, startRow, startCol)) {
-                return false;
-            }
-        }
-        for (Figure figure: currentPlayer.getFiguresOnAction()) {
-            int startRow = figure.getRowNumberCurrentPosition();
-            int startCol = figure.getColumnNumberCurrentPosition();
-            if (canMoveWithBFS(figure, startRow, startCol)) {
-                return false;
-            }
         }
         return true;
     }
