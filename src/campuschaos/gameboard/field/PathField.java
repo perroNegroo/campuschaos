@@ -1,9 +1,9 @@
 package campuschaos.gameboard.field;
 
 /**
- * Represents a field on the campuschaos.commandhandler.game board that is designated as a path.
+ * Represents a field on the game board that is designated as a path.
  * This type of field allows for player movement and can be used to navigate
- * between different parts of the campuschaos.commandhandler.game board.
+ * between different parts of the game board.
  * @author uktup
  */
 public class PathField extends GameField {

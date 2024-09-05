@@ -5,7 +5,7 @@ package campuschaos.gameboard.field;
  * with a path. This field type is used to denote locations that are part of a town.
  * @author uktup
  */
-public class PathTownField extends TownField {
+public class PathTownField extends GameField {
     /**
      * Constructs a {@code PathTownField} instance with the specified visual signature.
      *
