@@ -55,8 +55,7 @@ public class Help implements GameOrder {
             return className;
         }
     }
-
-    // TreeMap to store commands, sorted alphabetically
+    private static final String FORMAT = "%s: %s%n";
     private final TreeMap<String, Command> commands = new TreeMap<>();
 
     private void commandHelp() {
@@ -105,12 +104,12 @@ public class Help implements GameOrder {
         };
     }
 
-    // Print the help information
+
     private void printHelp() {
         for (Map.Entry<String, Command> entry : commands.entrySet()) {
             Command command = entry.getValue();
             if (isCommandAvailable(command)) {
-                System.out.printf("%s: %s%n", entry.getKey(), command.getDescription());
+                System.out.printf(FORMAT, entry.getKey(), command.getDescription());
             }
         }
     }

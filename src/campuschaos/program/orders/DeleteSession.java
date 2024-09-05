@@ -13,12 +13,12 @@ public class DeleteSession implements GameOrder {
 
     @Override
     public void execute(String[] arguments) {
-        String id = arguments[0];
-        if (SessionManager.getActiveSession().getId().equals(id)) {
+        String sessionId = arguments[0];
+        if (SessionManager.getActiveSession().getId().equals(sessionId)) {
             SessionManager.setActiveSession(null);
         }
-        SessionManager.deleteSession(id);
-        System.out.println(id);
+        SessionManager.deleteSession(sessionId);
+        System.out.println(sessionId);
     }
 
     @Override
