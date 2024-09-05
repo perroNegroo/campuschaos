@@ -1,5 +1,6 @@
 package campuschaos.program.orders;
 
+import campuschaos.game.orders.GameOrder;
 import campuschaos.program.session.Session;
 import campuschaos.program.session.SessionManager;
 
@@ -14,7 +15,7 @@ import java.util.List;
  * to show details about the active session.
  * @author uktup
  */
-public class ShowSession implements ProgramOrder {
+public class ShowSession implements GameOrder {
 
     @Override
     public void execute(String[] arguments) {

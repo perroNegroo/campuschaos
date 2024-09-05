@@ -1,5 +1,6 @@
 package campuschaos.program.orders;
 
+import campuschaos.game.orders.GameOrder;
 import campuschaos.game.orders.Show;
 import campuschaos.program.session.Session;
 import campuschaos.program.session.SessionManager;
@@ -16,7 +17,7 @@ import java.util.regex.Pattern;
  * to initialize and start a new session with specified parameters.
  * @author uktup
  */
-public class StartSession implements ProgramOrder {
+public class StartSession implements GameOrder {
 
     @Override
     public void execute(String[] arguments) {

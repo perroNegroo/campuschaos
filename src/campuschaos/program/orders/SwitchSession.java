@@ -1,5 +1,6 @@
 package campuschaos.program.orders;
 
+import campuschaos.game.orders.GameOrder;
 import campuschaos.program.session.Session;
 import campuschaos.program.session.SessionManager;
 /**
@@ -7,7 +8,7 @@ import campuschaos.program.session.SessionManager;
  * and provides functionality to switch between different game sessions.
  * @author uktup
  */
-public class SwitchSession implements ProgramOrder {
+public class SwitchSession implements GameOrder {
 
     @Override
     public void execute(String[] arguments) {
