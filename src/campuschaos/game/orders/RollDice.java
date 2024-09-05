@@ -1,5 +1,6 @@
 package campuschaos.game.orders;
 
+import campuschaos.game.Game;
 import campuschaos.game.turn.Turn;
 import campuschaos.program.session.Session;
 import campuschaos.program.session.SessionManager;
@@ -14,7 +15,6 @@ import java.util.Random;
  * @author uktup
  */
 public class RollDice implements GameOrder {
-    //private static final String DIE_ROLL_RESULT_FORMAT = "Die roll result: %d%n";
     private static final int DIE_MIN_VALUE = 1;
     private static final int DIE_MAX_VALUE = 6;
 
@@ -47,10 +47,11 @@ public class RollDice implements GameOrder {
         if (currentSession == null) {
             return false;
         }
-        if (!currentSession.getGame().isThereWinner())  {
+        Game currentGame = currentSession.getGame();
+        if (!currentGame.isThereWinner())  {
             return false;
         }
-        Turn currentTurn = currentSession.getGame().getTurn();
+        Turn currentTurn = currentGame.getTurn();
         return !currentTurn.didTheDieRolled();
     }
     private boolean isValidSingleArgument(String[] arguments) {
