@@ -12,7 +12,7 @@ import campuschaos.program.session.SessionManager;
  */
 public class Rematch implements GameOrder {
 
-    private static final String PLAYER_TURN_MESSAGE = "It's player %s's turn.";
+    private static final String PLAYER_TURN_MESSAGE = "It's player %s's turn. %n";
 
     @Override
     public void execute(String[] arguments) {
@@ -54,6 +54,6 @@ public class Rematch implements GameOrder {
     }
     private void printCurrentPlayerTurn(Session session) {
         String currentPlayerId = session.getGame().getCurrentPlayer().getPlayerId().toUpperCase();
-        System.out.printf(PLAYER_TURN_MESSAGE + "%n", currentPlayerId);
+        System.out.printf(PLAYER_TURN_MESSAGE, currentPlayerId);
     }
 }
