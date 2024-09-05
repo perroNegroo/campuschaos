@@ -20,10 +20,11 @@ public class StartSession implements ProgramOrder {
 
     @Override
     public void execute(String[] arguments) {
-        String id = arguments[0];
-        String filePath = arguments[1];
-        int numberOfPLayers = parseInteger(arguments[2]);
+
         if (arguments(arguments)) {
+            String id = arguments[0];
+            String filePath = arguments[1];
+            int numberOfPLayers = parseInteger(arguments[2]);
             Session session = new Session(id, filePath, numberOfPLayers);
             if (arguments.length == 4) {
                 session.setSeed(parseLong(arguments[3]));
@@ -54,13 +55,15 @@ public class StartSession implements ProgramOrder {
                 System.out.println("Error, the board is not valid inside");
             }
         } else {
-            String[][] matrix = MatrixFromFile.matrixGenerator(filePath);
-            for (String[] row: matrix) {
-                String formattedRow = String.join("", row);
-                formattedRow = formattedRow.replaceAll("\\s+$", "");
-                System.out.println(formattedRow);
+            if (arguments.length >= 2) {
+                String filePath = arguments[1];
+                String[][] matrix = MatrixFromFile.matrixGenerator(filePath);
+                for (String[] row: matrix) {
+                    String formattedRow = String.join("", row);
+                    formattedRow = formattedRow.replaceAll("\\s+$", "");
+                    System.out.println(formattedRow);
+                }
             }
-
             System.out.println("Error, the board is not valid outside");
         }
 
