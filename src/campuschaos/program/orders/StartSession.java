@@ -56,6 +56,7 @@ public class StartSession implements ProgramOrder {
             }
         } else {
             if (arguments.length >= 3 && arguments.length <= 4) {
+
                 String filePath = arguments[1];
                 String[][] matrix = MatrixFromFile.matrixGenerator(filePath);
                 for (String[] row: matrix) {
@@ -108,8 +109,7 @@ public class StartSession implements ProgramOrder {
 
     private boolean validPath(String filePath) {
         File file = new File(filePath);
-        boolean nonEmptyFile = file.exists() && file.isFile();
-        return nonEmptyFile;
+        return file.exists() && file.isFile();
     }
     private boolean validMaxNumberOfPlayers(String path, String givenNumberOfPlayers) {
         final Set<String> validPLayersIds = Set.of(
