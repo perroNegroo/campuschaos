@@ -14,7 +14,7 @@ import java.util.Random;
  * @author uktup
  */
 public class RollDice implements GameOrder {
-    private static final String DIE_ROLL_RESULT_FORMAT = "Die roll result: %d%n";
+    //private static final String DIE_ROLL_RESULT_FORMAT = "Die roll result: %d%n";
     private static final int DIE_MIN_VALUE = 1;
     private static final int DIE_MAX_VALUE = 6;
 
@@ -59,7 +59,7 @@ public class RollDice implements GameOrder {
     private void rollDie(Turn turn, int dieValue) {
         turn.setDieValue(dieValue);
         turn.setDidTheDieRolled(true);
-        System.out.printf(DIE_ROLL_RESULT_FORMAT, dieValue);
+        System.out.println(dieValue);
     }
     private int rollDieWithRandom(Session session) {
         Random random = session.getRandomGenerator();
