@@ -1,5 +1,6 @@
 package campuschaos.program.orders;
 
+import campuschaos.game.orders.GameOrder;
 import campuschaos.program.session.SessionManager;
 
 /**
@@ -8,7 +9,7 @@ import campuschaos.program.session.SessionManager;
  * the deletion of a session based on the provided session ID.
  * @author uktup
  */
-public class DeleteSession implements ProgramOrder {
+public class DeleteSession implements GameOrder {
 
     @Override
     public void execute(String[] arguments) {
