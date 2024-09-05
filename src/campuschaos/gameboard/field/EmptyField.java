@@ -7,19 +7,14 @@ package campuschaos.gameboard.field;
  * @author uktup
  */
 public class EmptyField implements Field {
-    private final String signature;
+    private final String signature = " ";
     /**
      * Constructs an {@code EmptyField} with the specified signature.
-     *
-     * @param signature a {@code String} representing the visual signature of the field
      */
-    public EmptyField(String signature) {
-        this.signature = signature;
-    }
+    public EmptyField() { }
     @Override
     public String signatureDisplay() {
         return signature;
-        //System.out.print(signature);
     }
 
     @Override

@@ -77,7 +77,7 @@ public final class BoardLauncher {
             case "Z":
                 return new SecurityField("Z");
             case " ":
-                return new EmptyField(" ");
+                return new EmptyField();
             case "f":
                 return new ForestField("f");
             default:
