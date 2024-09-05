@@ -1,5 +1,6 @@
 package campuschaos.game.orders;
 
+import campuschaos.game.Game;
 import campuschaos.game.pleyer.Player;
 import campuschaos.game.pleyer.figure.Figure;
 import campuschaos.gameboard.field.Field;
@@ -10,8 +11,8 @@ import campuschaos.program.session.SessionManager;
 
 /**
  * The {@code NewFigure} class implements the {@code GameOrder} interface to handle the action of
- * introducing a new figure onto the campuschaos.commandhandler.game board. This class is responsible for executing the command
- * to place a new figure for the current player, managing the player's figures, and updating the campuschaos.commandhandler.game board.
+ * introducing a new figure onto the game board. This class is responsible for executing the command
+ * to place a new figure for the current player, managing the player's figures, and updating the game board.
  * @author uktup
  */
 public class NewFigure implements GameOrder {
@@ -47,34 +48,40 @@ public class NewFigure implements GameOrder {
 
     @Override
     public boolean argumentsTester(String[] arguments) {
-        if (arguments.length != 0) {
-            return false;
-        }
-        return true;
+        return arguments.length == 0;
     }
 
     @Override
     public boolean availability() {
-        Session currentsession = SessionManager.getActiveSession();
-        if (currentsession == null || currentsession.getGame().getTurn().isDidSomeoneWin()) {
+        Session currentSession = SessionManager.getActiveSession();
+
+        if (isSessionInvalid(currentSession)) {
             return false;
         }
 
-        
-        Player activePlayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
-        int startRowPosition = activePlayer.getStartRowNumber();
-        int startColPosition = activePlayer.getStartColNumber();
-        Field startField = SessionManager.getActiveSession().getGame().getGameBoard()[startRowPosition][startColPosition];
+        Player activePlayer = currentSession.getGame().getCurrentPlayer();
 
-        if (activePlayer.getFigures().isEmpty()) {
+        if (isPlayerInactive(activePlayer)) {
             return false;
         }
-        if (startField instanceof StartField) {
-            return ((StartField) startField).getPlayerOnTheField() == null;
-        }
 
+        Field startField = getStartFieldForPlayer(activePlayer, currentSession.getGame());
 
-        return true;
-
+        return isStartFieldAvailable(startField);
     }
+    private boolean isSessionInvalid(Session session) {
+        return session == null || session.getGame().getTurn().isDidSomeoneWin();
+    }
+    private boolean isPlayerInactive(Player player) {
+        return player.getFigures().isEmpty();
+    }
+    private Field getStartFieldForPlayer(Player player, Game game) {
+        int startRow = player.getStartRowNumber();
+        int startCol = player.getStartColNumber();
+        return game.getGameBoard()[startRow][startCol];
+    }
+    private boolean isStartFieldAvailable(Field startField) {
+        return startField instanceof StartField && ((StartField) startField).getPlayerOnTheField() == null;
+    }
+
 }
