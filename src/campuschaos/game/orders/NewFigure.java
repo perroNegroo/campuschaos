@@ -20,30 +20,32 @@ public class NewFigure implements GameOrder {
     @Override
     public void execute(String[] arguments) {
         Session currentSession = SessionManager.getActiveSession();
-        Field[][] gameboard = currentSession.getGame().getGameBoard();
-        Player currentPlayer = currentSession.getGame().getCurrentPlayer();
-        Figure nextFigure = currentPlayer.getFigures().get(0);
-        currentPlayer.getFigures().remove(0);
+        Game currentGame = currentSession.getGame();
+        Player currentPlayer = currentGame.getCurrentPlayer();
+        Figure nextFigure = getNextFigure(currentPlayer);
 
-        // añadirla al mapa y
-
-        int rowNumber = nextFigure.getRowNumberStartPosition();
-        int colNumber = nextFigure.getColumnNumberStartPosition();
-        StartField startPlayerField = (StartField) gameboard[rowNumber][colNumber];
-        startPlayerField.setPlayerOnTheField(currentPlayer);
-        startPlayerField.setFigureOnTheField(nextFigure);
-
-        //  a als figuras en axion
-
+        placeFigureOnBoard(nextFigure, currentPlayer, currentGame.getGameBoard());
         currentPlayer.getFiguresOnAction().add(nextFigure);
-
-
-        // settear la posicion actual en la figura
-
-        nextFigure.assignRowAndColumnNumber(rowNumber, colNumber);
-
         System.out.println(nextFigure.getFigureId().toUpperCase());
     }
+    private Figure getNextFigure(Player player) {
+        if (player.getFigures().isEmpty()) {
+            return null;
+        }
+        return player.getFigures().remove(0);
+    }
+    private void placeFigureOnBoard(Figure figure, Player player, Field[][] gameBoard) {
+        int row = figure.getRowNumberStartPosition();
+        int col = figure.getColumnNumberStartPosition();
+
+        StartField startField = (StartField) gameBoard[row][col];
+        startField.setPlayerOnTheField(player);
+        startField.setFigureOnTheField(figure);
+
+        // Set the figure's current position on the board
+        figure.assignRowAndColumnNumber(row, col);
+    }
+
 
 
     @Override
