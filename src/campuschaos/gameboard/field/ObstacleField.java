@@ -1,7 +1,7 @@
 package campuschaos.gameboard.field;
 
 /**
- * Represents a field on the campuschaos.commandhandler.game board that acts as an obstacle.
+ * Represents a field on the game board that acts as an obstacle.
  * This type of field is not jumpable but is accessible by players.
  * @author uktup
  */
