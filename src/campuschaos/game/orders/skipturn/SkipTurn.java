@@ -1,8 +1,8 @@
 package campuschaos.game.orders.skipturn;
 
 import campuschaos.game.orders.GameOrder;
-import campuschaos.game.pleyer.Player;
-import campuschaos.game.pleyer.figure.Figure;
+import campuschaos.game.player.Player;
+import campuschaos.game.player.figure.Figure;
 import campuschaos.program.session.Session;
 import campuschaos.program.session.SessionManager;
 

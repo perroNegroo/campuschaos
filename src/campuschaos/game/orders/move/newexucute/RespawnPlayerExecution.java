@@ -1,6 +1,6 @@
 package campuschaos.game.orders.move.newexucute;
 
-import campuschaos.game.pleyer.figure.Figure;
+import campuschaos.game.player.figure.Figure;
 import campuschaos.gameboard.field.Field;
 import campuschaos.gameboard.field.ForestField;
 import campuschaos.gameboard.field.PathField;

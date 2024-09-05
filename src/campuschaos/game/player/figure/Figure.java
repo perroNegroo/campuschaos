@@ -1,4 +1,4 @@
-package campuschaos.game.pleyer.figure;
+package campuschaos.game.player.figure;
 
 /**
  * The {@code Figure} class represents a campuschaos.commandhandler.game piece or figure within the campuschaos.commandhandler.game.

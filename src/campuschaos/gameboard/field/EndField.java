@@ -1,7 +1,7 @@
 package campuschaos.gameboard.field;
 
-import campuschaos.game.pleyer.Player;
-import campuschaos.game.pleyer.figure.Figure;
+import campuschaos.game.player.Player;
+import campuschaos.game.player.figure.Figure;
 
 /**
  * The {@code EndField} class implements the {@code Field} interface to represent a special

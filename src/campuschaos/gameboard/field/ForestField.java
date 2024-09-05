@@ -1,6 +1,6 @@
 package campuschaos.gameboard.field;
 
-import campuschaos.game.pleyer.figure.Figure;
+import campuschaos.game.player.figure.Figure;
 
 import java.util.ArrayList;
 import java.util.Objects;

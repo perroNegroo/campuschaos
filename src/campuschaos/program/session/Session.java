@@ -1,7 +1,7 @@
 package campuschaos.program.session;
 
 import campuschaos.game.Game;
-import campuschaos.game.pleyer.Player;
+import campuschaos.game.player.Player;
 import campuschaos.gameboard.field.Field;
 import campuschaos.gameboard.fieldmanager.BoardLauncher;
 import campuschaos.txtmanager.MatrixFromFile;

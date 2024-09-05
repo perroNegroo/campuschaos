@@ -1,8 +1,8 @@
 package campuschaos.game.orders;
 
 import campuschaos.game.Game;
-import campuschaos.game.pleyer.Player;
-import campuschaos.game.pleyer.figure.Figure;
+import campuschaos.game.player.Player;
+import campuschaos.game.player.figure.Figure;
 import campuschaos.gameboard.field.Field;
 import campuschaos.gameboard.field.StartField;
 import campuschaos.program.session.Session;

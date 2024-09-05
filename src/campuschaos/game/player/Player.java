@@ -1,6 +1,6 @@
-package campuschaos.game.pleyer;
+package campuschaos.game.player;
 
-import campuschaos.game.pleyer.figure.Figure;
+import campuschaos.game.player.figure.Figure;
 
 import java.util.ArrayList;
 

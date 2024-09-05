@@ -1,6 +1,6 @@
 package campuschaos.program.session;
 
-import campuschaos.game.pleyer.Player;
+import campuschaos.game.player.Player;
 
 import java.util.HashMap;
 import java.util.Set;

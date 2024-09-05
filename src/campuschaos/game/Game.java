@@ -1,6 +1,6 @@
 package campuschaos.game;
 
-import campuschaos.game.pleyer.Player;
+import campuschaos.game.player.Player;
 import campuschaos.game.turn.Turn;
 import campuschaos.gameboard.field.EndField;
 import campuschaos.gameboard.field.Field;

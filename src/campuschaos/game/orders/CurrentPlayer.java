@@ -1,6 +1,6 @@
 package campuschaos.game.orders;
 
-import campuschaos.game.pleyer.Player;
+import campuschaos.game.player.Player;
 import campuschaos.program.session.Session;
 import campuschaos.program.session.SessionManager;
 
