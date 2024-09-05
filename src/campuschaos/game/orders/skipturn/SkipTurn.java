@@ -45,20 +45,15 @@ public class SkipTurn implements GameOrder {
             return false;
         }
         Player currentPlayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
+        if (currentPlayer.getFiguresOnAction().isEmpty()) {
+            return false;
+        }
         for (Figure figure: currentPlayer.getFiguresOnAction()) {
             int startRow = figure.getRowNumberCurrentPosition();
             int startCol = figure.getColumnNumberCurrentPosition();
             if (canMoveWithBFS(figure, startRow, startCol)) {
                 return false;
             }
-            /*
-            if (!currentPlayer.getFigures().isEmpty()) {
-                if (canMoveWithBFS(figure, figure.getRowNumberStartPosition(), figure.getColumnNumberStartPosition())) {
-                    return false;
-                }
-            }
-
-             */
         }
         return true;
     }
