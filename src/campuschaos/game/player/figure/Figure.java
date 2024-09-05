@@ -1,9 +1,8 @@
 package campuschaos.game.player.figure;
 
 /**
- * The {@code Figure} class represents a campuschaos.commandhandler.game piece or figure within the campuschaos.commandhandler.game.
- * Each figure has a unique ID and tracks its current and starting positions
- * on the campuschaos.commandhandler.game board.
+ * The {@code Figure} class represents a game-piece or figure within the game.
+ * Each figure has a unique ID and tracks its current and starting positions.
  * @author uktup
  */
 public class Figure {
