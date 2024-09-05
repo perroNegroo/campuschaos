@@ -6,7 +6,7 @@ package campuschaos.gameboard.field;
  * that are both part of a town and act as obstacles.
  * @author uktup
  */
-public class ObstacletownField extends TownField {
+public class ObstacletownField extends GameField {
     /**
      * Constructs an {@code ObstacletownField} instance with the specified visual signature.
      *
