@@ -12,7 +12,7 @@ import campuschaos.program.session.SessionManager;
  */
 public class Rematch implements GameOrder {
 
-    private static final String PLAYER_TURN_MESSAGE = "It's player %s's turn. %n";
+    private static final String PLAYER_TURN_MESSAGE = "It's player %s's turn.%n";
 
     @Override
     public void execute(String[] arguments) {
