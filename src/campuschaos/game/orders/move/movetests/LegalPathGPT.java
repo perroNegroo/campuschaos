@@ -92,11 +92,20 @@ public class LegalPathGPT {
         int newColumn = column;
 
         switch (direction) {
-            case UP -> newRow -= steps;
-            case DOWN -> newRow += steps;
-            case LEFT -> newColumn -= steps;
-            case RIGHT -> newColumn += steps;
-            default -> throw new IllegalArgumentException(ERR_INVALID_DIRECTIONS + direction);
+            case UP:
+                newRow -= steps;
+                break;
+            case DOWN:
+                newRow += steps;
+                break;
+            case LEFT:
+                newColumn -= steps;
+                break;
+            case RIGHT:
+                newColumn += steps;
+                break;
+            default:
+                break;
         }
 
         return new int[]{newRow, newColumn};
