@@ -1,7 +1,7 @@
 package campuschaos.game.orders.move;
 
 import campuschaos.game.orders.GameOrder;
-import campuschaos.game.orders.move.movetests.LegalPathGPT;
+import campuschaos.game.orders.move.movetests.LegalPath;
 import campuschaos.game.orders.move.movetests.ValidDirections;
 import campuschaos.game.player.Player;
 import campuschaos.game.player.figure.Figure;
@@ -127,7 +127,7 @@ public class NewMove implements GameOrder {
         }
 
         // legalPathOntheway
-        LegalPathGPT legalPath = new LegalPathGPT();
+        LegalPath legalPath = new LegalPath();
         Figure chosenFigure = currentplayer.getSpecificFigureOnAction(figureId);
         if (!legalPath.test(chosenFigure, directions)) {
             return false;
