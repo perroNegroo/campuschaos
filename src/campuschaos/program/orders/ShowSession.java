@@ -16,19 +16,21 @@ import java.util.List;
  * @author uktup
  */
 public class ShowSession implements GameOrder {
+    private static final String ACTIVE_SESSION_INDICATOR = "*";
+    private static final String INACTIVE_SESSION_INDICATOR = "";
+    private static final String FORMAT = "%s%s -> Players: %s | Map: %s%s%n";
+    private static final String SEED = " | Seed: ";
+    private static final String DELIMITER = ",";
+    private static final String ERR_MESSAGE = "Error, there are more give arguments than allowed";
 
     @Override
     public void execute(String[] arguments) {
-        if (arguments.length != 0) {
-            showSession(arguments[0]);
-        } else {
-            List<Session> sortedSessions = sessionOrganizer(SessionManager.getSessions());
-            for (Session session: sortedSessions) {
-                showSession(session.getId());
-            }
+        switch (arguments.length) {
+            case 0 -> sessionsPrinter();
+            case 1 -> showSession(arguments[0]);
+            default -> System.err.println(ERR_MESSAGE);
         }
     }
-
     @Override
     public boolean argumentsTester(String[] arguments) {
         return areArgumentsCorrect(arguments);
@@ -41,23 +43,22 @@ public class ShowSession implements GameOrder {
 
     private void showSession(String id) {
         Session session = SessionManager.getSessions().get(id);
-        //TO-DO tener cuidado al mostrart los players
-        String players = String.join(",", session.getPlayersId()).toUpperCase();
+        String players = String.join(DELIMITER, session.getPlayersId()).toUpperCase();
         String mapPath = session.getMapPath();
         Long seed = session.getSeed();
+        boolean isActiveSession = session.equals(SessionManager.getActiveSession());
 
-        // mirar que la sesion no sea la activa o si no poner un * al lado del nombres
-
-        if (session.equals(SessionManager.getActiveSession())) {
-            System.out.print(id + "* -> Players: " + players + " | Map: " + mapPath);
-        } else {
-            System.out.print(id + " -> Players: " + players + " | Map: " + mapPath);
-        }
-
-        if (seed == null) {
-            System.out.println();
-        } else {
-            System.out.println(" | Seed: " + seed);
+        System.out.printf(FORMAT,
+                id,
+                isActiveSession ? ACTIVE_SESSION_INDICATOR : INACTIVE_SESSION_INDICATOR,
+                players,
+                mapPath,
+                seed != null ? SEED + seed : INACTIVE_SESSION_INDICATOR);
+    }
+    private void sessionsPrinter() {
+        List<Session> sortedSessions = sessionOrganizer(SessionManager.getSessions());
+        for (Session session: sortedSessions) {
+            showSession(session.getId());
         }
     }
 
@@ -65,12 +66,6 @@ public class ShowSession implements GameOrder {
         List<Session> sortedSessions = new ArrayList<>(sessions.values());
         sortedSessions.sort((s1, s2) -> Integer.compare(s1.getSessionNumber(), s2.getSessionNumber()));
         return sortedSessions;
-        /*
-        List<Session> sortedSessions = new ArrayList<>(sessions.values());
-        sortedSessions.sort(Comparator.comparingInt(Session::getSessionNumber));
-        return sortedSessions;
-
-         */
     }
 
     private boolean areArgumentsCorrect(String[] arguments) {
@@ -81,7 +76,6 @@ public class ShowSession implements GameOrder {
             return false;
         }
         String possibleId = arguments[0];
-
         return SessionManager.getSessions().containsKey(possibleId);
     }
 }
