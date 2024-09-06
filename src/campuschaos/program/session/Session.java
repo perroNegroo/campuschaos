@@ -11,7 +11,7 @@ import java.util.Random;
 import java.util.TreeSet;
 
 /**
- * Represents a campuschaos.commandhandler.game session, managing campuschaos.commandhandler.game setup and player information.
+ * Represents a game session, managing game setup and player information.
  * @author uktup
  */
 public class Session {
@@ -23,17 +23,16 @@ public class Session {
     private int sessionNumber;
     private Long seed;
     private Random randomGenerator;
-    private String[][] mapMatrix;
+    private final String[][] mapMatrix;
     private Game game;
-    private HashMap<String, Player> players;
+    private final HashMap<String, Player> players;
     private final String[] playersId;
-    private Field[][] gameBoard;
 
     /**
      * Constructs a {@code Session} with the specified parameters.
      *
      * @param id the unique identifier for the session
-     * @param mapPath the path to the file containing the campuschaos.commandhandler.game map
+     * @param mapPath the path to the file containing the game map
      * @param numberOfPlayers the number of players in the session
      */
     public Session(String id, String mapPath, int numberOfPlayers) {
@@ -41,7 +40,6 @@ public class Session {
         this.mapPath = mapPath;
         this.numberOfPlayers = numberOfPlayers;
         this.mapMatrix = MatrixFromFile.matrixGenerator(mapPath);
-        this.gameBoard = BoardLauncher.lauchBoard(mapMatrix);
         this.players = MaxNumberOfPlayersGetter.playersFiller(mapMatrix);
         this.playersId = ActivePlayersIds.activePlayersIds(new TreeSet<>(players.keySet()), numberOfPlayers);
         this.game = new Game(mapMatrix, numberOfPlayers);
@@ -67,15 +65,6 @@ public class Session {
     }
 
     /**
-     * Retrieves the campuschaos.commandhandler.game map matrix.
-     *
-     * @return a 2D {@code String} array representing the campuschaos.commandhandler.game map
-     */
-    public String[][] getMapMatrix() {
-        return mapMatrix;
-    }
-
-    /**
      * Retrieves the unique identifier for this session.
      *
      * @return the session ID
@@ -91,7 +80,6 @@ public class Session {
      */
     public void setSessionNumber(int sessionNumber) {
         this.sessionNumber = sessionNumber + 1;
-        //this.sessionNumber += sessionNumber;
     }
 
     /**
@@ -111,7 +99,7 @@ public class Session {
         this.sessionNumber = sessionNumber;
     }
     /**
-     * Retrieves the path to the campuschaos.commandhandler.game map file.
+     * Retrieves the path to the game map file.
      *
      * @return the map file path
      */
@@ -126,24 +114,6 @@ public class Session {
      */
     public String[] getPlayersId() {
         return playersId;
-    }
-
-    /**
-     * Retrieves the campuschaos.commandhandler.game board represented as a 2D array of {@code Field} objects.
-     *
-     * @return a 2D {@code Field} array representing the campuschaos.commandhandler.game board
-     */
-    public Field[][] getGameBoard() {
-        return gameBoard;
-    }
-
-    /**
-     * Sets the campuschaos.commandhandler.game board for this session.
-     *
-     * @param gameBoard the 2D {@code Field} array to set as the campuschaos.commandhandler.game board
-     */
-    public void setGameBoard(Field[][] gameBoard) {
-        this.gameBoard = gameBoard;
     }
 
     /**
