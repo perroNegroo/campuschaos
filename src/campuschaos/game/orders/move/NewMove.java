@@ -70,7 +70,7 @@ public class NewMove implements GameOrder {
         if (arguments.length < 3) {
             return false;
         }
-        //Checks if the Id of the figure is on the current player fugures on action
+        //Checks if the id of the figure is on the current player figures on action
         String figureId = arguments[0];
         Player currentplayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
         if (currentplayer.getSpecificFigureOnAction(figureId) == null) {
@@ -87,34 +87,27 @@ public class NewMove implements GameOrder {
             return false;
         }
 
-        // legalPathOntheway
+        // NO obstacles on the way
         LegalPath legalPath = new LegalPath();
         Figure chosenFigure = currentplayer.getSpecificFigureOnAction(figureId);
         if (!legalPath.test(chosenFigure, directions)) {
             return false;
         }
 
-        // celda de caida
+        // checking that the landing Cell is accessible
         int[] targetPosition = newPosition(chosenFigure, directions);
         Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
         Field targetCell = gameBoard[targetPosition[0]][targetPosition[1]];
         if (!targetCell.isItAccessible()) {
             return false;
         }
-        // ver como probar que no se repita celda
+        // checking that we do not repeat cell
         Set<List<Integer>> coordinatesMoves = legalPath.getCoordinatesMoves();
         coordinatesMoves.add(Arrays.asList(targetPosition[0], targetPosition[1]));
         final int dieValue = SessionManager.getActiveSession().getGame().getTurn().getDieValue();
 
-        if (coordinatesMoves.size() != dieValue) {
-            return false;
-        }
-
-        return true;
+        return coordinatesMoves.size() == dieValue;
     }
-
-
-
 
     @Override
     public boolean availability() {
