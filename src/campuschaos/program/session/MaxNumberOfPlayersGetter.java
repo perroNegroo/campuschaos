@@ -6,15 +6,15 @@ import java.util.HashMap;
 import java.util.Set;
 
 /**
- * Utility class for creating and managing players on a campuschaos.commandhandler.game board.
+ * Utility class for creating and managing players on a game board.
  * @author uktup
  */
 public final class MaxNumberOfPlayersGetter {
     private MaxNumberOfPlayersGetter() { }
     /**
-     * Creates a map of players from the campuschaos.commandhandler.game board based on valid player IDs.
+     * Creates a map of players from the game board based on valid player IDs.
      *
-     * @param gameBoard a 2D array representing the campuschaos.commandhandler.game board
+     * @param gameBoard a 2D array representing the game board
      * @return a map of player IDs to {@code Player} objects
      */
     public static HashMap<String, Player> playersFiller(String[][] gameBoard) {
