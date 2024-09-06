@@ -10,6 +10,9 @@ import java.util.Set;
  * @author uktup
  */
 public final class MaxNumberOfPlayersGetter {
+    private static final Set<String> VALID_PLAYER_IDS = Set.of(
+            "a", "b", "c", "d", "e", "g", "h", "i", "j", "k", "l", "m", "n", "q", "r", "s", "u", "v", "w", "x", "y"
+    );
     private MaxNumberOfPlayersGetter() { }
     /**
      * Creates a map of players from the game board based on valid player IDs.
@@ -20,15 +23,11 @@ public final class MaxNumberOfPlayersGetter {
     public static HashMap<String, Player> playersFiller(String[][] gameBoard) {
         HashMap<String, Player> players = new HashMap<>();
 
-        final Set<String> validAlphabetSet = Set.of(
-                "a", "b", "c", "d", "e", "g", "h", "i", "j", "k", "l", "m", "n", "q", "r", "s", "u", "v", "w", "x", "y"
-        );
-
         int rowIndex = 0;
         for (String[] row: gameBoard) {
             int colIndex = 0;
             for (String cell: row) {
-                if (validAlphabetSet.contains(cell)) {
+                if (VALID_PLAYER_IDS.contains(cell)) {
                     players.put(cell, new Player(cell, rowIndex, colIndex));
                 }
                 colIndex++;
