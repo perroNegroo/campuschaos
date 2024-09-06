@@ -63,15 +63,6 @@ public class LegalPathGPT {
 
             stepsTaken += numberOfSteps;
         }
-        //posible de borrar
-        /*
-        if (stepsTaken == maxSteps) {
-            if (!isCellInbound(gameBoard, currentRowPosition, currentColumnPosition)
-                    || !gameBoard[currentRowPosition][currentColumnPosition].isItAccessible()) {
-                return false;
-            }
-        }
-         */
 
         return true;
     }
