@@ -35,10 +35,10 @@ public final class MatrixFromFile {
             String[][] matrix = new String[rows][columns];
 
             // Populate the matrix
-            for (int i = 0; i < rows; i++) {
-                String line = lines.get(i);
-                for (int j = 0; j < columns; j++) {
-                    matrix[i][j] = (j < line.length()) ? String.valueOf(line.charAt(j)) : EMPTY_SIGNATURE;
+            for (int rowIndex = 0; rowIndex < rows; rowIndex++) {
+                String line = lines.get(rowIndex);
+                for (int colIndex = 0; colIndex < columns; colIndex++) {
+                    matrix[rowIndex][colIndex] = (colIndex < line.length()) ? String.valueOf(line.charAt(colIndex)) : EMPTY_SIGNATURE;
                 }
             }
 
