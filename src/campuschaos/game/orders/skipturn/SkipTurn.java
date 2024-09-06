@@ -10,8 +10,8 @@ import static campuschaos.game.orders.skipturn.GameMoveChecker.canMoveWithBFS;
 
 /**
  * The {@code SkipTurn} class implements the {@code GameOrder} interface to handle
- * the action of skipping the current player's turn in the campuschaos.commandhandler.game. This class is responsible
- * for invoking the campuschaos.commandhandler.game loop, which processes the end of the current turn and advances
+ * the action of skipping the current player's turn in the game. This class is responsible
+ * for invoking the game loop, which processes the end of the current turn and advances
  * to the next player's turn.
  * @author uktup
  */
@@ -53,15 +53,6 @@ public class SkipTurn implements GameOrder {
         if (currentSession.getGame().getTurn().didSomeoneWin()) {
             return false;
         }
-        if (!currentSession.getGame().getTurn().didTheDieRolled()) {
-            return false;
-        }
-        /*
-        if (currentSession.getGame().getTurn().isDidThePlayerMoved()) {
-            return false;
-        }
-
-         */
-        return true;
+        return currentSession.getGame().getTurn().didTheDieRolled();
     }
 }

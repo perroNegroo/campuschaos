@@ -156,13 +156,13 @@ public class LegalPathGPT {
         UP, DOWN, LEFT, RIGHT;
 
         public static Direction fromString(String direction) {
-            switch (direction.toLowerCase()) {
-                case "up": return UP;
-                case "down": return DOWN;
-                case "left": return LEFT;
-                case "right": return RIGHT;
-                default: throw new IllegalArgumentException("Invalid direction: " + direction);
-            }
+            return switch (direction.toLowerCase()) {
+                case "up" -> UP;
+                case "down" -> DOWN;
+                case "left" -> LEFT;
+                case "right" -> RIGHT;
+                default -> throw new IllegalArgumentException("Invalid direction: " + direction);
+            };
         }
     }
 
