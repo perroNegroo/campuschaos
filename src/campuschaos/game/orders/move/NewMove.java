@@ -47,19 +47,12 @@ public class NewMove implements GameOrder {
         String cellType = actionDefiner(newPosition);
 
         switch (cellType) {
-            case "free":
-                setFigureOnTheNewCell(newPosition, figureId);
-                break;
             case "obstacle":
                 cellTypeChanger(newPosition);
-                setFigureOnTheNewCell(newPosition, figureId);
-                break;
             case "player":
                 playerRespawn(newPosition);
-                setFigureOnTheNewCell(newPosition, figureId);
-                break;
             default:
-                System.out.println("void");
+                setFigureOnTheNewCell(newPosition, figureId);
                 break;
         }
         // este metodo fue llamado desde executeMethoiden del antiguo move
@@ -78,16 +71,16 @@ public class NewMove implements GameOrder {
             String direction = directions[index + 1];
             int numberOfSteps = parseInteger(directions[index]);
             switch (direction) {
-                case "up":
+                case UP:
                     newRowPosition -= numberOfSteps;
                     break;
-                case "down":
+                case DOWN:
                     newRowPosition += numberOfSteps;
                     break;
-                case "left":
+                case LEFT:
                     newColPosition -= numberOfSteps;
                     break;
-                case "right":
+                case RIGHT:
                     newColPosition += numberOfSteps;
                     break;
                 default:
