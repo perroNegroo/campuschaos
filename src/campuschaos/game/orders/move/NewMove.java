@@ -29,6 +29,8 @@ public class NewMove implements GameOrder {
     private static final String DOWN = "down";
     private static final String LEFT = "left";
     private static final String RIGHT = "right";
+    private static final String OBSTACLE_IN_THE_CELL = "obstacle";
+    private static final String PLAYER_IN_THE_CELL = "player";
     @Override
     public void execute(String[] arguments) {
         Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
@@ -47,18 +49,16 @@ public class NewMove implements GameOrder {
         String cellType = actionDefiner(newPosition);
 
         switch (cellType) {
-            case "obstacle":
+            case OBSTACLE_IN_THE_CELL:
                 cellTypeChanger(newPosition);
-            case "player":
+            case PLAYER_IN_THE_CELL:
                 playerRespawn(newPosition);
             default:
                 setFigureOnTheNewCell(newPosition, figureId);
                 break;
         }
-        // este metodo fue llamado desde executeMethoiden del antiguo move
-        startingCell(oldCell, figureId);
 
-        //
+        startingCell(oldCell, figureId);
         SessionManager.getActiveSession().getGame().getTurn().setDidThePlayerMoved(true);
         SessionManager.getActiveSession().getGame().gameLoop();
 
@@ -73,12 +73,16 @@ public class NewMove implements GameOrder {
             switch (direction) {
                 case UP:
                     newRowPosition -= numberOfSteps;
+                    break;
                 case DOWN:
                     newRowPosition += numberOfSteps;
+                    break;
                 case LEFT:
                     newColPosition -= numberOfSteps;
+                    break;
                 case RIGHT:
                     newColPosition += numberOfSteps;
+                    break;
                 default:
                     break;
 
