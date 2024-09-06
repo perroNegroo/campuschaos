@@ -66,75 +66,46 @@ public class NewMove implements GameOrder {
 
     @Override
     public boolean argumentsTester(String[] arguments) {
-        if (!isArgumentsSizeValid(arguments)) {
+        //test the size of the arguments
+        if (arguments.length < 3) {
             return false;
         }
-
+        //Checks if the id of the figure is on the current player figures on action
         String figureId = arguments[0];
-        if (!isFigureOnAction(figureId)) {
+        Player currentplayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
+        if (currentplayer.getSpecificFigureOnAction(figureId) == null) {
             return false;
         }
-
-        String[] directions = Arrays.copyOfRange(arguments, 1, arguments.length);
-        if (!areDirectionsValid(directions)) {
-            return false;
-        }
-
-        if (!isCommandSumEqualToDieValue(directions)) {
-            return false;
-        }
-
-        if (!isPathLegal(figureId, directions)) {
-            return false;
-        }
-
-        if (!isTargetCellAccessible(figureId, directions)) {
-            return false;
-        }
-
-        return isCellNotRepeated(figureId, directions);
-    }
-
-    private boolean isArgumentsSizeValid(String[] arguments) {
-        return arguments.length >= 3;
-    }
-
-    private boolean isFigureOnAction(String figureId) {
-        Player currentPlayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
-        return currentPlayer.getSpecificFigureOnAction(figureId) != null;
-    }
-
-    private boolean areDirectionsValid(String[] directions) {
+        //check if the directions are Valid
+        final String[] directions = Arrays.copyOfRange(arguments, 1, arguments.length);
         ValidDirections validDirections = new ValidDirections();
-        return validDirections.valid(directions);
-    }
+        if (!validDirections.valid(directions)) {
+            return false;
+        }
+        // is the summ all commands same as the Die
+        if (!isTheSumOfCommandsEqualToTheDieValue(directions)) {
+            return false;
+        }
 
-    private boolean isCommandSumEqualToDieValue(String[] directions) {
-        return isTheSumOfCommandsEqualToTheDieValue(directions);
-    }
-
-    private boolean isPathLegal(String figureId, String[] directions) {
-        Player currentPlayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
-        Figure chosenFigure = currentPlayer.getSpecificFigureOnAction(figureId);
+        // NO obstacles on the way
         LegalPath legalPath = new LegalPath();
-        return legalPath.test(chosenFigure, directions);
-    }
+        Figure chosenFigure = currentplayer.getSpecificFigureOnAction(figureId);
+        if (!legalPath.test(chosenFigure, directions)) {
+            return false;
+        }
 
-    private boolean isTargetCellAccessible(String figureId, String[] directions) {
-        Figure chosenFigure = SessionManager.getActiveSession().getGame().getCurrentPlayer().getSpecificFigureOnAction(figureId);
+        // checking that the landing Cell is accessible
         int[] targetPosition = newPosition(chosenFigure, directions);
         Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
         Field targetCell = gameBoard[targetPosition[0]][targetPosition[1]];
-        return targetCell.isItAccessible();
-    }
-
-    private boolean isCellNotRepeated(String figureId, String[] directions) {
-        LegalPath legalPath = new LegalPath();
-        Figure chosenFigure = SessionManager.getActiveSession().getGame().getCurrentPlayer().getSpecificFigureOnAction(figureId);
-        int[] targetPosition = newPosition(chosenFigure, directions);
+        if (!targetCell.isItAccessible()) {
+            return false;
+        }
+        // checking that we do not repeat cell
         Set<List<Integer>> coordinatesMoves = legalPath.getCoordinatesMoves();
         coordinatesMoves.add(Arrays.asList(targetPosition[0], targetPosition[1]));
-        int dieValue = SessionManager.getActiveSession().getGame().getTurn().getDieValue();
+        final int dieValue = SessionManager.getActiveSession().getGame().getTurn().getDieValue();
+
         return coordinatesMoves.size() == dieValue;
     }
 
