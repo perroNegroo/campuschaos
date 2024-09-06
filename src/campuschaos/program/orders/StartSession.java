@@ -11,6 +11,8 @@ import java.io.File;
 import java.util.Set;
 import java.util.regex.Pattern;
 
+import static campuschaos.txtmanager.GameBoardTestManager.gameBoardTester;
+
 /**
  * Command for starting a new game session.
  * This class implements the {@code GameOrder} interface and provides functionality
@@ -51,24 +53,26 @@ public class StartSession implements GameOrder {
         }
 
         String[][] matrix = MatrixFromFile.matrixGenerator(filePath);
-        if (GameBoardTestManager.gameBoardTester(matrix)) {
-            SessionManager.setSession(id, session);
-            SessionManager.setActiveSession(session);
-            setterSessionNumber(session);
-
-            Show show = new Show();
-            show.execute(null);
-
-            System.out.println(id);
-
-            session.getGame().gameLoop();
-            String currentPlayerId = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
-            System.out.println("It's player " + currentPlayerId + "'s turn.");
-
-        } else {
+        if (!gameBoardTester(matrix)) {
             boardPrinter(filePath);
             System.err.printf(ERR_FORMAT, INVALID_BOARD_MESSAGE);
+            return;
         }
+
+        SessionManager.setSession(id, session);
+        SessionManager.setActiveSession(session);
+        setterSessionNumber(session);
+
+        Show show = new Show();
+        show.execute(null);
+
+        System.out.println(id);
+
+        session.getGame().gameLoop();
+        String currentPlayerId = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
+        System.out.println("It's player " + currentPlayerId + "'s turn.");
+
+
 
 
     }
