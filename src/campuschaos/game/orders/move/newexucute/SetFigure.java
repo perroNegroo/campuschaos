@@ -16,6 +16,7 @@ import campuschaos.program.session.SessionManager;
  * @author uktup
  */
 public final class SetFigure {
+    private static final String WINNING_MESSAGE = "Player %s has won!%n";
     private SetFigure() { }
     /**
      * Moves a figure to the specified position on the game board and handles
@@ -48,7 +49,7 @@ public final class SetFigure {
             SessionManager.getActiveSession().getGame().getTurn().setDidSomeoneWin(true);
 
             String currentPlayerId  = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
-            System.out.println("Player " + currentPlayerId + " has won!");
+            System.out.printf(WINNING_MESSAGE, currentPlayerId);
         }
         if (newCell instanceof SecurityField) {
             ((SecurityField) newCell).setPlayerOnTheField(currentPlayer);
