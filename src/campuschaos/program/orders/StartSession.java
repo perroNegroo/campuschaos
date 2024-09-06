@@ -63,26 +63,11 @@ public class StartSession implements GameOrder {
                 System.out.println("It's player " + currentPlayerId + "'s turn.");
 
             } else {
-                for (String[] row: matrix) {
-                    String formattedRow = String.join("", row);
-                    formattedRow = formattedRow.replaceAll("\\s+$", "");
-                    System.out.println(formattedRow);
-                }
-
-                System.out.println("Error, the board is not valid inside");
+                boardPrinter(filePath);
+                System.err.printf(ERR_FORMAT, INVALID_BOARD_MESSAGE);
             }
         } else {
-            if (arguments.length >= 3 && arguments.length <= 4) {
-
-                String filePath = arguments[1];
-                String[][] matrix = MatrixFromFile.matrixGenerator(filePath);
-                for (String[] row: matrix) {
-                    String formattedRow = String.join("", row);
-                    formattedRow = formattedRow.replaceAll("\\s+$", "");
-                    System.out.println(formattedRow);
-                }
-            }
-            System.out.println("Error, the board is not valid outside");
+            handleInvalidArguments(arguments);
         }
 
     }
