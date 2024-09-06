@@ -14,6 +14,7 @@ import campuschaos.program.session.SessionManager;
 public final class RespawnPlayerExecution {
     private static int forestRowPosition;
     private static int forestColPosition;
+    private static String MESSAGE_FORMAT = "Player %s has hit Player %s.%n";
     private RespawnPlayerExecution() { }
     /**
      * Handles the player's respawn at the specified position on the game board.
@@ -32,9 +33,9 @@ public final class RespawnPlayerExecution {
             ((PathField) newCell).getPlayerOnTheField().getFiguresOnAction().remove(figure);
             ((PathField) newCell).getPlayerOnTheField().getFigures().add(figure);
 
-
             String playerOnTheCell = ((PathField) newCell).getPlayerOnTheField().getPlayerId().toUpperCase();
-            System.out.println("Player " + currentPlayerId + " has hit Player " + playerOnTheCell + ".");
+            System.out.printf(MESSAGE_FORMAT, currentPlayerId, playerOnTheCell);
+            //System.out.println("Player " + currentPlayerId + " has hit Player " + playerOnTheCell + ".");
 
         }
         if (newCell instanceof PathTownField && ((PathTownField) newCell).getFigureOnTheField() != null) {
@@ -44,9 +45,9 @@ public final class RespawnPlayerExecution {
             forestField.getFiguresInTheForest().add(figure);
             figure.assignRowAndColumnNumber(forestRowPosition, forestColPosition);
 
-
             String playerOnTheCell = ((PathTownField) newCell).getPlayerOnTheField().getPlayerId().toUpperCase();
-            System.out.println("Player " + currentPlayerId + " has hit Player " + playerOnTheCell + ".");
+            System.out.printf(MESSAGE_FORMAT, currentPlayerId, playerOnTheCell);
+            //System.out.println("Player " + currentPlayerId + " has hit Player " + playerOnTheCell + ".");
 
         }
 
