@@ -14,6 +14,8 @@ import campuschaos.program.session.SessionManager;
  * @author uktup
  */
 public final class MoveObstacleExe {
+    private static final String PATH_FIELD_SIGNATURE = "P";
+    private static final String PATH_TOWN_FIELD_SIGNATURE = "p";
     private MoveObstacleExe() { }
 
     /**
@@ -27,15 +29,14 @@ public final class MoveObstacleExe {
         Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
         Field newCell = gameBoard[newRowPosition][newColPosition];
         SessionManager.getActiveSession().getGame().getTurn().setObstacleDoesNotNeedToBeMoved(false);
+
         if (newCell instanceof ObstacleField) {
-            // aca ya se cambio el bool de Turn
             SessionManager.getActiveSession().getGame().getTurn().setObstaclePosition(newRowPosition, newColPosition);
-            gameBoard[newRowPosition][newColPosition] = new PathField("P");
+            gameBoard[newRowPosition][newColPosition] = new PathField(PATH_FIELD_SIGNATURE);
         }
         if (newCell instanceof ObstacleTownField) {
-            // aca ya se cambio el bool de Turn
             SessionManager.getActiveSession().getGame().getTurn().setObstaclePosition(newRowPosition, newColPosition);
-            gameBoard[newRowPosition][newColPosition] = new PathTownField("p");
+            gameBoard[newRowPosition][newColPosition] = new PathTownField(PATH_TOWN_FIELD_SIGNATURE);
         }
     }
 }
