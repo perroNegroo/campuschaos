@@ -14,7 +14,7 @@ import campuschaos.program.session.SessionManager;
 public final class RespawnPlayerExecution {
     private static int forestRowPosition;
     private static int forestColPosition;
-    private static String MESSAGE_FORMAT = "Player %s has hit Player %s.%n";
+    private static final String MESSAGE_FORMAT = "Player %s has hit Player %s.%n";
     private RespawnPlayerExecution() { }
     /**
      * Handles the player's respawn at the specified position on the game board.
