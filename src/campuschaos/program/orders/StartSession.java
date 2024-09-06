@@ -54,17 +54,20 @@ public class StartSession implements GameOrder {
             System.err.printf(ERR_FORMAT, INVALID_BOARD_MESSAGE);
             return;
         }
-
-        Session session = new Session(id, filePath, numberOfPLayers);
+        Session session = createSession(id, filePath, numberOfPLayers);
         if (arguments.length == 4) {
             session.setSeed(parseLong(arguments[3]));
         }
+
+        sessionInformationPrinter(id);
+    }
+    private Session createSession(String id, String filePath, int numberOfPLayers) {
+        Session session = new Session(id, filePath, numberOfPLayers);
         SessionManager.setSession(id, session);
         SessionManager.setActiveSession(session);
         setterSessionNumber(session);
         session.getGame().gameLoop();
-
-        sessionInformationPrinter(id);
+        return session;
     }
     private void sessionInformationPrinter(String id) {
         Show show = new Show();
