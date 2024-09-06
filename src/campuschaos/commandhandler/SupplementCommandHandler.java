@@ -105,7 +105,7 @@ public class SupplementCommandHandler {
             case ROLL_DICE -> executeCommandWithArguments(new RollDice(), arguments);
             case NEW_FIGURE -> executeCommandWithArguments(new NewFigure(), arguments);
             case MOVE_OBSTACLE -> executeCommandWithArguments(new MoveObstacle(), arguments);
-            case CURRENT_PLAYER -> executeCommandWithoutArguments(new CurrentPlayer());
+            case CURRENT_PLAYER -> executeCommandWithArguments(new CurrentPlayer(), arguments);
             case SKIP_TURN -> executeCommandWithoutArguments(new SkipTurn());
             default -> System.out.println(ERROR_UNKNOWN_COMMAND + command);
         }
