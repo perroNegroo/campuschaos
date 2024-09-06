@@ -28,6 +28,7 @@ public class SupplementCommandHandler {
     private static final String COMMAND_SHOW = "show";
     private static final String COMMAND_REMATCH = "rematch";
     private static final String COMMAND_MOVE = "move";
+    private static final String OBSTACLE = "obstacle";
     private static final String COMMAND_START_SESSION = "start session";
     private static final String COMMAND_DELETE_SESSION = "delete session";
     private static final String COMMAND_SHOW_SESSION = "show session";
@@ -68,7 +69,7 @@ public class SupplementCommandHandler {
 
         if (parts.length == 1) {
             command = parts[0];
-        } else if (parts.length > 1 && COMMAND_MOVE.equals(parts[0]) && !"obstacle".equals(parts[1])) {
+        } else if (parts.length > 1 && COMMAND_MOVE.equals(parts[0]) && !OBSTACLE.equals(parts[1])) {
             command = COMMAND_MOVE;
             arguments = Arrays.copyOfRange(parts, 1, parts.length);
         } else if (parts.length > 1) {
