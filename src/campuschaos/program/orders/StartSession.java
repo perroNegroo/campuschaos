@@ -42,35 +42,34 @@ public class StartSession implements GameOrder {
             return;
         }
 
-        if (arguments(arguments)) {
-            String id = arguments[0];
-            String filePath = arguments[1];
-            int numberOfPLayers = parseInteger(arguments[2]);
-            Session session = new Session(id, filePath, numberOfPLayers);
-            if (arguments.length == 4) {
-                session.setSeed(parseLong(arguments[3]));
-            }
-            String[][] matrix = MatrixFromFile.matrixGenerator(filePath);
-
-            if (GameBoardTestManager.gameBoardTester(matrix)) {
-                SessionManager.setSession(id, session);
-                SessionManager.setActiveSession(session);
-                setterSessionNumber(session);
-
-                Show show = new Show();
-                show.execute(null);
-
-                System.out.println(id);
-
-                session.getGame().gameLoop();
-                String currentPlayerId = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
-                System.out.println("It's player " + currentPlayerId + "'s turn.");
-
-            } else {
-                boardPrinter(filePath);
-                System.err.printf(ERR_FORMAT, INVALID_BOARD_MESSAGE);
-            }
+        String id = arguments[0];
+        String filePath = arguments[1];
+        int numberOfPLayers = parseInteger(arguments[2]);
+        Session session = new Session(id, filePath, numberOfPLayers);
+        if (arguments.length == 4) {
+            session.setSeed(parseLong(arguments[3]));
         }
+
+        String[][] matrix = MatrixFromFile.matrixGenerator(filePath);
+        if (GameBoardTestManager.gameBoardTester(matrix)) {
+            SessionManager.setSession(id, session);
+            SessionManager.setActiveSession(session);
+            setterSessionNumber(session);
+
+            Show show = new Show();
+            show.execute(null);
+
+            System.out.println(id);
+
+            session.getGame().gameLoop();
+            String currentPlayerId = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
+            System.out.println("It's player " + currentPlayerId + "'s turn.");
+
+        } else {
+            boardPrinter(filePath);
+            System.err.printf(ERR_FORMAT, INVALID_BOARD_MESSAGE);
+        }
+
 
     }
 
