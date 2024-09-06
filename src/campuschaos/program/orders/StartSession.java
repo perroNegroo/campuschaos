@@ -4,7 +4,6 @@ import campuschaos.game.orders.GameOrder;
 import campuschaos.game.orders.Show;
 import campuschaos.program.session.Session;
 import campuschaos.program.session.SessionManager;
-import campuschaos.txtmanager.GameBoardTestManager;
 import campuschaos.txtmanager.MatrixFromFile;
 
 import java.io.File;
