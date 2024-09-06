@@ -47,25 +47,15 @@ public class NewMove implements GameOrder {
         String cellType = actionDefiner(newPosition);
 
         switch (cellType) {
-            case "free":
-                setFigureOnTheNewCell(newPosition, figureId);
-                break;
             case "obstacle":
                 cellTypeChanger(newPosition);
-                setFigureOnTheNewCell(newPosition, figureId);
-                break;
             case "player":
                 playerRespawn(newPosition);
-                setFigureOnTheNewCell(newPosition, figureId);
-                break;
             default:
-                System.out.println("void");
-                break;
+                setFigureOnTheNewCell(newPosition, figureId);
         }
-        // este metodo fue llamado desde executeMethoiden del antiguo move
-        startingCell(oldCell, figureId);
 
-        //
+        startingCell(oldCell, figureId);
         SessionManager.getActiveSession().getGame().getTurn().setDidThePlayerMoved(true);
         SessionManager.getActiveSession().getGame().gameLoop();
 
