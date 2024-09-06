@@ -28,7 +28,7 @@ public class StartSession implements GameOrder {
     private static final String ERR_FORMAT = "Error, %s%n";
     private static final String INVALID_SESSION_MESSAGE = "arguments to start a session are invalid";
     private static final String INVALID_BOARD_MESSAGE = "given board doesn't follow the requirements for the program";
-    private static final String FORMAT_CURRENT_PLAYER = "It's player %s's turn.";
+    private static final String FORMAT_CURRENT_PLAYER = "It's player %s's turn.%n";
     private static final String FORMAT_BOARD_PRINTER = "\\s+$";
     private static final String FORMAT_VALID_ID = "[a-zA-Z0-9]*";
     private static final String DELIMITER = "";
