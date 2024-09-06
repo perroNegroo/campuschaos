@@ -118,7 +118,7 @@ public class Help implements GameOrder {
 
     @Override
     public boolean argumentsTester(String[] arguments) {
-        return true;
+        return arguments.length == 0;
     }
 
     @Override

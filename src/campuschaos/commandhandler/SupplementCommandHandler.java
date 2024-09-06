@@ -24,8 +24,6 @@ import java.util.Scanner;
  * @author uktup
  */
 public class SupplementCommandHandler {
-
-    // Constants for messages
     private static final String COMMAND_HELP = "help";
     private static final String COMMAND_SHOW = "show";
     private static final String COMMAND_REMATCH = "rematch";
@@ -82,9 +80,9 @@ public class SupplementCommandHandler {
 
     private void executeBasedOnCommand(String command, String[] arguments) {
         switch (command) {
-            case COMMAND_HELP -> executeCommandWithAvailability(new Help());
-            case COMMAND_SHOW -> executeCommandWithAvailability(new Show());
-            case COMMAND_REMATCH -> executeCommandWithAvailability(new Rematch());
+            case COMMAND_HELP -> executeCommandWithArguments(new Help(), arguments);
+            case COMMAND_SHOW -> executeCommandWithArguments(new Show(), arguments);
+            case COMMAND_REMATCH -> executeCommandWithArguments(new Rematch(), arguments);
             case COMMAND_MOVE -> executeCommandWithArguments(new NewMove(), arguments);
             case COMMAND_START_SESSION -> new StartSession().execute(arguments);
             case COMMAND_DELETE_SESSION -> executeCommandWithArguments(new DeleteSession(), arguments);
