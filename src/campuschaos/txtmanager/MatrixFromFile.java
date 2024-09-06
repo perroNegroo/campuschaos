@@ -14,6 +14,7 @@ import java.util.List;
  * @author uktup
  */
 public final class MatrixFromFile {
+    private static final String EMPTY_SIGNATURE = " ";
     private MatrixFromFile() { }
 
     /**
@@ -26,8 +27,6 @@ public final class MatrixFromFile {
     public static String[][] matrixGenerator(String address) {
         try {
             Path path = Paths.get(address);
-
-            // Read all lines from the file
             List<String> lines = Files.readAllLines(path);
 
             int rows = lines.size();
@@ -39,7 +38,7 @@ public final class MatrixFromFile {
             for (int i = 0; i < rows; i++) {
                 String line = lines.get(i);
                 for (int j = 0; j < columns; j++) {
-                    matrix[i][j] = (j < line.length()) ? String.valueOf(line.charAt(j)) : " ";
+                    matrix[i][j] = (j < line.length()) ? String.valueOf(line.charAt(j)) : EMPTY_SIGNATURE;
                 }
             }
 
@@ -54,15 +53,12 @@ public final class MatrixFromFile {
         if (list == null || list.isEmpty()) {
             return 0;
         }
-
         int maxLength = 0;
-
         for (String str : list) {
             if (str != null && str.length() > maxLength) {
                 maxLength = str.length();
             }
         }
-
         return maxLength;
     }
 
