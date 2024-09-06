@@ -102,8 +102,11 @@ public class NewMove implements GameOrder {
         Set<List<Integer>> coordinatesMoves = legalPath.getCoordinatesMoves();
         coordinatesMoves.add(Arrays.asList(targetPosition[0], targetPosition[1]));
         final int dieValue = SessionManager.getActiveSession().getGame().getTurn().getDieValue();
+        if (coordinatesMoves.size() != dieValue) {
+            return false;
+        }
 
-        return coordinatesMoves.size() == dieValue;
+        return true;
     }
 
     @Override
@@ -122,7 +125,11 @@ public class NewMove implements GameOrder {
             return false;
         }
         Player currentPlayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
-        return !currentPlayer.getFiguresOnAction().isEmpty();
+        if (currentPlayer.getFiguresOnAction().isEmpty()) {
+            return false;
+        }
+
+        return true;
     }
     private int[] newPosition(Figure chosenFigure, String[] directions) {
         int newRowPosition = chosenFigure.getRowNumberCurrentPosition();
