@@ -73,29 +73,18 @@ public class NewMove implements GameOrder {
             switch (direction) {
                 case UP:
                     newRowPosition -= numberOfSteps;
-                    break;
                 case DOWN:
                     newRowPosition += numberOfSteps;
-                    break;
                 case LEFT:
                     newColPosition -= numberOfSteps;
-                    break;
                 case RIGHT:
                     newColPosition += numberOfSteps;
-                    break;
                 default:
                     break;
 
             }
         }
         return new int[] {newRowPosition, newColPosition};
-    }
-    private int parseInteger(String input) {
-        try {
-            return Integer.parseInt(input);
-        } catch (NumberFormatException e) {
-            return Integer.MIN_VALUE;
-        }
     }
 
     @Override
@@ -148,27 +137,7 @@ public class NewMove implements GameOrder {
     }
 
 
-    private boolean isTheSumOfCommandsEqualToTheDieValue(String[] directionsValues) {
-        int possibleDirectionsValue = 0;
-        for (int index = 0; index < directionsValues.length; index += 2) {
-            if (tryParseInt(directionsValues[index])) {
-                possibleDirectionsValue += Integer.parseInt(directionsValues[index]);
-            } else {
-                return false;
-            }
-        }
-        final int currentDieValue = SessionManager.getActiveSession().getGame().getTurn().getDieValue();
 
-        return possibleDirectionsValue == currentDieValue;
-    }
-    private boolean tryParseInt(String value) {
-        try {
-            Integer.parseInt(value);
-            return true;
-        } catch (NumberFormatException e) {
-            return false;
-        }
-    }
 
     @Override
     public boolean availability() {
@@ -191,5 +160,34 @@ public class NewMove implements GameOrder {
         }
 
         return true;
+    }
+
+    private boolean isTheSumOfCommandsEqualToTheDieValue(String[] directionsValues) {
+        int possibleDirectionsValue = 0;
+        for (int index = 0; index < directionsValues.length; index += 2) {
+            if (tryParseInt(directionsValues[index])) {
+                possibleDirectionsValue += Integer.parseInt(directionsValues[index]);
+            } else {
+                return false;
+            }
+        }
+        final int currentDieValue = SessionManager.getActiveSession().getGame().getTurn().getDieValue();
+
+        return possibleDirectionsValue == currentDieValue;
+    }
+    private int parseInteger(String input) {
+        try {
+            return Integer.parseInt(input);
+        } catch (NumberFormatException e) {
+            return Integer.MIN_VALUE;
+        }
+    }
+    private boolean tryParseInt(String value) {
+        try {
+            Integer.parseInt(value);
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 }
