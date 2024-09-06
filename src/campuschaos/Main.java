@@ -8,6 +8,8 @@ import campuschaos.commandhandler.SupplementCommandHandler;
  * @author uktup
  */
 public final class Main {
+    private static final String WELCOME_MESSAGE = "Welcome to CampusChaos 2024. Enter 'help' for more details.";
+    private static final String ERR_MESSAGE = "Error, the program contains arguments";
     private Main() { }
 
     /**
@@ -16,12 +18,12 @@ public final class Main {
      * @param args command line arguments are ignored.
      */
     public static void main(String[] args) {
-        if (args.length == 0) {
-            SupplementCommandHandler supplementCommandHandler = new SupplementCommandHandler();
-            System.out.println("Welcome to CampusChaos 2024. Enter 'help' for more details.");
-            supplementCommandHandler.start();
-        } else {
-            System.out.println("Error, the program contain arguments");
+        if (args.length != 0) {
+            System.err.println(ERR_MESSAGE);
+            return;
         }
+        SupplementCommandHandler supplementCommandHandler = new SupplementCommandHandler();
+        System.out.println(WELCOME_MESSAGE);
+        supplementCommandHandler.start();
     }
 }
