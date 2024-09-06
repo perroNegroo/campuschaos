@@ -1,8 +1,5 @@
 package campuschaos.program.orders;
 
-
-
-
 import campuschaos.game.orders.GameOrder;
 import campuschaos.game.orders.CurrentPlayer;
 import campuschaos.game.orders.Rematch;
