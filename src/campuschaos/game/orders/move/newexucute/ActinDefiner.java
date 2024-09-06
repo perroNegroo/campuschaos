@@ -15,6 +15,10 @@ import campuschaos.program.session.SessionManager;
  * @author uktup
  */
 public final class ActinDefiner {
+    private static final String FREE = "free";
+    private static final String OBSTACLE = "obstacle";
+    private static final String PLAYER = "player";
+
     private ActinDefiner() { }
 
     /**
@@ -30,27 +34,26 @@ public final class ActinDefiner {
         Field newCell = gameBoard[newRowPosition][newColPosition];
 
         if (newCell instanceof EndField && ((EndField) newCell).getPlayerOnTheField() == null) {
-            //cambiar a gamewinner
-            return "free";
+            return FREE;
         }
         if (newCell instanceof PathField && ((PathField) newCell).getPlayerOnTheField() == null) {
-            return "free";
+            return FREE;
         }
         if (newCell instanceof PathTownField && ((PathTownField) newCell).getPlayerOnTheField() == null) {
-            return "free";
+            return FREE;
         }
         if (newCell instanceof ObstacleField || newCell instanceof ObstacleTownField) {
-            return "obstacle";
+            return OBSTACLE;
         }
         if (newCell instanceof PathField && ((PathField) newCell).getPlayerOnTheField() != null) {
-            return "player";
+            return PLAYER;
         }
         if (newCell instanceof PathTownField && ((PathTownField) newCell).getPlayerOnTheField() != null) {
-            return "player";
+            return PLAYER;
         }
         if (newCell instanceof SecurityField && ((SecurityField) newCell).getPlayerOnTheField() == null) {
-            return "free";
+            return FREE;
         }
-        return "unknown";
+        return "";
     }
 }
