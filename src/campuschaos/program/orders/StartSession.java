@@ -73,15 +73,15 @@ public class StartSession implements GameOrder {
     }
 
     private boolean arguments(String[] commandParts) {
-        if (commandParts.length > 4 || commandParts.length < 3) {
+        if (commandParts.length > MAX_ARGUMENTS_BOUND || commandParts.length < MIN_ARGUMENTS_BOUND) {
             return false;
         }
         boolean validID = validID(commandParts[0]);
         boolean validPath = validPath(commandParts[1]);
         boolean validMaxPlayers = validMaxNumberOfPlayers(commandParts[1], commandParts[2]);
 
-        if (commandParts.length == 4) {
-            Long seed = validSeed(commandParts[3]);
+        if (commandParts.length == MAX_ARGUMENTS_BOUND) {
+            Long seed = validSeed(commandParts[MIN_ARGUMENTS_BOUND]);
             boolean validSeed = seed != null;
             return validID && validPath && validMaxPlayers && validSeed;
         }
