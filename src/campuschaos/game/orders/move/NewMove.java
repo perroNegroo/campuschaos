@@ -55,7 +55,10 @@ public class NewMove implements GameOrder {
                 setFigureOnTheNewCell(newPosition, figureId);
                 break;
         }
+        // este metodo fue llamado desde executeMethoiden del antiguo move
         startingCell(oldCell, figureId);
+
+        //
         SessionManager.getActiveSession().getGame().getTurn().setDidThePlayerMoved(true);
         SessionManager.getActiveSession().getGame().gameLoop();
 
@@ -119,8 +122,9 @@ public class NewMove implements GameOrder {
         }
 
         // legalPathOntheway
+        LegalPath legalPath = new LegalPath();
         Figure chosenFigure = currentplayer.getSpecificFigureOnAction(figureId);
-        if (!new LegalPath().test(chosenFigure, directions)) {
+        if (!legalPath.test(chosenFigure, directions)) {
             return false;
         }
 
@@ -132,11 +136,15 @@ public class NewMove implements GameOrder {
             return false;
         }
         // ver como probar que no se repita celda
-        Set<List<Integer>> coordinatesMoves = new LegalPath().getCoordinatesMoves();
+        Set<List<Integer>> coordinatesMoves = legalPath.getCoordinatesMoves();
         coordinatesMoves.add(Arrays.asList(targetPosition[0], targetPosition[1]));
         final int dieValue = SessionManager.getActiveSession().getGame().getTurn().getDieValue();
 
-        return coordinatesMoves.size() == dieValue;
+        if (coordinatesMoves.size() != dieValue) {
+            return false;
+        }
+
+        return true;
     }
 
 
@@ -185,4 +193,3 @@ public class NewMove implements GameOrder {
         return true;
     }
 }
-
