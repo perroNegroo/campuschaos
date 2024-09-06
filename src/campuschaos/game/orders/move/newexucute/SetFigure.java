@@ -3,21 +3,24 @@ package campuschaos.game.orders.move.newexucute;
 import campuschaos.game.player.Player;
 import campuschaos.game.player.figure.Figure;
 
+import campuschaos.gameboard.field.EndField;
 import campuschaos.gameboard.field.Field;
 import campuschaos.gameboard.field.GameField;
-import campuschaos.gameboard.field.PathField;
-import campuschaos.gameboard.field.PathTownField;
-import campuschaos.gameboard.field.EndField;
-import campuschaos.gameboard.field.SecurityField;
 import campuschaos.program.session.SessionManager;
 
 /**
  * Utility class for setting a game figure on a new cell on the game board.
+ * Handles any field-specific actions, such as triggering the win condition
+ * if the figure reaches an EndField.
  * @author uktup
  */
 public final class SetFigure {
     private static final String WINNING_MESSAGE = "Player %s has won!%n";
-    private SetFigure() { }
+
+    private SetFigure() {
+        // Private constructor to prevent instantiation
+    }
+
     /**
      * Moves a figure to the specified position on the game board and handles
      * any field-specific actions, such as winning the game if the figure reaches an EndField.
@@ -34,27 +37,27 @@ public final class SetFigure {
 
         chosenFigure.assignRowAndColumnNumber(newRowPosition, newColPosition);
 
-        if (newCell instanceof PathField) {
-            ((GameField) newCell).setPlayerOnTheField(currentPlayer);
-            ((GameField) newCell).setFigureOnTheField(chosenFigure);
+        if (newCell instanceof GameField gameField) {
+            setPlayerAndFigureOnField(gameField, currentPlayer, chosenFigure);
         }
-        if (newCell instanceof PathTownField) {
-            ((GameField) newCell).setPlayerOnTheField(currentPlayer);
-            ((GameField) newCell).setFigureOnTheField(chosenFigure);
-        }
-        if (newCell instanceof EndField) {
-            ((EndField) newCell).setPlayerOnTheField(currentPlayer);
-            ((EndField) newCell).setFigureOnTheField(chosenFigure);
-            ((EndField) newCell).setItAWinner(true);
-            SessionManager.getActiveSession().getGame().getTurn().setDidSomeoneWin(true);
 
-            String currentPlayerId  = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
-            System.out.printf(WINNING_MESSAGE, currentPlayerId);
-        }
-        if (newCell instanceof SecurityField) {
-            ((SecurityField) newCell).setPlayerOnTheField(currentPlayer);
-            ((SecurityField) newCell).setFigureOnTheField(chosenFigure);
+        if (newCell instanceof EndField endField) {
+            handleWinningCondition(endField, currentPlayer, chosenFigure);
         }
     }
 
+    private static void setPlayerAndFigureOnField(GameField field, Player player, Figure figure) {
+        field.setPlayerOnTheField(player);
+        field.setFigureOnTheField(figure);
+    }
+
+    private static void handleWinningCondition(EndField endField, Player player, Figure figure) {
+        endField.setPlayerOnTheField(player);
+        endField.setFigureOnTheField(figure);
+        endField.setItAWinner(true);
+
+        SessionManager.getActiveSession().getGame().getTurn().setDidSomeoneWin(true);
+        String currentPlayerId = player.getPlayerId().toUpperCase();
+        System.out.printf(WINNING_MESSAGE, currentPlayerId);
+    }
 }
