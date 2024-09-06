@@ -50,15 +50,15 @@ public class NewMove implements GameOrder {
 
         switch (cellType) {
             case "free":
-                setFigureOnTheNewCell(newRowPosition, newColPosition, figureId);
+                setFigureOnTheNewCell(newPosition, figureId);
                 break;
             case "obstacle":
                 cellTypeChanger(newRowPosition, newColPosition);
-                setFigureOnTheNewCell(newRowPosition, newColPosition, figureId);
+                setFigureOnTheNewCell(newPosition, figureId);
                 break;
             case "player":
                 playerRespawn(newRowPosition, newColPosition);
-                setFigureOnTheNewCell(newRowPosition, newColPosition, figureId);
+                setFigureOnTheNewCell(newPosition, figureId);
                 break;
             default:
                 System.out.println("void");

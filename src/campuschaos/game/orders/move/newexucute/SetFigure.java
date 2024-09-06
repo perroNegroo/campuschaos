@@ -25,11 +25,12 @@ public final class SetFigure {
      * Moves a figure to the specified position on the game board and handles
      * any field-specific actions, such as winning the game if the figure reaches an EndField.
      *
-     * @param newRowPosition the new row position of the figure.
-     * @param newColPosition the new column position of the figure.
+     * @param newPosition the new row and column position of the figure.
      * @param figureId the ID of the figure to move.
      */
-    public static void setFigureOnTheNewCell(int newRowPosition, int newColPosition, String figureId) {
+    public static void setFigureOnTheNewCell(int[] newPosition, String figureId) {
+        int newRowPosition = newPosition[0];
+        int newColPosition = newPosition[1];
         Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
         Field newCell = gameBoard[newRowPosition][newColPosition];
         Player currentPlayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
