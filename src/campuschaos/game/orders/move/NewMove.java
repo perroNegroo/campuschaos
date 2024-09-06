@@ -43,8 +43,6 @@ public class NewMove implements GameOrder {
         Field oldCell = gameBoard[oldRowPosition][oldColPosition];
 
         int [] newPosition = newPosition(chosenFigure, directions);
-        int newRowPosition = newPosition[0];
-        int newColPosition = newPosition[1];
 
         String cellType = actionDefiner(newPosition);
 
