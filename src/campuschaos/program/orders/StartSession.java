@@ -55,27 +55,11 @@ public class StartSession implements GameOrder {
         }
 
         Session session = createSession(id, filePath, numberOfPLayers);
-        if (arguments.length == 4) {
-            session.setSeed(parseLong(arguments[3]));
+        if (arguments.length == MAX_ARGUMENTS_BOUND) {
+            session.setSeed(parseLong(arguments[MIN_ARGUMENTS_BOUND]));
         }
 
         sessionInformationPrinter(id);
-    }
-    private Session createSession(String id, String filePath, int numberOfPLayers) {
-        Session session = new Session(id, filePath, numberOfPLayers);
-        SessionManager.setSession(id, session);
-        SessionManager.setActiveSession(session);
-        setterSessionNumber(session);
-        session.getGame().gameLoop();
-        return session;
-    }
-    private void sessionInformationPrinter(String id) {
-        Show show = new Show();
-        show.execute(null);
-        System.out.println(id);
-        String currentPlayerId = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
-        System.out.printf(FORMAT_CURRENT_PLAYER, currentPlayerId);
-        //System.out.println("It's player " + currentPlayerId + "'s turn.");
     }
 
     @Override
@@ -104,6 +88,21 @@ public class StartSession implements GameOrder {
 
         return validID && validPath && validMaxPlayers;
     }
+    private Session createSession(String id, String filePath, int numberOfPLayers) {
+        Session session = new Session(id, filePath, numberOfPLayers);
+        SessionManager.setSession(id, session);
+        SessionManager.setActiveSession(session);
+        setterSessionNumber(session);
+        session.getGame().gameLoop();
+        return session;
+    }
+    private void sessionInformationPrinter(String id) {
+        Show show = new Show();
+        show.execute(null);
+        System.out.println(id);
+        String currentPlayerId = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
+        System.out.printf(FORMAT_CURRENT_PLAYER, currentPlayerId);
+    }
 
     private void handleInvalidArguments(String[] arguments) {
         if (arguments.length >= MIN_ARGUMENTS_BOUND && arguments.length <= MAX_ARGUMENTS_BOUND) {
@@ -111,10 +110,6 @@ public class StartSession implements GameOrder {
             boardPrinter(filePath);
         }
         System.err.printf(ERR_FORMAT, INVALID_SESSION_MESSAGE);
-    }
-
-    private boolean validateArguments(String[] arguments) {
-        return arguments != null && arguments.length >= MIN_ARGUMENTS_BOUND && arguments.length <= MAX_ARGUMENTS_BOUND;
     }
 
     private void boardPrinter(String filePath) {
