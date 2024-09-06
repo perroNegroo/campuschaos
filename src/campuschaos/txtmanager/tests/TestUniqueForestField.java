@@ -5,7 +5,7 @@ package campuschaos.txtmanager.tests;
  * @author uktup
  */
 public class TestUniqueForestField implements Test {
-
+    private static final String FOREST_SIGNATURE = "f";
     @Override
     public boolean test(String[][] matrix) {
         return checkSingleForest(matrix);
@@ -17,8 +17,7 @@ public class TestUniqueForestField implements Test {
 
         for (String[] strings : matrix) {
             for (String string : strings) {
-                final String forestSignature = "f";
-                if (string.equals(forestSignature)) {
+                if (string.equals(FOREST_SIGNATURE)) {
                     forestCount++;
                     if (forestCount > 1) {
                         return false;

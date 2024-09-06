@@ -7,6 +7,7 @@ import java.util.Set;
  * @author uktup
  */
 public class TestNoIsolatedField implements Test {
+    private static final int MAX_BOUND_ALL_POSSIBLE_NEIGHBORS = 8;
     private static final Set<String> PERMITTED_CHARACTERS = Set.of(
             "a", "b", "c", "d", "e", "g", "h", "i", "j", "k", "l", "m", "n", "q", "r", "s", "u", "v", "w", "x", "y"
     );
@@ -51,6 +52,7 @@ public class TestNoIsolatedField implements Test {
         return true; // All cells meet the required conditions
     }
 
+
     // Method to count the number of non-empty neighbors for a given cell
     private static int countNeighbors(String[][] matrix, int row, int col) {
         int count = 0;
@@ -61,7 +63,7 @@ public class TestNoIsolatedField implements Test {
         final int[] rowOffsets = {-1, -1, -1, 0, 0, 1, 1, 1};
         final int[] colOffsets = {-1, 0, 1, -1, 1, -1, 0, 1};
 
-        for (int k = 0; k < 8; k++) {
+        for (int k = 0; k < MAX_BOUND_ALL_POSSIBLE_NEIGHBORS; k++) {
             int newRow = row + rowOffsets[k];
             int newCol = col + colOffsets[k];
 
