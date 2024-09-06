@@ -15,6 +15,11 @@ import java.util.Set;
  * @author uktup
  */
 public class LegalPathGPT {
+    private static final String UP = "up";
+    private static final String DOWN = "down";
+    private static final String LEFT = "left";
+    private static final String RIGHT = "right";
+    private static final String ERR_INVALID_DIRECTIONS = "Invalid direction: ";
     private Set<List<Integer>> coordinatesMoves = new HashSet<>();
 
     /**
@@ -35,7 +40,6 @@ public class LegalPathGPT {
         for (int i = 0; i < directions.length; i += 2) {
 
             if (stepsTaken >= maxSteps) {
-
                 break;
             }
 
@@ -60,12 +64,14 @@ public class LegalPathGPT {
             stepsTaken += numberOfSteps;
         }
         //posible de borrar
+        /*
         if (stepsTaken == maxSteps) {
             if (!isCellInbound(gameBoard, currentRowPosition, currentColumnPosition)
                     || !gameBoard[currentRowPosition][currentColumnPosition].isItAccessible()) {
                 return false;
             }
         }
+         */
 
         return true;
     }
@@ -99,9 +105,6 @@ public class LegalPathGPT {
             }
 
             coordinatesMoves.add(Arrays.asList(newRow, newColumn));
-
-
-
         }
         return true;
     }
@@ -150,18 +153,17 @@ public class LegalPathGPT {
     public Set<List<Integer>> getCoordinatesMoves() {
         return coordinatesMoves;
     }
-
     // Enum for directions
     private enum Direction {
         UP, DOWN, LEFT, RIGHT;
 
         public static Direction fromString(String direction) {
             return switch (direction.toLowerCase()) {
-                case "up" -> UP;
-                case "down" -> DOWN;
-                case "left" -> LEFT;
-                case "right" -> RIGHT;
-                default -> throw new IllegalArgumentException("Invalid direction: " + direction);
+                case LegalPathGPT.UP -> UP;
+                case LegalPathGPT.DOWN -> DOWN;
+                case LegalPathGPT.LEFT -> LEFT;
+                case LegalPathGPT.RIGHT -> RIGHT;
+                default -> throw new IllegalArgumentException(ERR_INVALID_DIRECTIONS + direction);
             };
         }
     }
