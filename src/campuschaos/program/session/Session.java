@@ -15,9 +15,7 @@ import java.util.TreeSet;
 public class Session {
     private final String id;
     private final String mapPath;
-
     private final int numberOfPlayers;
-
     private int sessionNumber;
     private Long seed;
     private Random randomGenerator;
