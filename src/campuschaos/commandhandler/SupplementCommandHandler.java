@@ -40,6 +40,7 @@ public class SupplementCommandHandler {
     private static final String COMMAND_QUIT = "quit";
     private static final String ERROR_UNKNOWN_COMMAND = "Error, Unknown command: ";
     private static final String ERROR_COMMAND = "Error, %s is not available or arguments are incorrect.%n";
+    private static final String SPACE = " ";
 
     /**
      * Starts the command handling process.
@@ -61,17 +62,17 @@ public class SupplementCommandHandler {
     }
 
     private void executeCommand(String commandInput) {
-        String[] parts = commandInput.split(" ");
+        String[] parts = commandInput.split(SPACE);
         String command = "";
         String[] arguments = {};
 
         if (parts.length == 1) {
             command = parts[0];
-        } else if (parts.length > 1 && "move".equals(parts[0]) && !"obstacle".equals(parts[1])) {
+        } else if (parts.length > 1 && COMMAND_MOVE.equals(parts[0]) && !"obstacle".equals(parts[1])) {
             command = COMMAND_MOVE;
             arguments = Arrays.copyOfRange(parts, 1, parts.length);
         } else if (parts.length > 1) {
-            command = parts[0] + " " + parts[1];
+            command = parts[0] + SPACE + parts[1];
             arguments = Arrays.copyOfRange(parts, 2, parts.length);
         }
 
