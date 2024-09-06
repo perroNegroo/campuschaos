@@ -12,7 +12,6 @@ public class TestNoIsolatedField implements Test {
     );
     private static final String OBSTACLE_SIGNATURE = "O";
     private static final String PATH_SIGNATURE = "P";
-
     private static final String TARGET_SIGNATURE = "T";
     private static final String SECURITY_SIGNATURE = "Z";
     private static final String EMPTY_SIGNATURE = " ";
