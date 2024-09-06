@@ -53,16 +53,16 @@ public class NewMove implements GameOrder {
                 setFigureOnTheNewCell(newPosition, figureId);
                 break;
             case "obstacle":
-                cellTypeChanger(newRowPosition, newColPosition);
+                cellTypeChanger(newPosition);
                 setFigureOnTheNewCell(newPosition, figureId);
                 break;
             case "player":
-                playerRespawn(newRowPosition, newColPosition);
+                playerRespawn(newPosition);
                 setFigureOnTheNewCell(newPosition, figureId);
                 break;
             default:
                 System.out.println("void");
-                return;
+                break;
         }
         // este metodo fue llamado desde executeMethoiden del antiguo move
         startingCell(oldCell, figureId);

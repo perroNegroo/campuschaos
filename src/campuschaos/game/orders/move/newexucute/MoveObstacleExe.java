@@ -22,10 +22,11 @@ public final class MoveObstacleExe {
      * Changes the type of the cell at the specified position on the game board. If the cell
      * contains an obstacle, it is converted to a path field, and the obstacle's position is updated.
      *
-     * @param newRowPosition the row position of the cell to change.
-     * @param newColPosition the column position of the cell to change.
+     * @param newPosition the row and column position of the cell to change.
      */
-    public static void cellTypeChanger(int newRowPosition, int newColPosition) {
+    public static void cellTypeChanger(int[] newPosition) {
+        int newRowPosition = newPosition[0];
+        int newColPosition = newPosition[1];
         Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
         Field newCell = gameBoard[newRowPosition][newColPosition];
         SessionManager.getActiveSession().getGame().getTurn().setObstacleDoesNotNeedToBeMoved(false);

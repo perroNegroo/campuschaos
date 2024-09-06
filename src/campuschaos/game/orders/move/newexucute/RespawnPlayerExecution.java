@@ -20,10 +20,12 @@ public final class RespawnPlayerExecution {
      * Handles the player's respawn at the specified position on the game board.
      * If the position is occupied, appropriate actions are taken.
      *
-     * @param newRowValue the row position for respawning.
-     * @param newColValue the column position for respawning.
+     * @param newPosition the row and column position for respawning.
      */
-    public static void playerRespawn(int newRowValue, int newColValue) {
+    public static void playerRespawn(int[] newPosition) {
+        int newRowValue = newPosition[0];
+        int newColValue = newPosition[1];
+
         Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
         Field newCell = gameBoard[newRowValue][newColValue];
         String currentPlayerId = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
