@@ -64,23 +64,22 @@ public class SupplementCommandHandler {
 
     private void executeCommand(String commandInput) {
         String[] parts = commandInput.split(" ");
-        String cm = "";
+        String command = "";
         String[] arguments = {};
 
         if (parts.length == 1) {
-            cm = parts[0];
+            command = parts[0];
         } else if (parts.length > 1 && "move".equals(parts[0]) && !"obstacle".equals(parts[1])) {
-            cm = COMMAND_MOVE;
+            command = COMMAND_MOVE;
             arguments = Arrays.copyOfRange(parts, 1, parts.length);
         } else if (parts.length > 1) {
-            cm = parts[0] + " " + parts[1];
+            command = parts[0] + " " + parts[1];
             arguments = Arrays.copyOfRange(parts, 2, parts.length);
         }
 
-        executeBasedOnCommand(cm, arguments);
+        executeBasedOnCommand(command, arguments);
     }
 
-    // Handles the execution logic for each command
     private void executeBasedOnCommand(String command, String[] arguments) {
         switch (command) {
             case COMMAND_HELP -> executeCommandWithAvailability(new Help());
