@@ -25,6 +25,10 @@ import static campuschaos.game.orders.move.newexucute.SetFigure.setFigureOnTheNe
  * @author uktup
  */
 public class NewMove implements GameOrder {
+    private static final String UP = "up";
+    private static final String DOWN = "down";
+    private static final String LEFT = "left";
+    private static final String RIGHT = "right";
     @Override
     public void execute(String[] arguments) {
         Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
@@ -42,7 +46,7 @@ public class NewMove implements GameOrder {
         int newRowPosition = newPosition[0];
         int newColPosition = newPosition[1];
 
-        String cellType = actionDefiner(newRowPosition, newColPosition);
+        String cellType = actionDefiner(newPosition);
 
         switch (cellType) {
             case "free":

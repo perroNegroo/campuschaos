@@ -25,11 +25,12 @@ public final class ActinDefiner {
      * Determines the type of action to be performed based on the cell at the specified
      * position on the game board.
      *
-     * @param newRowPosition the row position of the cell.
-     * @param newColPosition the column position of the cell.
+     * @param newPosition the row position of the cell.
      * @return a {@code String} indicating the action type: "free", "obstacle", "player", or "unknown".
      */
-    public static String actionDefiner(int newRowPosition, int newColPosition) {
+    public static String actionDefiner(int [] newPosition) {
+        int newRowPosition = newPosition[0];
+        int newColPosition = newPosition[1];
         Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
         Field newCell = gameBoard[newRowPosition][newColPosition];
 
