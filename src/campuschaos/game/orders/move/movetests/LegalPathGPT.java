@@ -12,18 +12,15 @@ import java.util.Set;
 /**
  * The {@code LegalPathGPT} class provides functionality to determine if a movement path for a figure is legal
  * based on the given directions and game rules.
- * Simplified version without using enum for directions.
  * @author uktup
  */
 public class LegalPathGPT {
+
     private static final String UP = "up";
     private static final String DOWN = "down";
     private static final String LEFT = "left";
     private static final String RIGHT = "right";
-
     private Set<List<Integer>> coordinatesMoves = new HashSet<>();
-
-    // Constants for direction strings
 
 
     /**
@@ -53,7 +50,8 @@ public class LegalPathGPT {
                 numberOfSteps = maxSteps - stepsTaken; // Limit to max steps
             }
 
-            if (!validateMovement(direction, numberOfSteps, gameBoard, currentRowPosition, currentColumnPosition)) {
+            boolean isValidMovement = validateMovement(direction, numberOfSteps, gameBoard, currentRowPosition, currentColumnPosition);
+            if (!isValidMovement) {
                 return false;
             }
 
@@ -68,20 +66,14 @@ public class LegalPathGPT {
         return isFinalPositionValid(gameBoard, currentRowPosition, currentColumnPosition, stepsTaken, maxSteps);
     }
 
-    /**
-     * Validates the movement in the given direction and number of steps.
-     * @param direction the direction to move.
-     * @param numberOfSteps number of steps to take.
-     * @param gameBoard the game board.
-     * @param startRow the starting row position.
-     * @param startColumn the starting column position.
-     * @return {@code true} if movement is valid; {@code false} otherwise.
-     */
     private boolean validateMovement(String direction, int numberOfSteps, Field[][] gameBoard, int startRow, int startColumn) {
         for (int step = 1; step <= numberOfSteps; step++) {
             int[] newPosition = calculateNewPosition(direction, step, startRow, startColumn);
 
-            if (!isCellInbound(gameBoard, newPosition[0], newPosition[1]) || !gameBoard[newPosition[0]][newPosition[1]].isItJumpable()) {
+            boolean isInBounds = isCellInbound(gameBoard, newPosition[0], newPosition[1]);
+            boolean isJumpable = gameBoard[newPosition[0]][newPosition[1]].isItJumpable();
+
+            if (!isInBounds || !isJumpable) {
                 return false;
             }
 
@@ -90,29 +82,17 @@ public class LegalPathGPT {
         return true;
     }
 
-    /**
-     * Determines if the final position is valid at the end of the movement.
-     * @param gameBoard the game board.
-     * @param row the final row position.
-     * @param column the final column position.
-     * @param stepsTaken number of steps taken.
-     * @param maxSteps maximum steps allowed.
-     * @return {@code true} if the final position is valid; {@code false} otherwise.
-     */
     private boolean isFinalPositionValid(Field[][] gameBoard, int row, int column, int stepsTaken, int maxSteps) {
-        return stepsTaken == maxSteps
-                && isCellInbound(gameBoard, row, column)
-                && gameBoard[row][column].isItAccessible();
+        if (stepsTaken != maxSteps) {
+            return false;
+        }
+
+        boolean isInBounds = isCellInbound(gameBoard, row, column);
+        boolean isAccessible = gameBoard[row][column].isItAccessible();
+
+        return isInBounds && isAccessible;
     }
 
-    /**
-     * Calculates the new position after movement in the specified direction.
-     * @param direction the direction to move.
-     * @param numberOfSteps number of steps to take.
-     * @param row the starting row.
-     * @param column the starting column.
-     * @return an array representing the new position [row, column].
-     */
     private int[] calculateNewPosition(String direction, int numberOfSteps, int row, int column) {
         int newRow = row;
         int newColumn = column;
@@ -128,24 +108,12 @@ public class LegalPathGPT {
         return new int[]{newRow, newColumn};
     }
 
-    /**
-     * Checks if the given cell is within the bounds of the game board.
-     * @param gameBoard the game board.
-     * @param rowNumber the row to check.
-     * @param colNumber the column to check.
-     * @return {@code true} if the cell is within bounds; {@code false} otherwise.
-     */
     private boolean isCellInbound(Field[][] gameBoard, int rowNumber, int colNumber) {
         return gameBoard != null
                 && rowNumber >= 0 && rowNumber < gameBoard.length
                 && colNumber >= 0 && colNumber < gameBoard[0].length;
     }
 
-    /**
-     * Parses the string input into an integer.
-     * @param input the string input.
-     * @return the parsed integer or {@code Integer.MIN_VALUE} if invalid.
-     */
     private int parseInteger(String input) {
         try {
             return Integer.parseInt(input);
@@ -162,5 +130,6 @@ public class LegalPathGPT {
         return coordinatesMoves;
     }
 }
+
 
 
