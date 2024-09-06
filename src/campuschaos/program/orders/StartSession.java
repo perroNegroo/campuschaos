@@ -12,7 +12,7 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 /**
- * Command for starting a new campuschaos.commandhandler.game session.
+ * Command for starting a new game session.
  * This class implements the {@code GameOrder} interface and provides functionality
  * to initialize and start a new session with specified parameters.
  * @author uktup
@@ -21,59 +21,44 @@ public class StartSession implements GameOrder {
     private static final Set<String> VALID_PLAYERS_IDS = Set.of(
             "a", "b", "c", "d", "e", "g", "h", "i", "j", "k", "l", "m", "n", "q", "r", "s", "u", "v", "w", "x", "y"
     );
+    private static final int MIN_ARGUMENTS_BOUND = 3;
+    private static final int MAX_ARGUMENTS_BOUND = 4;
     private static final int MIN_PLAYERS_BOUND = 2;
     private static final int MAX_PLAYERS_BOUND = 21;
+    private static final String ERR_FORMAT = "Error, %s%n";
+    private static final String INVALID_SESSION_MESSAGE = "arguments to start a session are invalid";
+    private static final String INVALID_BOARD_MESSAGE = "given board doesn't follow the requirements for the program";
+    private static final String FORMAT_CURRENT_PLAYER = "It's player %s's turn.";
+    private static final String FORMAT_BOARD_PRINTER = "\\s+$";
+    private static final String FORMAT_VALID_ID = "[a-zA-Z0-9]*";
+    private static final String DELIMITER = "";
+
+
 
     @Override
     public void execute(String[] arguments) {
-
-        if (arguments(arguments)) {
-            String id = arguments[0];
-            String filePath = arguments[1];
-            int numberOfPLayers = parseInteger(arguments[2]);
-            Session session = new Session(id, filePath, numberOfPLayers);
-            if (arguments.length == 4) {
-                session.setSeed(parseLong(arguments[3]));
-            }
-            String[][] matrix = MatrixFromFile.matrixGenerator(filePath);
-
-            if (GameBoardTestManager.gameBoardTester(matrix)) {
-                SessionManager.setSession(id, session);
-                SessionManager.setActiveSession(session);
-                setterSessionNumber(session);
-
-                Show show = new Show();
-                show.execute(null);
-
-                System.out.println(id);
-
-                session.getGame().gameLoop();
-                String currentPlayerId = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
-                System.out.println("It's player " + currentPlayerId + "'s turn.");
-
-            } else {
-                for (String[] row: matrix) {
-                    String formattedRow = String.join("", row);
-                    formattedRow = formattedRow.replaceAll("\\s+$", "");
-                    System.out.println(formattedRow);
-                }
-
-                System.out.println("Error, the board is not valid inside");
-            }
-        } else {
-            if (arguments.length >= 3 && arguments.length <= 4) {
-
-                String filePath = arguments[1];
-                String[][] matrix = MatrixFromFile.matrixGenerator(filePath);
-                for (String[] row: matrix) {
-                    String formattedRow = String.join("", row);
-                    formattedRow = formattedRow.replaceAll("\\s+$", "");
-                    System.out.println(formattedRow);
-                }
-            }
-            System.out.println("Error, the board is not valid outside");
+        if (!validateArguments(arguments)) {
+            handleInvalidArguments(arguments);
+            return;
         }
 
+        // Extracting necessary values
+        String id = arguments[0];
+        String filePath = arguments[1];
+        int numberOfPlayers = parseInteger(arguments[2]);
+        Session session = createSession(arguments, id, filePath, numberOfPlayers);
+
+        // Generate the matrix and validate it
+        String[][] matrix = MatrixFromFile.matrixGenerator(filePath);
+        if (!GameBoardTestManager.gameBoardTester(matrix)) {
+            boardPrinter(filePath);
+            System.err.printf(ERR_FORMAT, INVALID_BOARD_MESSAGE);
+            return;
+        }
+
+        // Set the session, session number and print board if valid
+        setupSession(id, session);
+        printSessionAndStartGame(session);
     }
 
     @Override
@@ -102,12 +87,54 @@ public class StartSession implements GameOrder {
 
         return validID && validPath && validMaxPlayers;
     }
+    private Session createSession(String[] arguments, String id, String filePath, int numberOfPlayers) {
+        Session session = new Session(id, filePath, numberOfPlayers);
+        if (arguments.length == MAX_ARGUMENTS_BOUND) {
+            session.setSeed(parseLong(arguments[MIN_ARGUMENTS_BOUND]));
+        }
+        return session;
+    }
+
+    private void setupSession(String id, Session session) {
+        SessionManager.setSession(id, session);
+        SessionManager.setActiveSession(session);
+        setterSessionNumber(session);
+
+        Show show = new Show();
+        show.execute(null);
+        System.out.println(id);
+    }
+
+    private void printSessionAndStartGame(Session session) {
+        session.getGame().gameLoop();
+        String currentPlayerId = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
+        System.err.printf(FORMAT_CURRENT_PLAYER, currentPlayerId);
+    }
+
+    private void handleInvalidArguments(String[] arguments) {
+        if (arguments.length >= MIN_ARGUMENTS_BOUND && arguments.length <= MAX_ARGUMENTS_BOUND) {
+            String filePath = arguments[1];
+            boardPrinter(filePath);
+        }
+        System.err.printf(ERR_FORMAT, INVALID_SESSION_MESSAGE);
+    }
+
+    private boolean validateArguments(String[] arguments) {
+        return arguments != null && arguments.length >= MIN_ARGUMENTS_BOUND && arguments.length <= MAX_ARGUMENTS_BOUND;
+    }
+
+    private void boardPrinter(String filePath) {
+        String[][] matrix = MatrixFromFile.matrixGenerator(filePath);
+        for (String[] row: matrix) {
+            String formattedRow = String.join(DELIMITER, row);
+            formattedRow = formattedRow.replaceAll(FORMAT_BOARD_PRINTER, DELIMITER);
+            System.out.println(formattedRow);
+        }
+    }
 
     private boolean validID(String id) {
-        final String regex = "[a-zA-Z0-9]*";
-        Pattern pattern = Pattern.compile(regex);
+        Pattern pattern = Pattern.compile(FORMAT_VALID_ID);
         boolean validPattern = pattern.matcher(id).matches();
-
         boolean uniqueID = !SessionManager.getSessions().containsKey(id);
         return validPattern && uniqueID;
     }
