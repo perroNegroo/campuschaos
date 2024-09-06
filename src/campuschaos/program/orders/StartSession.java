@@ -38,6 +38,7 @@ public class StartSession implements GameOrder {
     @Override
     public void execute(String[] arguments) {
         if (!validateArguments(arguments)) {
+
             handleInvalidArguments(arguments);
             return;
         }
