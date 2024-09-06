@@ -2,8 +2,6 @@ package campuschaos.program.session;
 
 import campuschaos.game.Game;
 import campuschaos.game.player.Player;
-import campuschaos.gameboard.field.Field;
-import campuschaos.gameboard.fieldmanager.BoardLauncher;
 import campuschaos.txtmanager.MatrixFromFile;
 
 import java.util.HashMap;
