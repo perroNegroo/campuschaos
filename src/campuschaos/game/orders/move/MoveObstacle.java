@@ -16,61 +16,49 @@ import campuschaos.program.session.SessionManager;
 
 /**
  * The {@code MoveObstacle} class implements the {@code GameOrder} interface to handle the
- * movement of obstacles on the campuschaos.commandhandler.game board. This class is responsible for executing the
+ * movement of obstacles on the game board. This class is responsible for executing the
  * command to move an obstacle, validating arguments, and determining the availability of
  * the command.
  * @author uktup
  */
 public class MoveObstacle implements GameOrder {
-
+    private static final String OBSTACLE_SIGNATURE = "O";
+    private static final int MAX_VALID_ARGUMENTS_LENGTH = 4;
     @Override
     public void execute(String[] directions) {
-        // probar cualque tipo de celda es la de caida y cambierle el tipo
-        NewObstaclePosition newObstaclePosition = new NewObstaclePosition();
-        obstacleSetter(newObstaclePosition.valid(directions));
-
-        // poner en turn la varable en true
-
+        obstacleSetter(new NewObstaclePosition().valid(directions));
         SessionManager.getActiveSession().getGame().getTurn().setObstacleDoesNotNeedToBeMoved(true);
-
-        // correr el gameLoop
-
         SessionManager.getActiveSession().getGame().gameLoop();
-
     }
+
     @Override
     public boolean argumentsTester(String[] arguments) {
-        //test that lenght af the directions is bettween 2 and 4
-        if (arguments.length != 2 && arguments.length != 4) {
+
+        if (arguments.length != 2 && arguments.length != MAX_VALID_ARGUMENTS_LENGTH) {
             return false;
         }
-        //test that up, down right and left are correct
-        ValidDirections validDirections = new ValidDirections();
-        if (!validDirections.valid(arguments)) {
+
+        if (!new ValidDirections().valid(arguments)) {
             return false;
         }
-        //probar que la position de target sea  accesible del gamepath or twonpath
-        NewObstaclePosition newObstaclePosition = new NewObstaclePosition();
-        int[] targetPosition = newObstaclePosition.valid(arguments);
+
+        int[] targetPosition = new NewObstaclePosition().valid(arguments);
 
         Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
         Field targetCell = gameBoard[targetPosition[0]][targetPosition[1]];
         if (!targetCell.isItAccessible()) {
             return false;
         }
-        //probar que no haya algun jugador en la celda de caida y no sea ni forest, ni zafe zone ni posisiones de salida y de entrada
+
         if (!(targetCell instanceof PathField) && !(targetCell instanceof PathTownField)) {
             return false;
         }
-        if (targetCell instanceof PathField && ((PathField) targetCell).getPlayerOnTheField() != null) {
-            return false;
-        }
-        if (targetCell instanceof PathTownField && ((PathTownField) targetCell).getPlayerOnTheField() != null) {
+
+        if (targetCell instanceof PathField pathField && pathField.getPlayerOnTheField() != null) {
             return false;
         }
 
-
-        return true;
+        return !(targetCell instanceof PathTownField pathTownField) || pathTownField.getPlayerOnTheField() == null;
     }
 
     @Override
@@ -83,22 +71,17 @@ public class MoveObstacle implements GameOrder {
             return false;
         }
         boolean doObstacleNeedToMove = currentSession.getGame().getTurn().isObstacleDoesNotNeedToBeMoved();
-        if (doObstacleNeedToMove) {
-            return false;
-        }
-
-        return true;
+        return !doObstacleNeedToMove;
     }
-
     private void obstacleSetter(int [] newPosition) {
         int rowPosition = newPosition[0];
         int colPosition = newPosition[1];
         Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
         if (gameBoard[rowPosition][colPosition] instanceof PathField) {
-            gameBoard[rowPosition][colPosition] = new ObstacleField("O");
+            gameBoard[rowPosition][colPosition] = new ObstacleField(OBSTACLE_SIGNATURE);
         }
         if (gameBoard[rowPosition][colPosition] instanceof PathTownField) {
-            gameBoard[rowPosition][colPosition] = new ObstacleTownField("o");
+            gameBoard[rowPosition][colPosition] = new ObstacleTownField(OBSTACLE_SIGNATURE.toLowerCase());
         }
     }
 
