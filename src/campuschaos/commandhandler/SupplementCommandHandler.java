@@ -27,7 +27,7 @@ public class SupplementCommandHandler {
 
     // Constants for messages
     private static final String ERROR_UNKNOWN_COMMAND = "Error, Unknown command: ";
-    private static final String ERROR_COMMAND = "Error, %s is not available or arguments are incorrect.";
+    private static final String ERROR_COMMAND = "Error, %s is not available or arguments are incorrect.%n";
 
     private enum Command {
         HELP, SHOW, REMATCH, MOVE, START_SESSION, DELETE_SESSION, SHOW_SESSION, SWITCH_SESSION,
