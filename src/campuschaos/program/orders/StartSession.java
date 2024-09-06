@@ -37,29 +37,54 @@ public class StartSession implements GameOrder {
 
     @Override
     public void execute(String[] arguments) {
-        if (!validateArguments(arguments)) {
 
-            handleInvalidArguments(arguments);
-            return;
+        if (arguments(arguments)) {
+            String id = arguments[0];
+            String filePath = arguments[1];
+            int numberOfPLayers = parseInteger(arguments[2]);
+            Session session = new Session(id, filePath, numberOfPLayers);
+            if (arguments.length == 4) {
+                session.setSeed(parseLong(arguments[3]));
+            }
+            String[][] matrix = MatrixFromFile.matrixGenerator(filePath);
+
+            if (GameBoardTestManager.gameBoardTester(matrix)) {
+                SessionManager.setSession(id, session);
+                SessionManager.setActiveSession(session);
+                setterSessionNumber(session);
+
+                Show show = new Show();
+                show.execute(null);
+
+                System.out.println(id);
+
+                session.getGame().gameLoop();
+                String currentPlayerId = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
+                System.out.println("It's player " + currentPlayerId + "'s turn.");
+
+            } else {
+                for (String[] row: matrix) {
+                    String formattedRow = String.join("", row);
+                    formattedRow = formattedRow.replaceAll("\\s+$", "");
+                    System.out.println(formattedRow);
+                }
+
+                System.out.println("Error, the board is not valid inside");
+            }
+        } else {
+            if (arguments.length >= 3 && arguments.length <= 4) {
+
+                String filePath = arguments[1];
+                String[][] matrix = MatrixFromFile.matrixGenerator(filePath);
+                for (String[] row: matrix) {
+                    String formattedRow = String.join("", row);
+                    formattedRow = formattedRow.replaceAll("\\s+$", "");
+                    System.out.println(formattedRow);
+                }
+            }
+            System.out.println("Error, the board is not valid outside");
         }
 
-        // Extracting necessary values
-        String id = arguments[0];
-        String filePath = arguments[1];
-        int numberOfPlayers = parseInteger(arguments[2]);
-        Session session = createSession(arguments, id, filePath, numberOfPlayers);
-
-        // Generate the matrix and validate it
-        String[][] matrix = MatrixFromFile.matrixGenerator(filePath);
-        if (!GameBoardTestManager.gameBoardTester(matrix)) {
-            boardPrinter(filePath);
-            System.err.printf(ERR_FORMAT, INVALID_BOARD_MESSAGE);
-            return;
-        }
-
-        // Set the session, session number and print board if valid
-        setupSession(id, session);
-        printSessionAndStartGame(session);
     }
 
     @Override
