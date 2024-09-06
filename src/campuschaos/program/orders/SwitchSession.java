@@ -12,21 +12,8 @@ public class SwitchSession implements GameOrder {
 
     @Override
     public void execute(String[] arguments) {
-        sessionSwitcher(arguments);
-    }
-    @Override
-    public boolean argumentsTester(String[] arguments) {
-        return argumentstester(arguments);
-    }
-
-    @Override
-    public boolean availability() {
-        return isFuctionAvailable();
-    }
-
-    private void sessionSwitcher(String[] arguments) {
-        //since the arguments are already testet
-        Session newActiveSession = SessionManager.getSessions().get(arguments[0]);
+        String sessionId = arguments[0];
+        Session newActiveSession = SessionManager.getSessions().get(sessionId);
         Session curretActiveSession = SessionManager.getActiveSession();
         if (curretActiveSession != null) {
             SessionManager.setSession(curretActiveSession.getId(), curretActiveSession);
@@ -34,30 +21,28 @@ public class SwitchSession implements GameOrder {
         SessionManager.setActiveSession(newActiveSession);
         System.out.println(newActiveSession.getId());
     }
-
-    private boolean argumentstester(String[] arguments) {
+    @Override
+    public boolean argumentsTester(String[] arguments) {
         if (arguments.length != 1) {
             return false;
         }
+        String sessionId = arguments[0];
         if (SessionManager.getActiveSession() == null) {
-            return SessionManager.getSessions().containsKey(arguments[0]);
+            return SessionManager.getSessions().containsKey(sessionId);
         }
-        if (!SessionManager.getActiveSession().getId().equals(arguments[0])) {
-            return SessionManager.getSessions().containsKey(arguments[0]);
+        if (!SessionManager.getActiveSession().getId().equals(sessionId)) {
+            return SessionManager.getSessions().containsKey(sessionId);
         }
         return false;
     }
 
-    private boolean isFuctionAvailable() {
-        // que la lista de sesiones tenga mas de dos sesiones
+    @Override
+    public boolean availability() {
         Session currentSession = SessionManager.getActiveSession();
         if (currentSession == null && !SessionManager.getSessions().isEmpty()) {
             return true;
         }
-        if (currentSession != null && SessionManager.getSessions().size() >= 2) {
-            return true;
-        }
-
-        return false;
+        return currentSession != null && SessionManager.getSessions().size() >= 2;
     }
+
 }
