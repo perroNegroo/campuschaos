@@ -28,25 +28,25 @@ public final class MatrixFromFile {
         try {
             Path path = Paths.get(address);
             List<String> lines = Files.readAllLines(path);
-
-            int rows = lines.size();
-            int columns = findMaxLength(lines);
-
-            String[][] matrix = new String[rows][columns];
-
-            // Populate the matrix
-            for (int rowIndex = 0; rowIndex < rows; rowIndex++) {
-                String line = lines.get(rowIndex);
-                for (int colIndex = 0; colIndex < columns; colIndex++) {
-                    matrix[rowIndex][colIndex] = (colIndex < line.length()) ? String.valueOf(line.charAt(colIndex)) : EMPTY_SIGNATURE;
-                }
-            }
-
-            return matrix;
+            return matrixGenerator(lines);
 
         } catch (IOException e) {
             return new String[][] {};
         }
+    }
+    private static String[][] matrixGenerator(List<String> lines) {
+        int rows = lines.size();
+        int columns = findMaxLength(lines);
+
+        String[][] matrix = new String[rows][columns];
+        // Populate the matrix
+        for (int rowIndex = 0; rowIndex < rows; rowIndex++) {
+            String line = lines.get(rowIndex);
+            for (int colIndex = 0; colIndex < columns; colIndex++) {
+                matrix[rowIndex][colIndex] = (colIndex < line.length()) ? String.valueOf(line.charAt(colIndex)) : EMPTY_SIGNATURE;
+            }
+        }
+        return matrix;
     }
 
     private static int findMaxLength(List<String> list) {
@@ -61,8 +61,6 @@ public final class MatrixFromFile {
         }
         return maxLength;
     }
-
-
 
 }
 
