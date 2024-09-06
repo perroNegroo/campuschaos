@@ -106,7 +106,7 @@ public class SupplementCommandHandler {
             case NEW_FIGURE -> executeCommandWithArguments(new NewFigure(), arguments);
             case MOVE_OBSTACLE -> executeCommandWithArguments(new MoveObstacle(), arguments);
             case CURRENT_PLAYER -> executeCommandWithArguments(new CurrentPlayer(), arguments);
-            case SKIP_TURN -> executeCommandWithoutArguments(new SkipTurn());
+            case SKIP_TURN -> executeCommandWithArguments(new SkipTurn(), arguments);
             default -> System.out.println(ERROR_UNKNOWN_COMMAND + command);
         }
     }
