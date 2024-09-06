@@ -15,13 +15,7 @@ import java.util.Set;
  * @author uktup
  */
 public class LegalPathGPT {
-
-    private static final String UP = "up";
-    private static final String DOWN = "down";
-    private static final String LEFT = "left";
-    private static final String RIGHT = "right";
     private Set<List<Integer>> coordinatesMoves = new HashSet<>();
-
 
     /**
      * Tests if the movement path for the specified figure is legal, according to the game rules.
@@ -39,70 +33,98 @@ public class LegalPathGPT {
         int stepsTaken = 0;
 
         for (int i = 0; i < directions.length; i += 2) {
+
             if (stepsTaken >= maxSteps) {
+
                 break;
             }
 
-            String direction = directions[i + 1].toLowerCase();
+            Direction direction = Direction.fromString(directions[i + 1]);
             int numberOfSteps = parseInteger(directions[i]);
 
-            if (stepsTaken + numberOfSteps > maxSteps) {
-                numberOfSteps = maxSteps - stepsTaken; // Limit to max steps
+            if (stepsTaken + numberOfSteps == maxSteps) {
+                numberOfSteps--;
             }
 
-            boolean isValidMovement = validateMovement(direction, numberOfSteps, gameBoard, currentRowPosition, currentColumnPosition);
-            if (!isValidMovement) {
+            if (!validateMovement(direction, numberOfSteps, gameBoard,
+                    currentRowPosition, currentColumnPosition)) {
                 return false;
             }
 
-            // Update the figure's position after moving
-            int[] newPosition = calculateNewPosition(direction, numberOfSteps, currentRowPosition, currentColumnPosition);
+            // Update the position after moving
+            int[] newPosition = calculateNewPosition(direction, numberOfSteps,
+                    currentRowPosition, currentColumnPosition);
             currentRowPosition = newPosition[0];
             currentColumnPosition = newPosition[1];
 
             stepsTaken += numberOfSteps;
         }
+        //posible de borrar
+        if (stepsTaken == maxSteps) {
+            if (!isCellInbound(gameBoard, currentRowPosition, currentColumnPosition)
+                    || !gameBoard[currentRowPosition][currentColumnPosition].isItAccessible()) {
+                return false;
+            }
+        }
 
-        return isFinalPositionValid(gameBoard, currentRowPosition, currentColumnPosition, stepsTaken, maxSteps);
+        return true;
     }
 
-    private boolean validateMovement(String direction, int numberOfSteps, Field[][] gameBoard, int startRow, int startColumn) {
+    private boolean validateMovement(Direction direction, int numberOfSteps, Field[][] gameBoard,
+                                     int startRow, int startColumn) {
+
         for (int step = 1; step <= numberOfSteps; step++) {
-            int[] newPosition = calculateNewPosition(direction, step, startRow, startColumn);
 
-            boolean isInBounds = isCellInbound(gameBoard, newPosition[0], newPosition[1]);
-            boolean isJumpable = gameBoard[newPosition[0]][newPosition[1]].isItJumpable();
-
-            if (!isInBounds || !isJumpable) {
+            int newRow = startRow;
+            int newColumn = startColumn;
+            switch (direction) {
+                case UP:
+                    newRow -= step;
+                    break;
+                case DOWN:
+                    newRow += step;
+                    break;
+                case LEFT:
+                    newColumn -= step;
+                    break;
+                case RIGHT:
+                    newColumn += step;
+                    break;
+                default:
+                    break;
+            }
+            if (!isCellInbound(gameBoard, newRow, newColumn)
+                    || !gameBoard[newRow][newColumn].isItJumpable()) {
                 return false;
             }
 
-            coordinatesMoves.add(Arrays.asList(newPosition[0], newPosition[1]));
+            coordinatesMoves.add(Arrays.asList(newRow, newColumn));
+
+
+
         }
         return true;
     }
 
-    private boolean isFinalPositionValid(Field[][] gameBoard, int row, int column, int stepsTaken, int maxSteps) {
-        if (stepsTaken != maxSteps) {
-            return false;
-        }
-
-        boolean isInBounds = isCellInbound(gameBoard, row, column);
-        boolean isAccessible = gameBoard[row][column].isItAccessible();
-
-        return isInBounds && isAccessible;
-    }
-
-    private int[] calculateNewPosition(String direction, int numberOfSteps, int row, int column) {
+    private int[] calculateNewPosition(Direction direction, int numberOfSteps, int row, int column) {
         int newRow = row;
         int newColumn = column;
 
         switch (direction) {
-            case UP -> newRow -= numberOfSteps;
-            case DOWN -> newRow += numberOfSteps;
-            case LEFT -> newColumn -= numberOfSteps;
-            case RIGHT -> newColumn += numberOfSteps;
-            default -> newRow++;
+            case UP:
+                newRow -= numberOfSteps;
+                break;
+            case DOWN:
+                newRow += numberOfSteps;
+                break;
+            case LEFT:
+                newColumn -= numberOfSteps;
+                break;
+            case RIGHT:
+                newColumn += numberOfSteps;
+                break;
+            default:
+                break;
         }
 
         return new int[]{newRow, newColumn};
@@ -121,14 +143,29 @@ public class LegalPathGPT {
             return Integer.MIN_VALUE;
         }
     }
-
     /**
-     * Returns the set of coordinates of the moves made.
-     * @return a set of lists representing the coordinates of moves.
+     *  returns the set of the coordinates of the moves.
+     *  @return coordinates moves set
      */
     public Set<List<Integer>> getCoordinatesMoves() {
         return coordinatesMoves;
     }
+
+    // Enum for directions
+    private enum Direction {
+        UP, DOWN, LEFT, RIGHT;
+
+        public static Direction fromString(String direction) {
+            return switch (direction.toLowerCase()) {
+                case "up" -> UP;
+                case "down" -> DOWN;
+                case "left" -> LEFT;
+                case "right" -> RIGHT;
+                default -> throw new IllegalArgumentException("Invalid direction: " + direction);
+            };
+        }
+    }
+
 }
 
 
