@@ -108,7 +108,7 @@ public class StartSession implements GameOrder {
     private void printSessionAndStartGame(Session session) {
         session.getGame().gameLoop();
         String currentPlayerId = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
-        System.err.printf(FORMAT_CURRENT_PLAYER, currentPlayerId);
+        System.out.printf(FORMAT_CURRENT_PLAYER, currentPlayerId);
     }
 
     private void handleInvalidArguments(String[] arguments) {
