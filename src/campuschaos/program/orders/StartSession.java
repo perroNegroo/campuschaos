@@ -47,13 +47,13 @@ public class StartSession implements GameOrder {
         String filePath = arguments[1];
         int numberOfPLayers = parseInteger(arguments[2]);
 
-
         String[][] matrix = MatrixFromFile.matrixGenerator(filePath);
         if (!gameBoardTester(matrix)) {
             boardPrinter(filePath);
             System.err.printf(ERR_FORMAT, INVALID_BOARD_MESSAGE);
             return;
         }
+
         Session session = createSession(id, filePath, numberOfPLayers);
         if (arguments.length == 4) {
             session.setSeed(parseLong(arguments[3]));
@@ -74,7 +74,8 @@ public class StartSession implements GameOrder {
         show.execute(null);
         System.out.println(id);
         String currentPlayerId = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
-        System.out.println("It's player " + currentPlayerId + "'s turn.");
+        System.out.printf(FORMAT_CURRENT_PLAYER, currentPlayerId);
+        //System.out.println("It's player " + currentPlayerId + "'s turn.");
     }
 
     @Override
@@ -102,29 +103,6 @@ public class StartSession implements GameOrder {
         }
 
         return validID && validPath && validMaxPlayers;
-    }
-    private Session createSession(String[] arguments, String id, String filePath, int numberOfPlayers) {
-        Session session = new Session(id, filePath, numberOfPlayers);
-        if (arguments.length == MAX_ARGUMENTS_BOUND) {
-            session.setSeed(parseLong(arguments[MIN_ARGUMENTS_BOUND]));
-        }
-        return session;
-    }
-
-    private void setupSession(String id, Session session) {
-        SessionManager.setSession(id, session);
-        SessionManager.setActiveSession(session);
-        setterSessionNumber(session);
-
-        Show show = new Show();
-        show.execute(null);
-        System.out.println(id);
-    }
-
-    private void printSessionAndStartGame(Session session) {
-        session.getGame().gameLoop();
-        String currentPlayerId = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
-        System.out.printf(FORMAT_CURRENT_PLAYER, currentPlayerId);
     }
 
     private void handleInvalidArguments(String[] arguments) {
