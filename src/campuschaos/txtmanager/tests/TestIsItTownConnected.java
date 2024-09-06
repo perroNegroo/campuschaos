@@ -5,7 +5,7 @@ package campuschaos.txtmanager.tests;
  * @author uktup
  */
 
-public class TestIsIttownConnected implements Test {
+public class TestIsItTownConnected implements Test {
     private static final String PATH_TOWN_SIGNATURE = "p";
     private static final String OBSTACLE_TOWN_SIGNATURE = "o";
 
@@ -18,7 +18,6 @@ public class TestIsIttownConnected implements Test {
         int rows = matrix.length;
         int cols = matrix[0].length;
 
-        // Create a visited matrix to track visited nodes
         boolean[][] visited = new boolean[rows][cols];
 
         // Find the first 'p' or 'o' in the matrix and start DFS from there
