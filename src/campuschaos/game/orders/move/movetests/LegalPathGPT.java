@@ -67,31 +67,14 @@ public class LegalPathGPT {
         return true;
     }
 
-    private boolean validateMovement(Direction direction, int numberOfSteps, Field[][] gameBoard,
-                                     int startRow, int startColumn) {
-
+    private boolean validateMovement(Direction direction, int numberOfSteps, Field[][] gameBoard, int startRow, int startColumn) {
         for (int step = 1; step <= numberOfSteps; step++) {
+            int[] newPosition = updatePosition(direction, startRow, startColumn, step);
 
-            int newRow = startRow;
-            int newColumn = startColumn;
-            switch (direction) {
-                case UP:
-                    newRow -= step;
-                    break;
-                case DOWN:
-                    newRow += step;
-                    break;
-                case LEFT:
-                    newColumn -= step;
-                    break;
-                case RIGHT:
-                    newColumn += step;
-                    break;
-                default:
-                    break;
-            }
-            if (!isCellInbound(gameBoard, newRow, newColumn)
-                    || !gameBoard[newRow][newColumn].isItJumpable()) {
+            int newRow = newPosition[0];
+            int newColumn = newPosition[1];
+
+            if (!isCellInbound(gameBoard, newRow, newColumn) || !gameBoard[newRow][newColumn].isItJumpable()) {
                 return false;
             }
 
@@ -101,28 +84,24 @@ public class LegalPathGPT {
     }
 
     private int[] calculateNewPosition(Direction direction, int numberOfSteps, int row, int column) {
+        return updatePosition(direction, row, column, numberOfSteps);
+    }
+
+    private int[] updatePosition(Direction direction, int row, int column, int steps) {
         int newRow = row;
         int newColumn = column;
 
         switch (direction) {
-            case UP:
-                newRow -= numberOfSteps;
-                break;
-            case DOWN:
-                newRow += numberOfSteps;
-                break;
-            case LEFT:
-                newColumn -= numberOfSteps;
-                break;
-            case RIGHT:
-                newColumn += numberOfSteps;
-                break;
-            default:
-                break;
+            case UP -> newRow -= steps;
+            case DOWN -> newRow += steps;
+            case LEFT -> newColumn -= steps;
+            case RIGHT -> newColumn += steps;
+            default -> throw new IllegalArgumentException(ERR_INVALID_DIRECTIONS + direction);
         }
 
         return new int[]{newRow, newColumn};
     }
+
 
     private boolean isCellInbound(Field[][] gameBoard, int rowNumber, int colNumber) {
         return gameBoard != null
