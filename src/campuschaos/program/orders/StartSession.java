@@ -18,6 +18,11 @@ import java.util.regex.Pattern;
  * @author uktup
  */
 public class StartSession implements GameOrder {
+    private static final Set<String> VALID_PLAYERS_IDS = Set.of(
+            "a", "b", "c", "d", "e", "g", "h", "i", "j", "k", "l", "m", "n", "q", "r", "s", "u", "v", "w", "x", "y"
+    );
+    private static final int MIN_PLAYERS_BOUND = 2;
+    private static final int MAX_PLAYERS_BOUND = 21;
 
     @Override
     public void execute(String[] arguments) {
@@ -82,7 +87,6 @@ public class StartSession implements GameOrder {
     }
 
     private boolean arguments(String[] commandParts) {
-
         if (commandParts.length > 4 || commandParts.length < 3) {
             return false;
         }
@@ -102,10 +106,10 @@ public class StartSession implements GameOrder {
     private boolean validID(String id) {
         final String regex = "[a-zA-Z0-9]*";
         Pattern pattern = Pattern.compile(regex);
-        boolean validpattern = pattern.matcher(id).matches();
+        boolean validPattern = pattern.matcher(id).matches();
 
         boolean uniqueID = !SessionManager.getSessions().containsKey(id);
-        return validpattern && uniqueID;
+        return validPattern && uniqueID;
     }
 
     private boolean validPath(String filePath) {
@@ -113,25 +117,24 @@ public class StartSession implements GameOrder {
         return file.exists() && file.isFile();
     }
     private boolean validMaxNumberOfPlayers(String path, String givenNumberOfPlayers) {
-        final Set<String> validPLayersIds = Set.of(
-                "a", "b", "c", "d", "e", "g", "h", "i", "j", "k", "l", "m", "n", "q", "r", "s", "u", "v", "w", "x", "y"
-        );
         int numberOfPlayers = parseInteger(givenNumberOfPlayers);
-        if (numberOfPlayers == 0) {
+        if (numberOfPlayers < MIN_PLAYERS_BOUND || numberOfPlayers > MAX_PLAYERS_BOUND) {
             return false;
         }
-
+        int maxNumberOfPlayers = maxNumberOfPlayersCalculator(path);
+        return numberOfPlayers <= maxNumberOfPlayers;
+    }
+    private int maxNumberOfPlayersCalculator(String path) {
         int maxNumberOfPlayers = 0;
         String[][] matrix = MatrixFromFile.matrixGenerator(path);
         for (String[] row: matrix) {
             for (String cell: row) {
-                if (validPLayersIds.contains(cell)) {
+                if (VALID_PLAYERS_IDS.contains(cell)) {
                     maxNumberOfPlayers++;
                 }
             }
         }
-
-        return numberOfPlayers <= maxNumberOfPlayers && numberOfPlayers >= 2 && maxNumberOfPlayers <= 21;
+        return maxNumberOfPlayers;
     }
 
     private Long validSeed(String possibleSeed) {
