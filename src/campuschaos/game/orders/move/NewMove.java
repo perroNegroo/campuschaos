@@ -61,40 +61,6 @@ public class NewMove implements GameOrder {
 
     }
 
-    private int[] newPosition(Figure chosenFigure, String[] directions) {
-        int newRowPosition = chosenFigure.getRowNumberCurrentPosition();
-        int newColPosition = chosenFigure.getColumnNumberCurrentPosition();
-        for (int index = 0; index < directions.length; index += 2) {
-            String direction = directions[index + 1];
-            int numberOfSteps = parseInteger(directions[index]);
-            switch (direction) {
-                case "up":
-                    newRowPosition -= numberOfSteps;
-                    break;
-                case "down":
-                    newRowPosition += numberOfSteps;
-                    break;
-                case "left":
-                    newColPosition -= numberOfSteps;
-                    break;
-                case "right":
-                    newColPosition += numberOfSteps;
-                    break;
-                default:
-                    break;
-
-            }
-        }
-        return new int[] {newRowPosition, newColPosition};
-    }
-    private int parseInteger(String input) {
-        try {
-            return Integer.parseInt(input);
-        } catch (NumberFormatException e) {
-            return Integer.MIN_VALUE;
-        }
-    }
-
     @Override
     public boolean argumentsTester(String[] arguments) {
         //test the size of the arguments
@@ -137,14 +103,48 @@ public class NewMove implements GameOrder {
         coordinatesMoves.add(Arrays.asList(targetPosition[0], targetPosition[1]));
         final int dieValue = SessionManager.getActiveSession().getGame().getTurn().getDieValue();
 
-        if (coordinatesMoves.size() != dieValue) {
-            return false;
-        }
-
-        return true;
+        return coordinatesMoves.size() == dieValue;
     }
 
-
+    @Override
+    public boolean availability() {
+        Session currentSession = SessionManager.getActiveSession();
+        if (currentSession == null) {
+            return false;
+        }
+        if (!currentSession.getGame().isThereWinner())  {
+            return false;
+        }
+        if (!currentSession.getGame().getTurn().didTheDieRolled()) {
+            return false;
+        }
+        if (currentSession.getGame().getTurn().didThePlayerMoved()) {
+            return false;
+        }
+        Player currentPlayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
+        return !currentPlayer.getFiguresOnAction().isEmpty();
+    }
+    private int[] newPosition(Figure chosenFigure, String[] directions) {
+        int newRowPosition = chosenFigure.getRowNumberCurrentPosition();
+        int newColPosition = chosenFigure.getColumnNumberCurrentPosition();
+        for (int index = 0; index < directions.length; index += 2) {
+            String direction = directions[index + 1];
+            int numberOfSteps = parseInteger(directions[index]);
+            switch (direction) {
+                case UP:
+                    newRowPosition -= numberOfSteps;
+                case DOWN:
+                    newRowPosition += numberOfSteps;
+                case LEFT:
+                    newColPosition -= numberOfSteps;
+                case RIGHT:
+                    newColPosition += numberOfSteps;
+                default:
+                    break;
+            }
+        }
+        return new int[] {newRowPosition, newColPosition};
+    }
     private boolean isTheSumOfCommandsEqualToTheDieValue(String[] directionsValues) {
         int possibleDirectionsValue = 0;
         for (int index = 0; index < directionsValues.length; index += 2) {
@@ -166,27 +166,11 @@ public class NewMove implements GameOrder {
             return false;
         }
     }
-
-    @Override
-    public boolean availability() {
-        Session currentSession = SessionManager.getActiveSession();
-        if (currentSession == null) {
-            return false;
+    private int parseInteger(String input) {
+        try {
+            return Integer.parseInt(input);
+        } catch (NumberFormatException e) {
+            return Integer.MIN_VALUE;
         }
-        if (!currentSession.getGame().isThereWinner())  {
-            return false;
-        }
-        if (!currentSession.getGame().getTurn().didTheDieRolled()) {
-            return false;
-        }
-        if (currentSession.getGame().getTurn().didThePlayerMoved()) {
-            return false;
-        }
-        Player currentPlayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
-        if (currentPlayer.getFiguresOnAction().isEmpty()) {
-            return false;
-        }
-
-        return true;
     }
 }
