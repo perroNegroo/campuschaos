@@ -10,11 +10,11 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * The {@code LegalPathGPT} class provides functionality to determine if a movement path for a figure is legal
+ * The {@code LegalPath} class provides functionality to determine if a movement path for a figure is legal
  * based on the given directions and game rules.
  * @author uktup
  */
-public class LegalPathGPT {
+public class LegalPath {
     private static final String UP = "up";
     private static final String DOWN = "down";
     private static final String LEFT = "left";
@@ -138,10 +138,10 @@ public class LegalPathGPT {
 
         public static Direction fromString(String direction) {
             return switch (direction.toLowerCase()) {
-                case LegalPathGPT.UP -> UP;
-                case LegalPathGPT.DOWN -> DOWN;
-                case LegalPathGPT.LEFT -> LEFT;
-                case LegalPathGPT.RIGHT -> RIGHT;
+                case LegalPath.UP -> UP;
+                case LegalPath.DOWN -> DOWN;
+                case LegalPath.LEFT -> LEFT;
+                case LegalPath.RIGHT -> RIGHT;
                 default -> throw new IllegalArgumentException(ERR_INVALID_DIRECTIONS + direction);
             };
         }
