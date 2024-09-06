@@ -62,19 +62,16 @@ public class StartSession implements GameOrder {
         SessionManager.setSession(id, session);
         SessionManager.setActiveSession(session);
         setterSessionNumber(session);
+        session.getGame().gameLoop();
 
+        sessionInformationPrinter(id);
+    }
+    private void sessionInformationPrinter(String id) {
         Show show = new Show();
         show.execute(null);
-
         System.out.println(id);
-
-        session.getGame().gameLoop();
         String currentPlayerId = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
         System.out.println("It's player " + currentPlayerId + "'s turn.");
-
-
-
-
     }
 
     @Override
