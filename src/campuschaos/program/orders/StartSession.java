@@ -37,6 +37,10 @@ public class StartSession implements GameOrder {
 
     @Override
     public void execute(String[] arguments) {
+        if (!argumentsTester(arguments)) {
+            handleInvalidArguments(arguments);
+            return;
+        }
 
         if (arguments(arguments)) {
             String id = arguments[0];
@@ -66,8 +70,6 @@ public class StartSession implements GameOrder {
                 boardPrinter(filePath);
                 System.err.printf(ERR_FORMAT, INVALID_BOARD_MESSAGE);
             }
-        } else {
-            handleInvalidArguments(arguments);
         }
 
     }
