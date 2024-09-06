@@ -16,6 +16,7 @@ import java.util.Queue;
  * @author uktup
  */
 public final class GameMoveChecker {
+    private static final int ALL_DIRECTIONS_NUMBER = 4;
     private GameMoveChecker() { }
 
     /**
@@ -76,7 +77,7 @@ public final class GameMoveChecker {
                 continue; // If not accessible, continue checking other positions
             }
             // Explore all 4 possible directions (up, down, left, right)
-            for (int i = 0; i < 4; i++) {
+            for (int i = 0; i < ALL_DIRECTIONS_NUMBER; i++) {
                 int newRow = current.row + rowDir[i];
                 int newCol = current.col + colDir[i];
                 int newSteps = current.steps + 1;

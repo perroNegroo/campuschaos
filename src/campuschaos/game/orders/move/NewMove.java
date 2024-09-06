@@ -31,6 +31,7 @@ public class NewMove implements GameOrder {
     private static final String RIGHT = "right";
     private static final String OBSTACLE_IN_THE_CELL = "obstacle";
     private static final String PLAYER_IN_THE_CELL = "player";
+    private static final int MIN_BOUND_ARGUMENTS = 3;
     @Override
     public void execute(String[] arguments) {
         Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
@@ -64,10 +65,11 @@ public class NewMove implements GameOrder {
 
     }
 
+
     @Override
     public boolean argumentsTester(String[] arguments) {
         //test the size of the arguments
-        if (arguments.length < 3) {
+        if (arguments.length < MIN_BOUND_ARGUMENTS) {
             return false;
         }
         //Checks if the id of the figure is on the current player figures on action
