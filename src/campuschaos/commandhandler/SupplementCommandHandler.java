@@ -1,5 +1,6 @@
 package campuschaos.commandhandler;
 
+import campuschaos.game.orders.GameOrder;
 import campuschaos.game.orders.Show;
 import campuschaos.game.orders.Rematch;
 import campuschaos.game.orders.RollDice;
@@ -15,31 +16,22 @@ import campuschaos.program.orders.StartSession;
 import campuschaos.program.orders.SwitchSession;
 import campuschaos.program.orders.Help;
 
-
 import java.util.Arrays;
-import java.util.Objects;
 import java.util.Scanner;
+
 /**
  * Handles command input and executes corresponding actions.
  * @author uktup
  */
-
 public class SupplementCommandHandler {
+
+    // Constants for messages
+    private static final String ERROR_UNKNOWN_COMMAND = "Error, Unknown command: ";
+    private static final String ERROR_COMMAND = "Error, %s is not available or arguments are incorrect.";
+
     private enum Command {
-        HELP,
-        SHOW,
-        REMATCH,
-        MOVE,
-        START_SESSION,
-        DELETE_SESSION,
-        SHOW_SESSION,
-        SWITCH_SESSION,
-        ROLL_DICE,
-        NEW_FIGURE,
-        MOVE_OBSTACLE,
-        CURRENT_PLAYER,
-        SKIP_TURN,
-        UNKNOWN;
+        HELP, SHOW, REMATCH, MOVE, START_SESSION, DELETE_SESSION, SHOW_SESSION, SWITCH_SESSION,
+        ROLL_DICE, NEW_FIGURE, MOVE_OBSTACLE, CURRENT_PLAYER, SKIP_TURN, UNKNOWN;
 
         private static Command fromString(String commandStr) {
             return switch (commandStr.toLowerCase()) {
@@ -71,7 +63,7 @@ public class SupplementCommandHandler {
 
         while (true) {
             commandInput = scanner.nextLine().trim();
-            if (commandInput.equals("quit")) {
+            if ("quit".equalsIgnoreCase(commandInput)) {
                 break;
             }
             executeCommand(commandInput);
@@ -83,10 +75,11 @@ public class SupplementCommandHandler {
     private void executeCommand(String commandInput) {
         String[] parts = commandInput.split(" ");
         Command command = Command.UNKNOWN;
-        String[] arguments = new String[0];
+        String[] arguments = {};
+
         if (parts.length == 1) {
             command = Command.fromString(parts[0]);
-        } else if (parts.length > 1 && Objects.equals(parts[0], "move") && !Objects.equals(parts[1], "obstacle")) {
+        } else if (parts.length > 1 && "move".equals(parts[0]) && !"obstacle".equals(parts[1])) {
             command = Command.MOVE;
             arguments = Arrays.copyOfRange(parts, 1, parts.length);
         } else if (parts.length > 1) {
@@ -94,169 +87,45 @@ public class SupplementCommandHandler {
             command = Command.fromString(action);
             arguments = Arrays.copyOfRange(parts, 2, parts.length);
         }
+
+        executeBasedOnCommand(command, arguments);
+    }
+
+    // Handles the execution logic for each command
+    private void executeBasedOnCommand(Command command, String[] arguments) {
         switch (command) {
-            case HELP:
-                handleHelp();
-                break;
-            case SHOW:
-                handleShow();
-                break;
-            case REMATCH:
-                handleRematch();
-                break;
-            case MOVE:
-                handleMove(arguments);
-                break;
-            case START_SESSION:
-                handleStartSession(arguments);
-                break;
-            case DELETE_SESSION:
-                handleDeleteSession(arguments);
-                break;
-            case SHOW_SESSION:
-                handleShowSession(arguments);
-                break;
-            case SWITCH_SESSION:
-                handleSwitchSession(arguments);
-                break;
-            case ROLL_DICE:
-                handleRollDice(arguments);
-                break;
-            case NEW_FIGURE:
-                handleNewFigure(arguments);
-                break;
-            case MOVE_OBSTACLE:
-                handleMoveObstacle(arguments);
-                break;
-            case CURRENT_PLAYER:
-                handleCurrentPlayer(arguments);
-                break;
-            case SKIP_TURN:
-                handleSkipTurn(arguments);
-                break;
-            case UNKNOWN:
-            default:
-                System.out.println("Error, Unknown command: " + commandInput);
-                break;
+            case HELP -> executeCommandWithoutArguments(new Help());
+            case SHOW -> executeCommandWithoutArguments(new Show());
+            case REMATCH -> executeCommandWithoutArguments(new Rematch());
+            case MOVE -> executeCommandWithArguments(new NewMove(), arguments);
+            case START_SESSION -> new StartSession().execute(arguments);
+            case DELETE_SESSION -> executeCommandWithArguments(new DeleteSession(), arguments);
+            case SHOW_SESSION -> executeCommandWithArguments(new ShowSession(), arguments);
+            case SWITCH_SESSION -> executeCommandWithArguments(new SwitchSession(), arguments);
+            case ROLL_DICE -> executeCommandWithArguments(new RollDice(), arguments);
+            case NEW_FIGURE -> executeCommandWithArguments(new NewFigure(), arguments);
+            case MOVE_OBSTACLE -> executeCommandWithArguments(new MoveObstacle(), arguments);
+            case CURRENT_PLAYER -> executeCommandWithoutArguments(new CurrentPlayer());
+            case SKIP_TURN -> executeCommandWithoutArguments(new SkipTurn());
+            default -> System.out.println(ERROR_UNKNOWN_COMMAND + command);
         }
     }
 
-    private void handleHelp() {
-        Help help = new Help();
-        help.execute(null);
-    }
-
-    private void handleShow() {
-        Show show = new Show();
-        if (show.availability() && show.argumentsTester(null)) {
-            show.execute(null);
+    private void executeCommandWithoutArguments(GameOrder commandExecutor) {
+        if (commandExecutor.availability() && commandExecutor.argumentsTester(null)) {
+            commandExecutor.execute(null);
         } else {
-            System.out.println("Error, show is not avaliable or areguments are incorrect");
+            System.out.printf(ERROR_COMMAND, commandExecutor.getClass().getSimpleName());
         }
     }
 
-    private void handleRematch() {
-        Rematch rematch = new Rematch();
-        if (rematch.availability() && rematch.argumentsTester(null)) {
-            rematch.execute(null);
+    private void executeCommandWithArguments(GameOrder commandExecutor, String[] arguments) {
+        if (commandExecutor.availability() && commandExecutor.argumentsTester(arguments)) {
+            commandExecutor.execute(arguments);
         } else {
-            System.out.println("Error, rematch is not avaliable or areguments are incorrect");
+            System.out.printf(ERROR_COMMAND, commandExecutor.getClass().getSimpleName());
         }
-    }
-
-    private void handleMove(String[] arguments) {
-        NewMove move = new NewMove();
-        if (move.availability() && move.argumentsTester(arguments))  {
-            move.execute(arguments);
-        }  else {
-            System.out.println("Error, move is not avaliable or areguments are incorrect");
-        }
-    }
-
-    private void handleStartSession(String[] arguments) {
-        StartSession newSession = new StartSession();
-        newSession.execute(arguments);
-        /*
-        if (newSession.availability() && newSession.argumentsTester(arguments)) {
-            newSession.execute(arguments);
-        } else {
-            System.out.println("Error, start session is not avaliable or areguments are incorrect");
-        }
-         */
-    }
-
-    private void handleDeleteSession(String[] arguments) {
-        DeleteSession deleteSession = new DeleteSession();
-        if (deleteSession.availability() && deleteSession.argumentsTester(arguments)) {
-            deleteSession.execute(arguments);
-        } else {
-            System.out.println("Error, delete session is not avaliable or areguments are incorrect");
-        }
-    }
-
-    private void handleShowSession(String[] arguments) {
-        ShowSession showSession = new ShowSession();
-        if (showSession.availability() && showSession.argumentsTester(arguments)) {
-            showSession.execute(arguments);
-        } else {
-            System.out.println("Error, show session is not avaliable or areguments are incorrect");
-        }
-    }
-
-    private void handleSwitchSession(String[] arguments) {
-        SwitchSession switchSession = new SwitchSession();
-        if (switchSession.availability() && switchSession.argumentsTester(arguments)) {
-            switchSession.execute(arguments);
-        } else {
-            System.out.println("Error, switch session is not avaliable or areguments are incorrect");
-        }
-    }
-
-    private void handleRollDice(String[] arguments) {
-        RollDice rollDice = new RollDice();
-        if (rollDice.availability() && rollDice.argumentsTester(arguments)) {
-            rollDice.execute(arguments);
-        } else {
-            System.out.println("Error, roll dice is not avaliable or areguments are incorrect");
-        }
-    }
-
-    private void handleNewFigure(String[] arguments) {
-        NewFigure newFigure = new NewFigure();
-        if (newFigure.availability() && newFigure.argumentsTester(arguments)) {
-            newFigure.execute(arguments);
-        } else {
-            System.out.println("Error, new figure is not avaliable or areguments are incorrect");
-        }
-    }
-
-    private void handleMoveObstacle(String[] arguments) {
-        MoveObstacle moveObstacle = new MoveObstacle();
-        if (moveObstacle.availability() && moveObstacle.argumentsTester(arguments)) {
-            moveObstacle.execute(arguments);
-        } else {
-            System.out.println("Error, move obstacle is not available or arguments are incorrect");
-        }
-
-    }
-
-    private void handleCurrentPlayer(String[] arguments) {
-        CurrentPlayer currentPlayer = new CurrentPlayer();
-        if (currentPlayer.availability() && currentPlayer.argumentsTester(arguments)) {
-            currentPlayer.execute(null);
-        } else {
-            System.out.println("Error, current player is not available or arguments are incorrect");
-        }
-    }
-
-    private void handleSkipTurn(String[] arguments) {
-        SkipTurn skipTurn = new SkipTurn();
-        if (skipTurn.availability() && skipTurn.argumentsTester(arguments)) {
-            skipTurn.execute(null);
-        } else {
-            System.out.println("Error, skip turn is not available or arguments are incorrect");
-        }
-
     }
 }
+
 
