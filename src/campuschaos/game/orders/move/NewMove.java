@@ -64,33 +64,6 @@ public class NewMove implements GameOrder {
 
     }
 
-    private int[] newPosition(Figure chosenFigure, String[] directions) {
-        int newRowPosition = chosenFigure.getRowNumberCurrentPosition();
-        int newColPosition = chosenFigure.getColumnNumberCurrentPosition();
-        for (int index = 0; index < directions.length; index += 2) {
-            String direction = directions[index + 1];
-            int numberOfSteps = parseInteger(directions[index]);
-            switch (direction) {
-                case UP:
-                    newRowPosition -= numberOfSteps;
-                    break;
-                case DOWN:
-                    newRowPosition += numberOfSteps;
-                    break;
-                case LEFT:
-                    newColPosition -= numberOfSteps;
-                    break;
-                case RIGHT:
-                    newColPosition += numberOfSteps;
-                    break;
-                default:
-                    break;
-
-            }
-        }
-        return new int[] {newRowPosition, newColPosition};
-    }
-
     @Override
     public boolean argumentsTester(String[] arguments) {
         //test the size of the arguments
@@ -159,11 +132,34 @@ public class NewMove implements GameOrder {
             return false;
         }
         Player currentPlayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
-        if (currentPlayer.getFiguresOnAction().isEmpty()) {
-            return false;
-        }
+        return !currentPlayer.getFiguresOnAction().isEmpty();
+    }
 
-        return true;
+    private int[] newPosition(Figure chosenFigure, String[] directions) {
+        int newRowPosition = chosenFigure.getRowNumberCurrentPosition();
+        int newColPosition = chosenFigure.getColumnNumberCurrentPosition();
+        for (int index = 0; index < directions.length; index += 2) {
+            String direction = directions[index + 1];
+            int numberOfSteps = parseInteger(directions[index]);
+            switch (direction) {
+                case UP:
+                    newRowPosition -= numberOfSteps;
+                    break;
+                case DOWN:
+                    newRowPosition += numberOfSteps;
+                    break;
+                case LEFT:
+                    newColPosition -= numberOfSteps;
+                    break;
+                case RIGHT:
+                    newColPosition += numberOfSteps;
+                    break;
+                default:
+                    break;
+
+            }
+        }
+        return new int[] {newRowPosition, newColPosition};
     }
 
     private boolean isTheSumOfCommandsEqualToTheDieValue(String[] directionsValues) {
