@@ -16,12 +16,10 @@ public class Test2X2 implements Test {
         int rows = matrix.length;
         int cols = matrix[0].length;
 
-        // Iterate over each possible 2x2 submatrix
         for (int i = 0; i < rows - 1; i++) {
             for (int j = 0; j < cols - 1; j++) {
-                // Check the current 2x2 submatrix
                 if (!hasEmptySpace(matrix, i, j)) {
-                    return false;  // If no empty space, return false
+                    return false;
                 }
             }
         }
@@ -30,9 +28,10 @@ public class Test2X2 implements Test {
     }
 
     private static boolean hasEmptySpace(String[][] matrix, int row, int col) {
-        return matrix[row][col].equals(" ")
-                || matrix[row][col + 1].equals(" ")
-                || matrix[row + 1][col].equals(" ")
-                || matrix[row + 1][col + 1].equals(" ");
+        final String space = " ";
+        return matrix[row][col].equals(space)
+                || matrix[row][col + 1].equals(space)
+                || matrix[row + 1][col].equals(space)
+                || matrix[row + 1][col + 1].equals(space);
     }
 }
