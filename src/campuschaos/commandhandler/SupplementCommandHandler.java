@@ -97,14 +97,6 @@ public class SupplementCommandHandler {
         }
     }
 
-    private void executeCommandWithAvailability(GameOrder commandExecutor) {
-        if (commandExecutor.availability() && commandExecutor.argumentsTester(null)) {
-            commandExecutor.execute(null);
-        } else {
-            System.out.printf(ERROR_COMMAND, commandExecutor.getClass().getSimpleName());
-        }
-    }
-
     private void executeCommandWithArguments(GameOrder commandExecutor, String[] arguments) {
         if (commandExecutor.availability() && commandExecutor.argumentsTester(arguments)) {
             commandExecutor.execute(arguments);

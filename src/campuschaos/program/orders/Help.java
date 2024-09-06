@@ -52,18 +52,42 @@ public class Help implements GameOrder {
             return className;
         }
     }
+    private static final String TARGET_DELIMITER = "_";
+    private static final String DELIMITER = " ";
     private static final String FORMAT = "%s: %s%n";
     private final TreeMap<String, Command> commands = new TreeMap<>();
+    private void printHelp() {
+        for (Map.Entry<String, Command> entry : commands.entrySet()) {
+            Command command = entry.getValue();
+            if (isCommandAvailable(command)) {
+                System.out.printf(FORMAT, entry.getKey(), command.getDescription());
+            }
+        }
+    }
+    @Override
+    public void execute(String[] arguments) {
+        commandHelp();
+        printHelp();
+    }
+
+    @Override
+    public boolean argumentsTester(String[] arguments) {
+        return arguments.length == 0;
+    }
+
+    @Override
+    public boolean availability() {
+        return true;
+    }
 
     private void commandHelp() {
         for (Command command : Command.values()) {
             commands.put(formatCommandName(command.name()), command);
         }
     }
-
     // Convert command name to a user-friendly format
     private String formatCommandName(String commandName) {
-        return commandName.toLowerCase().replace("_", " ");
+        return commandName.toLowerCase().replace(TARGET_DELIMITER, DELIMITER);
     }
 
     // Check if a command is available
@@ -99,30 +123,5 @@ public class Help implements GameOrder {
             case SWITCH_SESSION -> switchSession.availability();
             default -> true;
         };
-    }
-
-
-    private void printHelp() {
-        for (Map.Entry<String, Command> entry : commands.entrySet()) {
-            Command command = entry.getValue();
-            if (isCommandAvailable(command)) {
-                System.out.printf(FORMAT, entry.getKey(), command.getDescription());
-            }
-        }
-    }
-    @Override
-    public void execute(String[] arguments) {
-        commandHelp();
-        printHelp();
-    }
-
-    @Override
-    public boolean argumentsTester(String[] arguments) {
-        return arguments.length == 0;
-    }
-
-    @Override
-    public boolean availability() {
-        return true;
     }
 }
