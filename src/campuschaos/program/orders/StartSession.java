@@ -46,10 +46,7 @@ public class StartSession implements GameOrder {
         String id = arguments[0];
         String filePath = arguments[1];
         int numberOfPLayers = parseInteger(arguments[2]);
-        Session session = new Session(id, filePath, numberOfPLayers);
-        if (arguments.length == 4) {
-            session.setSeed(parseLong(arguments[3]));
-        }
+
 
         String[][] matrix = MatrixFromFile.matrixGenerator(filePath);
         if (!gameBoardTester(matrix)) {
@@ -58,6 +55,10 @@ public class StartSession implements GameOrder {
             return;
         }
 
+        Session session = new Session(id, filePath, numberOfPLayers);
+        if (arguments.length == 4) {
+            session.setSeed(parseLong(arguments[3]));
+        }
         SessionManager.setSession(id, session);
         SessionManager.setActiveSession(session);
         setterSessionNumber(session);
