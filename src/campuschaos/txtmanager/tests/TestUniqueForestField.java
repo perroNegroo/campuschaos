@@ -6,7 +6,6 @@ package campuschaos.txtmanager.tests;
  */
 public class TestUniqueForestField implements Test {
 
-    private static final String FOREST_SIGNATURE = "f";
     @Override
     public boolean test(String[][] matrix) {
         return checkSingleForest(matrix);
@@ -14,19 +13,19 @@ public class TestUniqueForestField implements Test {
     }
 
     private static boolean checkSingleForest(String[][] matrix) {
-        int fCount = 0;
+        int forestCount = 0;
 
-        // Iterate over each cell in the matrix
         for (String[] strings : matrix) {
             for (String string : strings) {
-                if (string.equals(FOREST_SIGNATURE)) {
-                    fCount++;
-                    if (fCount > 1) {
+                final String forestSignature = "f";
+                if (string.equals(forestSignature)) {
+                    forestCount++;
+                    if (forestCount > 1) {
                         return false;
                     }
                 }
             }
         }
-        return fCount == 1;
+        return forestCount == 1;
     }
 }

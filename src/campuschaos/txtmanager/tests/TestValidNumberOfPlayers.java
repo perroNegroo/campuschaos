@@ -10,11 +10,14 @@ import java.util.Set;
  * @author uktup
  */
 public class TestValidNumberOfPlayers implements Test {
-
     private static final Set<String> VALID_PLAYER_ID = Set.of(
             "a", "b", "c", "d", "e", "g", "h", "i", "j", "k", "l", "m", "n", "q", "r", "s", "u", "v", "w", "x", "y"
     );
     private static final Set<String> NOT_VALID_PLAYER_ID = Set.of("p", "o", "z", "t");
+    private static final int NUMBER_OF_FIGURES = 5;
+    private static final int MIN_BOUND_PLAYER_NUMBER = 2;
+    private static final int MAX_BOUND_PLAYER_NUMBER = 21;
+
 
     @Override
     public boolean test(String[][] matrix) {
@@ -40,9 +43,9 @@ public class TestValidNumberOfPlayers implements Test {
         }
 
         int uniqueCount = uniqueLetters.size();
-        if (uniqueCount * 5 > avalibleCells) {
+        if (uniqueCount * NUMBER_OF_FIGURES > avalibleCells) {
             return false;
         }
-        return uniqueCount >= 2 && uniqueCount <= 21;
+        return uniqueCount >= MIN_BOUND_PLAYER_NUMBER && uniqueCount <= MAX_BOUND_PLAYER_NUMBER;
     }
 }
