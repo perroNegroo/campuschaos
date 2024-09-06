@@ -8,6 +8,10 @@ import campuschaos.program.session.SessionManager;
  * @author uktup
  */
 public class NewObstaclePosition implements MoveTest {
+    private static final String UP = "up";
+    private static final String DOWN = "down";
+    private static final String LEFT = "left";
+    private static final String RIGHT = "right";
     @Override
     public int[] valid(String[] arguments) {
         return newPosition(arguments);
@@ -20,16 +24,16 @@ public class NewObstaclePosition implements MoveTest {
             String direction = directions[index + 1];
             int numberOfSteps = parseInteger(directions[index]);
             switch (direction) {
-                case "up":
+                case UP:
                     targetObstacleRowPosition -= numberOfSteps;
                     break;
-                case "down":
+                case DOWN:
                     targetObstacleRowPosition += numberOfSteps;
                     break;
-                case "left":
+                case LEFT:
                     targetObstacleColPosition -= numberOfSteps;
                     break;
-                case "right":
+                case RIGHT:
                     targetObstacleColPosition += numberOfSteps;
                     break;
                 default:
