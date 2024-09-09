@@ -18,7 +18,6 @@ import campuschaos.model.session.SessionManager;
  * @author uktup
  */
 public class MoveObstacle implements GameOrder {
-    private static final String OBSTACLE_SIGNATURE = "O";
     private static final int MAX_VALID_ARGUMENTS_LENGTH = 4;
     @Override
     public void execute(String[] directions) {
@@ -29,8 +28,7 @@ public class MoveObstacle implements GameOrder {
 
     @Override
     public boolean argumentsTester(String[] arguments) {
-
-        if (arguments.length != 2 && arguments.length != MAX_VALID_ARGUMENTS_LENGTH) {
+        if (areArgumentsInBound(arguments)) {
             return false;
         }
 
@@ -42,6 +40,9 @@ public class MoveObstacle implements GameOrder {
         Field targetCell = SessionManager.getActiveSession().getGame().getCell(targetPosition[0], targetPosition[1]);
 
         return targetCell.canObstacleBePLaced();
+    }
+    private boolean areArgumentsInBound(String[] arguments) {
+        return arguments.length == 2 || arguments.length == MAX_VALID_ARGUMENTS_LENGTH;
     }
 
     @Override
@@ -60,15 +61,6 @@ public class MoveObstacle implements GameOrder {
         int rowPosition = newPosition[0];
         int colPosition = newPosition[1];
         SessionManager.getActiveSession().getGame().setObstacle(rowPosition, colPosition);
-        /*
-        Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
-        if (gameBoard[rowPosition][colPosition] instanceof PathField) {
-            gameBoard[rowPosition][colPosition] = new ObstacleField(OBSTACLE_SIGNATURE);
-        }
-        if (gameBoard[rowPosition][colPosition] instanceof PathTownField) {
-            gameBoard[rowPosition][colPosition] = new ObstacleTownField(OBSTACLE_SIGNATURE.toLowerCase());
-        }
-         */
     }
 
 }
