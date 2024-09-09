@@ -1,5 +1,7 @@
 package campuschaos.model.game.turn;
 
+import java.util.Arrays;
+
 /**
  * The {@code Turn} class represents a single turn in the campuschaos.commandhandler.game, managing the state of
  * various actions such as rolling the die, moving the player, and handling obstacles.
@@ -22,7 +24,8 @@ public class Turn {
      * @return an array with two elements representing the row and column of the obstacle
      */
     public Integer[] getObstaclePosition() {
-        return obstaclePosition;
+        return Arrays.copyOf(obstaclePosition, obstaclePosition.length);
+        //return obstaclePosition;
     }
 
     /**
