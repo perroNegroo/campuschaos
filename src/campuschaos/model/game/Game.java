@@ -25,7 +25,7 @@ public class Game {
     private final String[] playersId;
     private Player currentPlayer;
     private int currentPlayerIndex = 0;
-    private Turn turn;
+    private final Turn turn;
 
     /**
      * Constructs a new {@code Game} instance with the specified ID, map layout, and number of players.
@@ -105,15 +105,6 @@ public class Game {
      */
     public Turn getTurn() {
         return turn;
-    }
-
-    /**
-     * Sets the turn object to a new instance.
-     *
-     * @param turn the new turn object to use
-     */
-    public void setTurn(Turn turn) {
-        this.turn = turn;
     }
 
     /**
