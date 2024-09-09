@@ -3,8 +3,7 @@ package campuschaos.commandhandler.orders.move.newexucute;
 import campuschaos.model.gameboard.field.Field;
 import campuschaos.model.gameboard.field.PathField;
 import campuschaos.model.gameboard.field.PathTownField;
-import campuschaos.model.gameboard.field.EndField;
-import campuschaos.model.gameboard.field.SecurityField;
+
 import campuschaos.model.gameboard.field.ObstacleField;
 import campuschaos.model.gameboard.field.ObstacleTownField;
 import campuschaos.model.session.SessionManager;
@@ -31,18 +30,8 @@ public final class ActinDefiner {
     public static String actionDefiner(int [] newPosition) {
         int newRowPosition = newPosition[0];
         int newColPosition = newPosition[1];
-        //Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
         Field newCell = SessionManager.getActiveSession().getGame().getCell(newRowPosition, newColPosition);
 
-        if (newCell instanceof EndField && ((EndField) newCell).getPlayerOnTheField() == null) {
-            return FREE;
-        }
-        if (newCell instanceof PathField && ((PathField) newCell).getPlayerOnTheField() == null) {
-            return FREE;
-        }
-        if (newCell instanceof PathTownField && ((PathTownField) newCell).getPlayerOnTheField() == null) {
-            return FREE;
-        }
         if (newCell instanceof ObstacleField || newCell instanceof ObstacleTownField) {
             return OBSTACLE;
         }
@@ -51,9 +40,6 @@ public final class ActinDefiner {
         }
         if (newCell instanceof PathTownField pathTownField && pathTownField.getPlayerOnTheField() != null) {
             return PLAYER;
-        }
-        if (newCell instanceof SecurityField && ((SecurityField) newCell).getPlayerOnTheField() == null) {
-            return FREE;
         }
         return "";
     }
