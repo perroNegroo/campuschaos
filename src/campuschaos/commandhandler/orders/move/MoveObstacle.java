@@ -63,12 +63,13 @@ public class MoveObstacle implements GameOrder {
     private void obstacleSetter(int [] newPosition) {
         int rowPosition = newPosition[0];
         int colPosition = newPosition[1];
-        Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
-        if (gameBoard[rowPosition][colPosition] instanceof PathField) {
-            gameBoard[rowPosition][colPosition] = new ObstacleField(OBSTACLE_SIGNATURE);
+        //Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
+        Field gameBoard = SessionManager.getActiveSession().getGame().getCell(rowPosition, colPosition);
+        if (gameBoard instanceof PathField) {
+            gameBoard = new ObstacleField(OBSTACLE_SIGNATURE);
         }
-        if (gameBoard[rowPosition][colPosition] instanceof PathTownField) {
-            gameBoard[rowPosition][colPosition] = new ObstacleTownField(OBSTACLE_SIGNATURE.toLowerCase());
+        if (gameBoard instanceof PathTownField) {
+            gameBoard = new ObstacleTownField(OBSTACLE_SIGNATURE.toLowerCase());
         }
     }
 
