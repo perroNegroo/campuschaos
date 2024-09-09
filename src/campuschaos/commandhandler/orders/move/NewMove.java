@@ -49,8 +49,6 @@ public class NewMove implements GameOrder {
 
         actionDefiner(newPosition);
         setFigureOnTheNewCell(newPosition, figureId);
-
-
         startingCell(oldCell, figureId);
         SessionManager.getActiveSession().getGame().getTurn().setDidThePlayerMoved(true);
         SessionManager.getActiveSession().getGame().gameLoop();
