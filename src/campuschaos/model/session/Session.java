@@ -4,6 +4,7 @@ import campuschaos.model.game.Game;
 import campuschaos.model.game.player.Player;
 import campuschaos.model.txtmanager.MatrixFromFile;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Random;
 import java.util.TreeSet;
@@ -107,7 +108,8 @@ public class Session {
      * @return an array of player IDs
      */
     public String[] getPlayersId() {
-        return playersId;
+        return Arrays.copyOf(playersId, playersId.length);
+        //return playersId;
     }
 
     /**

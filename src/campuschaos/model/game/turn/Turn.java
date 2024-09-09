@@ -25,7 +25,6 @@ public class Turn {
      */
     public Integer[] getObstaclePosition() {
         return Arrays.copyOf(obstaclePosition, obstaclePosition.length);
-        //return obstaclePosition;
     }
 
     /**
