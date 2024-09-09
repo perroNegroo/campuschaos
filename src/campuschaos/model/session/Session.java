@@ -20,7 +20,6 @@ public class Session {
     private Long seed;
     private Random randomGenerator;
     private Game game;
-    private final HashMap<String, Player> players;
     private final String[] playersId;
 
     /**
@@ -35,7 +34,7 @@ public class Session {
         this.mapPath = mapPath;
         this.numberOfPlayers = numberOfPlayers;
         String[][] mapMatrix = MatrixFromFile.matrixGenerator(mapPath);
-        this.players = MaxNumberOfPlayersGetter.playersFiller(mapMatrix);
+        HashMap<String, Player> players = MaxNumberOfPlayersGetter.playersFiller(mapMatrix);
         this.playersId = ActivePlayersIds.activePlayersIds(new TreeSet<>(players.keySet()), numberOfPlayers);
         this.game = new Game(mapMatrix, numberOfPlayers);
         this.seed = null;
