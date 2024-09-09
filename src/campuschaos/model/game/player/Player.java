@@ -14,8 +14,8 @@ import java.util.ArrayList;
 public class Player {
     private static final int MAX_BOUND = 6;
     private final String playerId;
-    private ArrayList<Figure> figures = new ArrayList<>();
-    private ArrayList<Figure> figuresOnAction = new ArrayList<>();
+    private final ArrayList<Figure> figures = new ArrayList<>();
+    private final ArrayList<Figure> figuresOnAction = new ArrayList<>();
     private final int startRowNumber;
     private final int startColNumber;
 

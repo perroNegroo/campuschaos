@@ -32,7 +32,8 @@ public final class RespawnPlayerExecution {
 
         if (newCell instanceof PathField && ((PathField) newCell).getFigureOnTheField() != null)  {
             Figure figure = ((PathField) newCell).getFigureOnTheField();
-            ((PathField) newCell).getPlayerOnTheField().getFiguresOnAction().remove(figure);
+            ((PathField) newCell).getPlayerOnTheField().removeFigureInFiguresOnAction(figure);
+            //((PathField) newCell).getPlayerOnTheField().getFiguresOnAction().remove(figure);
             ((PathField) newCell).getPlayerOnTheField().addFigureInFigures(figure);
 
             String playerOnTheCell = ((PathField) newCell).getPlayerOnTheField().getPlayerId().toUpperCase();
