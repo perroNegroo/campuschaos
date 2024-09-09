@@ -17,9 +17,7 @@ import campuschaos.model.session.SessionManager;
 public final class SetFigure {
     private static final String WINNING_MESSAGE = "Player %s has won!%n";
 
-    private SetFigure() {
-        // Private constructor to prevent instantiation
-    }
+    private SetFigure() { }
 
     /**
      * Moves a figure to the specified position on the game board and handles
@@ -31,13 +29,12 @@ public final class SetFigure {
     public static void setFigureOnTheNewCell(int[] newPosition, String figureId) {
         int newRowPosition = newPosition[0];
         int newColPosition = newPosition[1];
-        Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
-        Field newCell = gameBoard[newRowPosition][newColPosition];
+        //Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
+        //Field newCell = gameBoard[newRowPosition][newColPosition];
+        Field newCell = SessionManager.getActiveSession().getGame().getCell(newRowPosition, newColPosition);
         Player currentPlayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
         Figure chosenFigure = currentPlayer.getSpecificFigureOnAction(figureId.toLowerCase());
-
         chosenFigure.assignRowAndColumnNumber(newRowPosition, newColPosition);
-
         if (newCell instanceof GameField gameField) {
             setPlayerAndFigureOnField(gameField, currentPlayer, chosenFigure);
         }
@@ -56,8 +53,8 @@ public final class SetFigure {
         endField.setPlayerOnTheField(player);
         endField.setFigureOnTheField(figure);
         endField.setItAWinner(true);
-
         SessionManager.getActiveSession().getGame().getTurn().setDidSomeoneWin(true);
+
         String currentPlayerId = player.getPlayerId().toUpperCase();
         System.out.printf(WINNING_MESSAGE, currentPlayerId);
     }

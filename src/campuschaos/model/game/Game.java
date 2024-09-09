@@ -90,11 +90,23 @@ public class Game {
     }
 
     /**
+     *  Given a pair of coordinates, returns a cell from the gameBoard.
+     * @param rowPosition of the game-board
+     * @param colPosition of the game-board
+     * @return return a cell from the gameBoard
+     */
+    public Field getCell(int rowPosition, int colPosition) {
+        return gameBoard[rowPosition][colPosition];
+    }
+
+    /**
      * Sets the game board to a new state.
      *
      * @param gameBoard a 2D array representing the new state of the game board
      */
+
     public void setGameBoard(Field[][] gameBoard) {
+        //borrar no tiene usos
         this.gameBoard = gameBoard;
     }
 
