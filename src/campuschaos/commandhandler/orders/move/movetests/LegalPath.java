@@ -20,7 +20,7 @@ public class LegalPath {
     private static final String LEFT = "left";
     private static final String RIGHT = "right";
     private static final String ERR_INVALID_DIRECTIONS = "Invalid direction: ";
-    private Set<List<Integer>> coordinatesMoves = new HashSet<>();
+    private final Set<List<Integer>> coordinatesMoves = new HashSet<>();
 
     /**
      * Tests if the movement path for the specified figure is legal, according to the game rules.
@@ -132,7 +132,6 @@ public class LegalPath {
     public Set<List<Integer>> getCoordinatesMoves() {
         return coordinatesMoves;
     }
-    // Enum for directions
     private enum Direction {
         UP, DOWN, LEFT, RIGHT;
 
