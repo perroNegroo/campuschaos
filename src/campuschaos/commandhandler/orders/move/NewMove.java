@@ -53,7 +53,7 @@ public class NewMove implements GameOrder {
             case OBSTACLE_IN_THE_CELL:
                 cellTypeChanger(newPosition);
             case PLAYER_IN_THE_CELL:
-                playerRespawn(newPosition);
+                //playerRespawn(newPosition);
             default:
                 setFigureOnTheNewCell(newPosition, figureId);
                 break;

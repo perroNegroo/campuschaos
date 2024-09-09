@@ -5,6 +5,8 @@ import campuschaos.model.gameboard.field.ObstacleField;
 import campuschaos.model.gameboard.field.ObstacleTownField;
 import campuschaos.model.session.SessionManager;
 
+import static campuschaos.commandhandler.orders.move.newexucute.RespawnPlayerExecution.playerRespawn;
+
 /**
  * The {@code ActinDefiner} class provides a utility method to determine the type of action
  * required based on the cell type at a specific position on the game board.
@@ -32,16 +34,9 @@ public final class ActinDefiner {
             return OBSTACLE;
         }
         if (!newCell.canObstacleorOrPlayerBePLaced()) {
+            playerRespawn(newPosition);
             return PLAYER;
         }
-        /*
-        if (newCell instanceof PathField pathField && pathField.getPlayerOnTheField() != null) {
-            return PLAYER;
-        }
-        if (newCell instanceof PathTownField pathTownField && pathTownField.getPlayerOnTheField() != null) {
-            return PLAYER;
-        }
-         */
         return "";
     }
 }
