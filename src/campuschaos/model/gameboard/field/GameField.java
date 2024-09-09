@@ -38,6 +38,8 @@ public abstract class GameField implements Field {
 
     @Override
     public abstract boolean canObstacleBePLaced();
+    @Override
+    public abstract boolean isPartOfTheTown();
 
     /**
      * Retrieves the player currently occupying the field.

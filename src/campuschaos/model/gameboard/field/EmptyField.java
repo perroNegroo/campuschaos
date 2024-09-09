@@ -31,4 +31,9 @@ public class EmptyField implements Field {
     public boolean canObstacleBePLaced() {
         return false;
     }
+
+    @Override
+    public boolean isPartOfTheTown() {
+        return false;
+    }
 }

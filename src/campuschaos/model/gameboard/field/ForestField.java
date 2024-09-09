@@ -46,6 +46,11 @@ public class ForestField implements Field {
         return false;
     }
 
+    @Override
+    public boolean isPartOfTheTown() {
+        return false;
+    }
+
     /**
      * add a figure on the figures on forest.
      *

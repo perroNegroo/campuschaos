@@ -44,6 +44,10 @@ public class EndField implements Field {
         return false;
     }
 
+    @Override
+    public boolean isPartOfTheTown() {
+        return false;
+    }
 
 
     /**

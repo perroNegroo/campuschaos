@@ -28,4 +28,9 @@ public class PathTownField extends GameField {
     public boolean canObstacleBePLaced() {
         return playerOnTheField == null;
     }
+
+    @Override
+    public boolean isPartOfTheTown() {
+        return true;
+    }
 }

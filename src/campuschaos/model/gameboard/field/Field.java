@@ -35,5 +35,11 @@ public interface Field {
      */
     boolean canObstacleBePLaced();
 
+    /**
+     * Determines if a cell is part of the town.
+     * @return {@code true} if the cell is in the town
+     */
+    boolean isPartOfTheTown();
+
 }
 

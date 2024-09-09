@@ -31,4 +31,9 @@ public class ObstacleTownField extends GameField {
     public boolean canObstacleBePLaced() {
         return false;
     }
+
+    @Override
+    public boolean isPartOfTheTown() {
+        return true;
+    }
 }
