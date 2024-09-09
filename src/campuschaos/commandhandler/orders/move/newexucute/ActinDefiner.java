@@ -5,6 +5,7 @@ import campuschaos.model.gameboard.field.ObstacleField;
 import campuschaos.model.gameboard.field.ObstacleTownField;
 import campuschaos.model.session.SessionManager;
 
+import static campuschaos.commandhandler.orders.move.newexucute.MoveObstacleExe.cellTypeChanger;
 import static campuschaos.commandhandler.orders.move.newexucute.RespawnPlayerExecution.playerRespawn;
 
 /**
@@ -31,6 +32,7 @@ public final class ActinDefiner {
         Field newCell = SessionManager.getActiveSession().getGame().getCell(newRowPosition, newColPosition);
 
         if (newCell instanceof ObstacleField || newCell instanceof ObstacleTownField) {
+            cellTypeChanger(newPosition);
             return OBSTACLE;
         }
         if (!newCell.canObstacleorOrPlayerBePLaced()) {

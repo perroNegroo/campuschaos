@@ -16,7 +16,7 @@ import java.util.Set;
 //import static campuschaos.commandhandler.orders.move.newexucute.RespawnPlayerExecution.playerRespawn;
 import static campuschaos.commandhandler.orders.move.newexucute.StartingCellExecution.startingCell;
 import static campuschaos.commandhandler.orders.move.newexucute.ActinDefiner.actionDefiner;
-import static campuschaos.commandhandler.orders.move.newexucute.MoveObstacleExe.cellTypeChanger;
+//import static campuschaos.commandhandler.orders.move.newexucute.MoveObstacleExe.cellTypeChanger;
 import static campuschaos.commandhandler.orders.move.newexucute.SetFigure.setFigureOnTheNewCell;
 
 /**
@@ -51,7 +51,7 @@ public class NewMove implements GameOrder {
 
         switch (cellType) {
             case OBSTACLE_IN_THE_CELL:
-                cellTypeChanger(newPosition);
+                //cellTypeChanger(newPosition);
             case PLAYER_IN_THE_CELL:
                 //playerRespawn(newPosition);
             default:
