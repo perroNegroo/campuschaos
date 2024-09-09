@@ -3,8 +3,6 @@ package campuschaos.commandhandler.orders.move.newexucute;
 import campuschaos.model.gameboard.field.Field;
 import campuschaos.model.gameboard.field.PathField;
 import campuschaos.model.gameboard.field.PathTownField;
-import campuschaos.model.gameboard.field.EndField;
-import campuschaos.model.gameboard.field.SecurityField;
 import campuschaos.model.gameboard.field.ObstacleField;
 import campuschaos.model.gameboard.field.ObstacleTownField;
 import campuschaos.model.session.SessionManager;
@@ -15,7 +13,6 @@ import campuschaos.model.session.SessionManager;
  * @author uktup
  */
 public final class ActinDefiner {
-    private static final String FREE = "free";
     private static final String OBSTACLE = "obstacle";
     private static final String PLAYER = "player";
 
@@ -29,21 +26,8 @@ public final class ActinDefiner {
      * @return a {@code String} indicating the action type: "free", "obstacle", "player", or "unknown".
      */
     public static String actionDefiner(int [] newPosition) {
-        int newRowPosition = newPosition[0];
-        int newColPosition = newPosition[1];
-        Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
-        Field newCell = gameBoard[newRowPosition][newColPosition];
-
-        if (newCell instanceof EndField && ((EndField) newCell).getPlayerOnTheField() == null) {
-            return FREE;
-        }
-        if (newCell instanceof PathField && ((PathField) newCell).getPlayerOnTheField() == null) {
-            return FREE;
-        }
-        if (newCell instanceof PathTownField && ((PathTownField) newCell).getPlayerOnTheField() == null) {
-            return FREE;
-        }
-        if (newCell instanceof ObstacleField || newCell instanceof ObstacleTownField) {
+        Field newCell = SessionManager.getActiveSession().getGame().getCell(newPosition[0], newPosition[1]);
+        if (newCell.getClass().isInstance(ObstacleField.class) || newCell.getClass().isInstance(ObstacleTownField.class)) {
             return OBSTACLE;
         }
         if (newCell instanceof PathField pathField && pathField.getPlayerOnTheField() != null) {
@@ -51,9 +35,6 @@ public final class ActinDefiner {
         }
         if (newCell instanceof PathTownField pathTownField && pathTownField.getPlayerOnTheField() != null) {
             return PLAYER;
-        }
-        if (newCell instanceof SecurityField && ((SecurityField) newCell).getPlayerOnTheField() == null) {
-            return FREE;
         }
         return "";
     }
