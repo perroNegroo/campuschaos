@@ -89,7 +89,7 @@ public class NewMove implements GameOrder {
             return false;
         }
 
-        // NO obstacles on the way
+        // No obstacles on the way
         LegalPath legalPath = new LegalPath();
         Figure chosenFigure = currentplayer.getSpecificFigureOnAction(figureId);
         if (!legalPath.test(chosenFigure, directions)) {
