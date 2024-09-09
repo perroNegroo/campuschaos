@@ -58,6 +58,13 @@ public class Player {
     public Figure removeTheFirstFigureInFigures() {
         return this.figures.remove(0);
     }
+    /**
+     * adds a figure in the list figures.
+     * @param figure that is going to be added in the list figures
+     */
+    public void addFigureInFigures(Figure figure) {
+        this.figures.add(figure);
+    }
 
     /**
      * Retrieves a specific figure that is currently in action, identified by its ID.
