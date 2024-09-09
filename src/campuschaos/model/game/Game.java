@@ -96,6 +96,7 @@ public class Game {
      * @return return a cell from the gameBoard
      */
     public Field getCell(int rowPosition, int colPosition) {
+        //side effect expected
         return gameBoard[rowPosition][colPosition];
     }
 

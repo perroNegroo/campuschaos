@@ -29,12 +29,11 @@ public final class SetFigure {
     public static void setFigureOnTheNewCell(int[] newPosition, String figureId) {
         int newRowPosition = newPosition[0];
         int newColPosition = newPosition[1];
-        //Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
-        //Field newCell = gameBoard[newRowPosition][newColPosition];
         Field newCell = SessionManager.getActiveSession().getGame().getCell(newRowPosition, newColPosition);
         Player currentPlayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
         Figure chosenFigure = currentPlayer.getSpecificFigureOnAction(figureId.toLowerCase());
         chosenFigure.assignRowAndColumnNumber(newRowPosition, newColPosition);
+
         if (newCell instanceof GameField gameField) {
             setPlayerAndFigureOnField(gameField, currentPlayer, chosenFigure);
         }
