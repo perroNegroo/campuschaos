@@ -91,6 +91,21 @@ public class Player {
     }
 
     /**
+     * adds a figure in the list figuresOnAction.
+     * @param figure that is going to be added in the list figures
+     */
+    public void addFigureInFiguresOnAction(Figure figure) {
+        this.figuresOnAction.add(figure);
+    }
+    /**
+     * removes a figure in the list figuresOnAction.
+     * @param figure that is going to be removed in the list figures
+     */
+    public void removeFigureInFiguresOnAction(Figure figure) {
+        this.figuresOnAction.remove(figure);
+    }
+
+    /**
      * Returns the start position of the player.
      *
      * @return start Position Column
