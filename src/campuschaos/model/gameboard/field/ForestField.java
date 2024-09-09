@@ -13,9 +13,9 @@ import java.util.Objects;
  * @author uktup
  */
 public class ForestField implements Field {
-    private final String signature = "f";
+    private static final String SIGNATURE = "f";
 
-    private ArrayList<Figure> figuresInTheForest = new ArrayList<>();
+    private final ArrayList<Figure> figuresInTheForest = new ArrayList<>();
     /**
      * Constructs a {@code ForestField} with the specified signature.
      */
@@ -24,9 +24,9 @@ public class ForestField implements Field {
     @Override
     public String signatureDisplay() {
         if (figuresInTheForest.isEmpty()) {
-            return signature;
+            return SIGNATURE;
         } else {
-            return signature.toUpperCase();
+            return SIGNATURE.toUpperCase();
         }
 
     }
@@ -48,6 +48,14 @@ public class ForestField implements Field {
      */
     public ArrayList<Figure> getFiguresInTheForest() {
         return figuresInTheForest;
+    }
+    /**
+     * add a figure on the figures on forest.
+     *
+     * @param figure figure to be added.
+     */
+    public void addFigureInTheForest(Figure figure) {
+        figuresInTheForest.add(figure);
     }
 
     /**

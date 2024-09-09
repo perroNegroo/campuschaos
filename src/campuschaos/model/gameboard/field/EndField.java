@@ -9,7 +9,7 @@ import campuschaos.model.game.player.figure.Figure;
  * @author uktup
  */
 public class EndField implements Field {
-    private final String signature = "T";
+    private static final String SIGNATURE = "T";
     private Player playerOnTheField = null;
     private boolean isItAWinner = false;
     private Figure figureOnTheField = null;
@@ -22,7 +22,7 @@ public class EndField implements Field {
     @Override
     public String signatureDisplay() {
         if (figureOnTheField == null) {
-            return signature;
+            return SIGNATURE;
         } else {
             return String.valueOf(figureOnTheField.getFigureId().charAt(1));
         }

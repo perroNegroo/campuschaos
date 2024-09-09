@@ -44,7 +44,8 @@ public final class RespawnPlayerExecution {
             Figure figure = ((PathTownField) newCell).getFigureOnTheField();
             ForestField forestField = forestFieldGetter();
             assert forestField != null;
-            forestField.getFiguresInTheForest().add(figure);
+            forestField.addFigureInTheForest(figure);
+            //forestField.getFiguresInTheForest().add(figure);
             figure.assignRowAndColumnNumber(forestRowPosition, forestColPosition);
 
             String playerOnTheCell = ((PathTownField) newCell).getPlayerOnTheField().getPlayerId().toUpperCase();
