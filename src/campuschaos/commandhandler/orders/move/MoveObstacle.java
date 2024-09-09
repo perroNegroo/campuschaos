@@ -28,7 +28,7 @@ public class MoveObstacle implements GameOrder {
 
     @Override
     public boolean argumentsTester(String[] arguments) {
-        if (areArgumentsInBound(arguments)) {
+        if (!areArgumentsInBound(arguments)) {
             return false;
         }
 
