@@ -1,12 +1,12 @@
 package campuschaos.commandhandler.orders.move.newexucute;
 
-import campuschaos.game.player.Player;
-import campuschaos.game.player.figure.Figure;
+import campuschaos.model.game.player.Player;
+import campuschaos.model.game.player.figure.Figure;
 
-import campuschaos.gameboard.field.EndField;
-import campuschaos.gameboard.field.Field;
-import campuschaos.gameboard.field.GameField;
-import campuschaos.program.session.SessionManager;
+import campuschaos.model.gameboard.field.EndField;
+import campuschaos.model.gameboard.field.Field;
+import campuschaos.model.gameboard.field.GameField;
+import campuschaos.model.session.SessionManager;
 
 /**
  * Utility class for setting a game figure on a new cell on the game board.

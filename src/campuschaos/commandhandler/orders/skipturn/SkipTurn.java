@@ -1,10 +1,10 @@
 package campuschaos.commandhandler.orders.skipturn;
 
 import campuschaos.commandhandler.orders.GameOrder;
-import campuschaos.game.player.Player;
-import campuschaos.game.player.figure.Figure;
-import campuschaos.program.session.Session;
-import campuschaos.program.session.SessionManager;
+import campuschaos.model.game.player.Player;
+import campuschaos.model.game.player.figure.Figure;
+import campuschaos.model.session.Session;
+import campuschaos.model.session.SessionManager;
 
 import static campuschaos.commandhandler.orders.skipturn.GameMoveChecker.canMoveWithBFS;
 

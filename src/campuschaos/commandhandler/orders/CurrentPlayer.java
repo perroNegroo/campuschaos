@@ -1,8 +1,8 @@
 package campuschaos.commandhandler.orders;
 
-import campuschaos.game.player.Player;
-import campuschaos.program.session.Session;
-import campuschaos.program.session.SessionManager;
+import campuschaos.model.game.player.Player;
+import campuschaos.model.session.Session;
+import campuschaos.model.session.SessionManager;
 
 /**
  * The {@code CurrentPlayer} class implements the {@code GameOrder} interface,

@@ -1,6 +1,6 @@
 package campuschaos.commandhandler.orders.move.movetests;
 
-import campuschaos.program.session.SessionManager;
+import campuschaos.model.session.SessionManager;
 
 /**
  * The {@code NewObstaclePosition} class implements the {@code MoveTest} interface,

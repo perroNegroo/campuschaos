@@ -1,11 +1,11 @@
 package campuschaos.commandhandler.orders.skipturn;
 
-import campuschaos.game.player.Player;
-import campuschaos.game.player.figure.Figure;
-import campuschaos.gameboard.field.Field;
-import campuschaos.gameboard.field.PathField;
-import campuschaos.gameboard.field.PathTownField;
-import campuschaos.program.session.SessionManager;
+import campuschaos.model.game.player.Player;
+import campuschaos.model.game.player.figure.Figure;
+import campuschaos.model.gameboard.field.Field;
+import campuschaos.model.gameboard.field.PathField;
+import campuschaos.model.gameboard.field.PathTownField;
+import campuschaos.model.session.SessionManager;
 
 import java.util.LinkedList;
 import java.util.Queue;

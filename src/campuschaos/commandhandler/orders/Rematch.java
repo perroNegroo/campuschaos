@@ -1,7 +1,7 @@
 package campuschaos.commandhandler.orders;
 
-import campuschaos.program.session.Session;
-import campuschaos.program.session.SessionManager;
+import campuschaos.model.session.Session;
+import campuschaos.model.session.SessionManager;
 
 /**
  * The {@code Rematch} class implements the {@code GameOrder} interface to handle the

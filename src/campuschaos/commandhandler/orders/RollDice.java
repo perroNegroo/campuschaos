@@ -1,9 +1,9 @@
 package campuschaos.commandhandler.orders;
 
-import campuschaos.game.Game;
-import campuschaos.game.turn.Turn;
-import campuschaos.program.session.Session;
-import campuschaos.program.session.SessionManager;
+import campuschaos.model.game.Game;
+import campuschaos.model.game.turn.Turn;
+import campuschaos.model.session.Session;
+import campuschaos.model.session.SessionManager;
 
 import java.util.Random;
 

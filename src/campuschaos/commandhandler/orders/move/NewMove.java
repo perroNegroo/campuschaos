@@ -3,11 +3,11 @@ package campuschaos.commandhandler.orders.move;
 import campuschaos.commandhandler.orders.GameOrder;
 import campuschaos.commandhandler.orders.move.movetests.LegalPath;
 import campuschaos.commandhandler.orders.move.movetests.ValidDirections;
-import campuschaos.game.player.Player;
-import campuschaos.game.player.figure.Figure;
-import campuschaos.gameboard.field.Field;
-import campuschaos.program.session.Session;
-import campuschaos.program.session.SessionManager;
+import campuschaos.model.game.player.Player;
+import campuschaos.model.game.player.figure.Figure;
+import campuschaos.model.gameboard.field.Field;
+import campuschaos.model.session.Session;
+import campuschaos.model.session.SessionManager;
 
 import java.util.Arrays;
 import java.util.List;

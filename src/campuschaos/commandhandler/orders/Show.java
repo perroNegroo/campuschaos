@@ -1,8 +1,8 @@
 package campuschaos.commandhandler.orders;
 
-import campuschaos.gameboard.field.Field;
-import campuschaos.program.session.Session;
-import campuschaos.program.session.SessionManager;
+import campuschaos.model.gameboard.field.Field;
+import campuschaos.model.session.Session;
+import campuschaos.model.session.SessionManager;
 
 
 /**

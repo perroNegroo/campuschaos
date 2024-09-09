@@ -5,13 +5,13 @@ import campuschaos.commandhandler.orders.GameOrder;
 import campuschaos.commandhandler.orders.move.movetests.NewObstaclePosition;
 import campuschaos.commandhandler.orders.move.movetests.ValidDirections;
 
-import campuschaos.gameboard.field.Field;
-import campuschaos.gameboard.field.ObstacleField;
-import campuschaos.gameboard.field.ObstacleTownField;
-import campuschaos.gameboard.field.PathField;
-import campuschaos.gameboard.field.PathTownField;
-import campuschaos.program.session.Session;
-import campuschaos.program.session.SessionManager;
+import campuschaos.model.gameboard.field.Field;
+import campuschaos.model.gameboard.field.ObstacleField;
+import campuschaos.model.gameboard.field.ObstacleTownField;
+import campuschaos.model.gameboard.field.PathField;
+import campuschaos.model.gameboard.field.PathTownField;
+import campuschaos.model.session.Session;
+import campuschaos.model.session.SessionManager;
 
 
 /**

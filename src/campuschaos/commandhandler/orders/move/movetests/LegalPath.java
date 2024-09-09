@@ -1,8 +1,8 @@
 package campuschaos.commandhandler.orders.move.movetests;
 
-import campuschaos.game.player.figure.Figure;
-import campuschaos.gameboard.field.Field;
-import campuschaos.program.session.SessionManager;
+import campuschaos.model.game.player.figure.Figure;
+import campuschaos.model.gameboard.field.Field;
+import campuschaos.model.session.SessionManager;
 
 import java.util.Arrays;
 import java.util.HashSet;

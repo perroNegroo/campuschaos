@@ -1,10 +1,10 @@
 package campuschaos.commandhandler.orders.move.newexucute;
 
 
-import campuschaos.gameboard.field.Field;
-import campuschaos.gameboard.field.GameField;
-import campuschaos.gameboard.field.StartField;
-import campuschaos.gameboard.field.ForestField;
+import campuschaos.model.gameboard.field.Field;
+import campuschaos.model.gameboard.field.GameField;
+import campuschaos.model.gameboard.field.StartField;
+import campuschaos.model.gameboard.field.ForestField;
 
 /**
  * The {@code StartingCellExecution} class provides a utility method for clearing the player and figure

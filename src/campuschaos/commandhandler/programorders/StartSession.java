@@ -2,15 +2,15 @@ package campuschaos.commandhandler.programorders;
 
 import campuschaos.commandhandler.orders.GameOrder;
 import campuschaos.commandhandler.orders.Show;
-import campuschaos.program.session.Session;
-import campuschaos.program.session.SessionManager;
-import campuschaos.txtmanager.MatrixFromFile;
+import campuschaos.model.session.Session;
+import campuschaos.model.session.SessionManager;
+import campuschaos.model.txtmanager.MatrixFromFile;
 
 import java.io.File;
 import java.util.Set;
 import java.util.regex.Pattern;
 
-import static campuschaos.txtmanager.GameBoardTestManager.gameBoardTester;
+import static campuschaos.model.txtmanager.GameBoardTestManager.gameBoardTester;
 
 /**
  * Command for starting a new game session.

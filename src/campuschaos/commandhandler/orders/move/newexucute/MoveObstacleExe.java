@@ -1,12 +1,12 @@
 package campuschaos.commandhandler.orders.move.newexucute;
 
 
-import campuschaos.gameboard.field.Field;
-import campuschaos.gameboard.field.ObstacleField;
-import campuschaos.gameboard.field.ObstacleTownField;
-import campuschaos.gameboard.field.PathTownField;
-import campuschaos.gameboard.field.PathField;
-import campuschaos.program.session.SessionManager;
+import campuschaos.model.gameboard.field.Field;
+import campuschaos.model.gameboard.field.ObstacleField;
+import campuschaos.model.gameboard.field.ObstacleTownField;
+import campuschaos.model.gameboard.field.PathTownField;
+import campuschaos.model.gameboard.field.PathField;
+import campuschaos.model.session.SessionManager;
 
 /**
  * The {@code MoveObstacleExe} class provides utility methods for changing the type of cell

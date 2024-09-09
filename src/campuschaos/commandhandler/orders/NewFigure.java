@@ -1,12 +1,12 @@
 package campuschaos.commandhandler.orders;
 
-import campuschaos.game.Game;
-import campuschaos.game.player.Player;
-import campuschaos.game.player.figure.Figure;
-import campuschaos.gameboard.field.Field;
-import campuschaos.gameboard.field.StartField;
-import campuschaos.program.session.Session;
-import campuschaos.program.session.SessionManager;
+import campuschaos.model.game.Game;
+import campuschaos.model.game.player.Player;
+import campuschaos.model.game.player.figure.Figure;
+import campuschaos.model.gameboard.field.Field;
+import campuschaos.model.gameboard.field.StartField;
+import campuschaos.model.session.Session;
+import campuschaos.model.session.SessionManager;
 
 
 /**

@@ -1,7 +1,7 @@
 package campuschaos.commandhandler.programorders;
 
 import campuschaos.commandhandler.orders.GameOrder;
-import campuschaos.program.session.SessionManager;
+import campuschaos.model.session.SessionManager;
 
 /**
  * Command for deleting a session from the session manager.
