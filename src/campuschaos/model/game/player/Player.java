@@ -87,7 +87,8 @@ public class Player {
      * @return an {@code ArrayList} of the player's figures that are in action
      */
     public ArrayList<Figure> getFiguresOnAction() {
-        return figuresOnAction;
+        return new ArrayList<Figure>(this.figuresOnAction);
+        //return figuresOnAction;
     }
 
     /**
