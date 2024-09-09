@@ -26,19 +26,17 @@ public final class ActinDefiner {
      * @param newPosition the row position of the cell.
      * @return a {@code String} indicating the action type: "free", "obstacle", "player", or "unknown".
      */
-    public static String actionDefiner(int [] newPosition) {
+    public static void actionDefiner(int [] newPosition) {
         int newRowPosition = newPosition[0];
         int newColPosition = newPosition[1];
         Field newCell = SessionManager.getActiveSession().getGame().getCell(newRowPosition, newColPosition);
 
         if (newCell instanceof ObstacleField || newCell instanceof ObstacleTownField) {
             cellTypeChanger(newPosition);
-            return OBSTACLE;
         }
         if (!newCell.canObstacleorOrPlayerBePLaced()) {
             playerRespawn(newPosition);
-            return PLAYER;
         }
-        return "";
+
     }
 }

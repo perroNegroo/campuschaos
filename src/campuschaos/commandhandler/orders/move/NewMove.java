@@ -47,17 +47,9 @@ public class NewMove implements GameOrder {
 
         int [] newPosition = newPosition(chosenFigure, directions);
 
-        String cellType = actionDefiner(newPosition);
+        actionDefiner(newPosition);
+        setFigureOnTheNewCell(newPosition, figureId);
 
-        switch (cellType) {
-            case OBSTACLE_IN_THE_CELL:
-                //cellTypeChanger(newPosition);
-            case PLAYER_IN_THE_CELL:
-                //playerRespawn(newPosition);
-            default:
-                setFigureOnTheNewCell(newPosition, figureId);
-                break;
-        }
 
         startingCell(oldCell, figureId);
         SessionManager.getActiveSession().getGame().getTurn().setDidThePlayerMoved(true);
