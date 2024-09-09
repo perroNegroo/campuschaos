@@ -8,7 +8,7 @@ import java.util.Set;
  */
 public class TestNoIsolatedField implements Test {
     private static final int MAX_BOUND_ALL_POSSIBLE_NEIGHBORS = 8;
-    private static final Set<String> PERMITTED_CHARACTERS = Set.of(
+    private static final Set<String> PERMITTED_PLAYERS_SIGNATURES = Set.of(
             "a", "b", "c", "d", "e", "g", "h", "i", "j", "k", "l", "m", "n", "q", "r", "s", "u", "v", "w", "x", "y"
     );
     private static final String OBSTACLE_SIGNATURE = "O";
@@ -32,12 +32,12 @@ public class TestNoIsolatedField implements Test {
                 String cell = matrix[i][j];
                 int neighbors = countNeighbors(matrix, i, j);
 
-                // Check conditions based on the cell's value
                 if (cell.equalsIgnoreCase(OBSTACLE_SIGNATURE) || cell.equalsIgnoreCase(PATH_SIGNATURE)) {
                     if (neighbors < 2) {
                         return false;
                     }
-                } else if (PERMITTED_CHARACTERS.contains(cell) || cell.equals(TARGET_SIGNATURE) || cell.equals(SECURITY_SIGNATURE)) {
+                } else if (PERMITTED_PLAYERS_SIGNATURES.contains(cell)
+                        || cell.equals(TARGET_SIGNATURE) || cell.equals(SECURITY_SIGNATURE)) {
                     if (neighbors < 1) {
                         return false;
                     }
@@ -49,11 +49,10 @@ public class TestNoIsolatedField implements Test {
             }
         }
 
-        return true; // All cells meet the required conditions
+        return true;
     }
 
 
-    // Method to count the number of non-empty neighbors for a given cell
     private static int countNeighbors(String[][] matrix, int row, int col) {
         int count = 0;
         final int rows = matrix.length;

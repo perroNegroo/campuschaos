@@ -14,11 +14,11 @@ public class TestForestAndTown implements Test {
     private boolean testForestAndTown(String[][] matrix) {
         TestIsItTown isItTown = new TestIsItTown();
         TestUniqueForestField uniqueForestField = new TestUniqueForestField();
-        TestIsItTownConnected isIttownConnected = new TestIsItTownConnected();
+        TestIsItTownConnected isItTownConnected = new TestIsItTownConnected();
         if (!isItTown.test(matrix) && !uniqueForestField.test(matrix)) {
             return true;
         } else {
-            return isItTown.test(matrix) && isIttownConnected.test(matrix) && uniqueForestField.test(matrix);
+            return isItTown.test(matrix) && isItTownConnected.test(matrix) && uniqueForestField.test(matrix);
         }
     }
 }
