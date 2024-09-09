@@ -49,7 +49,8 @@ public class Player {
      * @return an {@code ArrayList} of the player's figures
      */
     public ArrayList<Figure> getFigures() {
-        return figures;
+        return new ArrayList<>(this.figures);
+        //return figures;
     }
     /**
      * removes the first figure on figure.

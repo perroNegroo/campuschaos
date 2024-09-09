@@ -34,7 +34,6 @@ public final class RespawnPlayerExecution {
             Figure figure = ((PathField) newCell).getFigureOnTheField();
             ((PathField) newCell).getPlayerOnTheField().getFiguresOnAction().remove(figure);
             ((PathField) newCell).getPlayerOnTheField().addFigureInFigures(figure);
-            //((PathField) newCell).getPlayerOnTheField().getFigures().add(figure);
 
             String playerOnTheCell = ((PathField) newCell).getPlayerOnTheField().getPlayerId().toUpperCase();
             System.out.printf(MESSAGE_FORMAT, currentPlayerId, playerOnTheCell);
