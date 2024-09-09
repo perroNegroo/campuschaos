@@ -1,11 +1,13 @@
 package campuschaos.commandhandler.orders.move.newexucute;
 
-
+/*
 import campuschaos.model.gameboard.field.Field;
 import campuschaos.model.gameboard.field.ObstacleField;
 import campuschaos.model.gameboard.field.ObstacleTownField;
 import campuschaos.model.gameboard.field.PathTownField;
 import campuschaos.model.gameboard.field.PathField;
+
+ */
 import campuschaos.model.session.SessionManager;
 
 /**
@@ -27,10 +29,12 @@ public final class MoveObstacleExe {
     public static void cellTypeChanger(int[] newPosition) {
         int newRowPosition = newPosition[0];
         int newColPosition = newPosition[1];
+        SessionManager.getActiveSession().getGame().removeObstacle(newRowPosition, newColPosition);
+        SessionManager.getActiveSession().getGame().getTurn().setObstaclePosition(newRowPosition, newColPosition);
+        SessionManager.getActiveSession().getGame().getTurn().setObstacleDoesNotNeedToBeMoved(false);
+        /*
         Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
         Field newCell = gameBoard[newRowPosition][newColPosition];
-        SessionManager.getActiveSession().getGame().getTurn().setObstacleDoesNotNeedToBeMoved(false);
-
         if (newCell instanceof ObstacleField) {
             SessionManager.getActiveSession().getGame().getTurn().setObstaclePosition(newRowPosition, newColPosition);
             gameBoard[newRowPosition][newColPosition] = new PathField(PATH_FIELD_SIGNATURE);
@@ -39,5 +43,7 @@ public final class MoveObstacleExe {
             SessionManager.getActiveSession().getGame().getTurn().setObstaclePosition(newRowPosition, newColPosition);
             gameBoard[newRowPosition][newColPosition] = new PathTownField(PATH_TOWN_FIELD_SIGNATURE);
         }
+
+         */
     }
 }

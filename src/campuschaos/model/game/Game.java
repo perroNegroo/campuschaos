@@ -8,6 +8,8 @@ import campuschaos.model.gameboard.field.EndField;
 import campuschaos.model.gameboard.field.Field;
 import campuschaos.model.gameboard.field.ObstacleTownField;
 import campuschaos.model.gameboard.field.ObstacleField;
+import campuschaos.model.gameboard.field.PathField;
+import campuschaos.model.gameboard.field.PathTownField;
 import campuschaos.model.session.ActivePlayersIds;
 import campuschaos.model.session.MaxNumberOfPlayersGetter;
 
@@ -115,6 +117,20 @@ public class Game {
             gameBoard[rowPosition][colPosition] = new ObstacleField("O");
         }
     }
+    /**
+     * Changes the cell type to and path-cell-type according if the cell is in the town of not.
+     * @param rowPosition row Position on the game-board
+     * @param colPosition column position on the game-board
+     */
+    public void removeObstacle(int rowPosition, int colPosition) {
+        if (gameBoard[rowPosition][colPosition].isPartOfTheTown()) {
+            gameBoard[rowPosition][colPosition] = new PathTownField("p");
+        } else {
+            gameBoard[rowPosition][colPosition] = new PathField("P");
+        }
+    }
+
+
 
     /**
      * Sets the game board to a new state.
