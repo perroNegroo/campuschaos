@@ -1,6 +1,6 @@
 package campuschaos;
 
-import campuschaos.commandhandler.SupplementCommandHandler;
+import campuschaos.commandhandler.CommandHandler;
 
 /**
  * The main class of the application, which starts the user interface.
@@ -22,8 +22,8 @@ public final class Main {
             System.err.println(ERR_MESSAGE);
             return;
         }
-        SupplementCommandHandler supplementCommandHandler = new SupplementCommandHandler();
+        CommandHandler commandHandler = new CommandHandler();
         System.out.println(WELCOME_MESSAGE);
-        supplementCommandHandler.start();
+        commandHandler.start();
     }
 }

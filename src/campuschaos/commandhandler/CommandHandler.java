@@ -23,7 +23,7 @@ import java.util.Scanner;
  * Handles command input and executes corresponding actions.
  * @author uktup
  */
-public class SupplementCommandHandler {
+public class CommandHandler {
     private static final String COMMAND_HELP = "help";
     private static final String COMMAND_SHOW = "show";
     private static final String COMMAND_REMATCH = "rematch";
