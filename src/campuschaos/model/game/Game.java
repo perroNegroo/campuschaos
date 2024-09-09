@@ -2,9 +2,12 @@ package campuschaos.model.game;
 
 import campuschaos.model.game.player.Player;
 import campuschaos.model.game.turn.Turn;
+
+import campuschaos.model.gameboard.BoardLauncher;
 import campuschaos.model.gameboard.field.EndField;
 import campuschaos.model.gameboard.field.Field;
-import campuschaos.model.gameboard.BoardLauncher;
+import campuschaos.model.gameboard.field.ObstacleTownField;
+import campuschaos.model.gameboard.field.ObstacleField;
 import campuschaos.model.session.ActivePlayersIds;
 import campuschaos.model.session.MaxNumberOfPlayersGetter;
 
@@ -98,6 +101,19 @@ public class Game {
     public Field getCell(int rowPosition, int colPosition) {
         //side effect expected
         return gameBoard[rowPosition][colPosition];
+    }
+
+    /**
+     * Changes the cell type to and obstacle-cell-type according if the cell is in the town of not.
+     * @param rowPosition row Position on the game-board
+     * @param colPosition column position on the game-board
+     */
+    public void setObstacle(int rowPosition, int colPosition) {
+        if (gameBoard[rowPosition][colPosition].isPartOfTheTown()) {
+            gameBoard[rowPosition][colPosition] = new ObstacleTownField("o");
+        } else {
+            gameBoard[rowPosition][colPosition] = new ObstacleField("O");
+        }
     }
 
     /**

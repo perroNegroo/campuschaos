@@ -6,10 +6,6 @@ import campuschaos.commandhandler.orders.move.movetests.NewObstaclePosition;
 import campuschaos.commandhandler.orders.move.movetests.ValidDirections;
 
 import campuschaos.model.gameboard.field.Field;
-import campuschaos.model.gameboard.field.ObstacleField;
-import campuschaos.model.gameboard.field.ObstacleTownField;
-import campuschaos.model.gameboard.field.PathField;
-import campuschaos.model.gameboard.field.PathTownField;
 import campuschaos.model.session.Session;
 import campuschaos.model.session.SessionManager;
 
@@ -63,6 +59,8 @@ public class MoveObstacle implements GameOrder {
     private void obstacleSetter(int [] newPosition) {
         int rowPosition = newPosition[0];
         int colPosition = newPosition[1];
+        SessionManager.getActiveSession().getGame().setObstacle(rowPosition, colPosition);
+        /*
         Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
         if (gameBoard[rowPosition][colPosition] instanceof PathField) {
             gameBoard[rowPosition][colPosition] = new ObstacleField(OBSTACLE_SIGNATURE);
@@ -70,6 +68,7 @@ public class MoveObstacle implements GameOrder {
         if (gameBoard[rowPosition][colPosition] instanceof PathTownField) {
             gameBoard[rowPosition][colPosition] = new ObstacleTownField(OBSTACLE_SIGNATURE.toLowerCase());
         }
+         */
     }
 
 }
