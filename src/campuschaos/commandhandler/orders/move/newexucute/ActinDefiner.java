@@ -24,7 +24,6 @@ public final class ActinDefiner {
      * position on the game board.
      *
      * @param newPosition the row position of the cell.
-     * @return a {@code String} indicating the action type: "free", "obstacle", "player", or "unknown".
      */
     public static void actionDefiner(int [] newPosition) {
         int newRowPosition = newPosition[0];
