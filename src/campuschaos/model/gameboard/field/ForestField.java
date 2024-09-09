@@ -42,14 +42,6 @@ public class ForestField implements Field {
     }
 
     /**
-     * Retrieves the list of figures currently located in the forest.
-     *
-     * @return an {@code ArrayList<Figure>} containing the figures in the forest
-     */
-    public ArrayList<Figure> getFiguresInTheForest() {
-        return figuresInTheForest;
-    }
-    /**
      * add a figure on the figures on forest.
      *
      * @param figure figure to be added.
