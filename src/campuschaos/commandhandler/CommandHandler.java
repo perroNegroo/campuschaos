@@ -10,11 +10,11 @@ import campuschaos.commandhandler.orders.skipturn.SkipTurn;
 import campuschaos.commandhandler.orders.CurrentPlayer;
 import campuschaos.commandhandler.orders.move.NewMove;
 
-import campuschaos.program.orders.DeleteSession;
-import campuschaos.program.orders.ShowSession;
-import campuschaos.program.orders.StartSession;
-import campuschaos.program.orders.SwitchSession;
-import campuschaos.program.orders.Help;
+import campuschaos.commandhandler.programorders.DeleteSession;
+import campuschaos.commandhandler.programorders.ShowSession;
+import campuschaos.commandhandler.programorders.StartSession;
+import campuschaos.commandhandler.programorders.SwitchSession;
+import campuschaos.commandhandler.programorders.Help;
 
 import java.util.Arrays;
 import java.util.Scanner;

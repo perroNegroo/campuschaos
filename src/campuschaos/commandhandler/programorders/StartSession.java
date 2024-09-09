@@ -1,4 +1,4 @@
-package campuschaos.program.orders;
+package campuschaos.commandhandler.programorders;
 
 import campuschaos.commandhandler.orders.GameOrder;
 import campuschaos.commandhandler.orders.Show;
