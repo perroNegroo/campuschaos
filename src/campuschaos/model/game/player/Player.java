@@ -50,7 +50,6 @@ public class Player {
      */
     public ArrayList<Figure> getFigures() {
         return new ArrayList<>(this.figures);
-        //return figures;
     }
     /**
      * removes the first figure on figure.

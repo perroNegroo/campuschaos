@@ -37,7 +37,6 @@ public final class RespawnPlayerExecution {
 
             String playerOnTheCell = ((PathField) newCell).getPlayerOnTheField().getPlayerId().toUpperCase();
             System.out.printf(MESSAGE_FORMAT, currentPlayerId, playerOnTheCell);
-            //System.out.println("Player " + currentPlayerId + " has hit Player " + playerOnTheCell + ".");
 
         }
         if (newCell instanceof PathTownField && ((PathTownField) newCell).getFigureOnTheField() != null) {
