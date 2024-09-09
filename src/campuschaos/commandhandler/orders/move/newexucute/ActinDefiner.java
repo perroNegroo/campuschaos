@@ -14,7 +14,6 @@ import campuschaos.model.session.SessionManager;
  * @author uktup
  */
 public final class ActinDefiner {
-    private static final String FREE = "free";
     private static final String OBSTACLE = "obstacle";
     private static final String PLAYER = "player";
 
