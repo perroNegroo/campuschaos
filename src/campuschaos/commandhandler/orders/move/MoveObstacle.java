@@ -41,9 +41,6 @@ public class MoveObstacle implements GameOrder {
 
         return targetCell.canObstacleBePLaced();
     }
-    private boolean areArgumentsInBound(String[] arguments) {
-        return arguments.length == 2 || arguments.length == MAX_VALID_ARGUMENTS_LENGTH;
-    }
 
     @Override
     public boolean availability() {
@@ -61,6 +58,9 @@ public class MoveObstacle implements GameOrder {
         int rowPosition = newPosition[0];
         int colPosition = newPosition[1];
         SessionManager.getActiveSession().getGame().setObstacle(rowPosition, colPosition);
+    }
+    private boolean areArgumentsInBound(String[] arguments) {
+        return arguments.length == 2 || arguments.length == MAX_VALID_ARGUMENTS_LENGTH;
     }
 
 }
