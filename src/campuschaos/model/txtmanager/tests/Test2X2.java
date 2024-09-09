@@ -6,7 +6,7 @@ package campuschaos.model.txtmanager.tests;
  * @author uktup
  */
 public class Test2X2 implements Test {
-    private static final String SPACE = " ";
+    private static final String EMPTY_CELL_SIGNATURE = " ";
     @Override
     public boolean test(String[][] matrix) {
         return checkMatrix(matrix);
@@ -27,10 +27,9 @@ public class Test2X2 implements Test {
         return true;
     }
     private static boolean hasEmptySpace(String[][] matrix, int row, int col) {
-        final String space = SPACE;
-        return matrix[row][col].equals(space)
-                || matrix[row][col + 1].equals(space)
-                || matrix[row + 1][col].equals(space)
-                || matrix[row + 1][col + 1].equals(space);
+        return matrix[row][col].equals(EMPTY_CELL_SIGNATURE)
+                || matrix[row][col + 1].equals(EMPTY_CELL_SIGNATURE)
+                || matrix[row + 1][col].equals(EMPTY_CELL_SIGNATURE)
+                || matrix[row + 1][col + 1].equals(EMPTY_CELL_SIGNATURE);
     }
 }
