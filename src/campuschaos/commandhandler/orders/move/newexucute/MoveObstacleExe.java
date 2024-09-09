@@ -32,18 +32,5 @@ public final class MoveObstacleExe {
         SessionManager.getActiveSession().getGame().removeObstacle(newRowPosition, newColPosition);
         SessionManager.getActiveSession().getGame().getTurn().setObstaclePosition(newRowPosition, newColPosition);
         SessionManager.getActiveSession().getGame().getTurn().setObstacleDoesNotNeedToBeMoved(false);
-        /*
-        Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
-        Field newCell = gameBoard[newRowPosition][newColPosition];
-        if (newCell instanceof ObstacleField) {
-            SessionManager.getActiveSession().getGame().getTurn().setObstaclePosition(newRowPosition, newColPosition);
-            gameBoard[newRowPosition][newColPosition] = new PathField(PATH_FIELD_SIGNATURE);
-        }
-        if (newCell instanceof ObstacleTownField) {
-            SessionManager.getActiveSession().getGame().getTurn().setObstaclePosition(newRowPosition, newColPosition);
-            gameBoard[newRowPosition][newColPosition] = new PathTownField(PATH_TOWN_FIELD_SIGNATURE);
-        }
-
-         */
     }
 }
