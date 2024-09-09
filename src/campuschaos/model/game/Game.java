@@ -4,7 +4,7 @@ import campuschaos.model.game.player.Player;
 import campuschaos.model.game.turn.Turn;
 import campuschaos.model.gameboard.field.EndField;
 import campuschaos.model.gameboard.field.Field;
-import campuschaos.model.gameboard.fieldmanager.BoardLauncher;
+import campuschaos.model.gameboard.BoardLauncher;
 import campuschaos.model.session.ActivePlayersIds;
 import campuschaos.model.session.MaxNumberOfPlayersGetter;
 

@@ -5,8 +5,8 @@ import campuschaos.model.game.player.figure.Figure;
 import campuschaos.model.session.SessionManager;
 
 /**
- * Represents a starting field in the campuschaos.commandhandler.game board.
- * This field may contain a player or a figure and has specific attributes related to its role in the campuschaos.commandhandler.game.
+ * Represents a starting field in the game board.
+ * This field may contain a player or a figure and has specific attributes related to its role in the game.
  * It implements the {@link Field} interface, providing functionality to display its signature and check its properties.
  * @author uktup
  */

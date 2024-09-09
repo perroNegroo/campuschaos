@@ -10,11 +10,11 @@ import campuschaos.commandhandler.orders.skipturn.SkipTurn;
 import campuschaos.commandhandler.orders.CurrentPlayer;
 import campuschaos.commandhandler.orders.move.NewMove;
 
-import campuschaos.commandhandler.programorders.DeleteSession;
-import campuschaos.commandhandler.programorders.ShowSession;
-import campuschaos.commandhandler.programorders.StartSession;
-import campuschaos.commandhandler.programorders.SwitchSession;
-import campuschaos.commandhandler.programorders.Help;
+import campuschaos.commandhandler.orders.DeleteSession;
+import campuschaos.commandhandler.orders.ShowSession;
+import campuschaos.commandhandler.orders.StartSession;
+import campuschaos.commandhandler.orders.SwitchSession;
+import campuschaos.commandhandler.orders.Help;
 
 import java.util.Arrays;
 import java.util.Scanner;
@@ -53,7 +53,7 @@ public class CommandHandler {
 
         while (true) {
             commandInput = scanner.nextLine().trim();
-            if (COMMAND_QUIT.equalsIgnoreCase(commandInput)) {
+            if (COMMAND_QUIT.equals(commandInput)) {
                 break;
             }
             executeCommand(commandInput);

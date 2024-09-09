@@ -1,4 +1,4 @@
-package campuschaos.model.gameboard.fieldmanager;
+package campuschaos.model.gameboard;
 
 
 import campuschaos.model.gameboard.field.EndField;

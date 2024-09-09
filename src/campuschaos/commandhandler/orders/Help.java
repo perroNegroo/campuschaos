@@ -1,11 +1,5 @@
-package campuschaos.commandhandler.programorders;
+package campuschaos.commandhandler.orders;
 
-import campuschaos.commandhandler.orders.GameOrder;
-import campuschaos.commandhandler.orders.CurrentPlayer;
-import campuschaos.commandhandler.orders.Rematch;
-import campuschaos.commandhandler.orders.RollDice;
-import campuschaos.commandhandler.orders.NewFigure;
-import campuschaos.commandhandler.orders.Show;
 import campuschaos.commandhandler.orders.skipturn.SkipTurn;
 
 import campuschaos.commandhandler.orders.move.MoveObstacle;
