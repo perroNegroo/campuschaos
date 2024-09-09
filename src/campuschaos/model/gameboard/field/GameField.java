@@ -15,6 +15,7 @@ public abstract class GameField implements Field {
     protected String signature;
     protected Player playerOnTheField = null;
     protected Figure figureOnTheField = null;
+    protected boolean isObstacleOnTheField = false;
 
     @Override
     public String signatureDisplay() {
@@ -83,6 +84,30 @@ public abstract class GameField implements Field {
      */
     public void setFigureOnTheField(Figure figureOnTheField) {
         this.figureOnTheField = figureOnTheField;
+    }
+
+    /**
+     *  checks if there is a player on the cell.
+     * @return {@code true} if playerOnTheField is not null
+     */
+    public boolean isPlayerOnTheField() {
+        return playerOnTheField != null;
+    }
+
+    /**
+     * Retrieves if three is an Obstacle on the Field.
+     * @return {@code true} if there is an obstacle
+     */
+    public boolean isObstacleOnTheField() {
+        return isObstacleOnTheField;
+    }
+
+    /**
+     * Sets true or false if there is an Obstacle on the Field.
+     * @param obstacleOnTheField represents if there is an Obstacle on the field.
+     */
+    public void setObstacleOnTheField(boolean obstacleOnTheField) {
+        isObstacleOnTheField = obstacleOnTheField;
     }
 
 }
