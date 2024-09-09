@@ -9,7 +9,7 @@ import java.util.HashMap;
  */
 public final class SessionManager {
 
-    private static HashMap<String, Session> sessions = new HashMap<>();
+    private static final HashMap<String, Session> SESSIONS = new HashMap<>();
     private static Session activeSession;
     private static int numberOfCreatedSessions = 0;
 
@@ -37,7 +37,7 @@ public final class SessionManager {
      * @return the map of session IDs to {@code Session} objects
      */
     public static HashMap<String, Session> getSessions() {
-        return sessions;
+        return SESSIONS;
     }
 
     /**
@@ -47,7 +47,7 @@ public final class SessionManager {
      * @param session the {@code Session} object to be added
      */
     public static void setSession(String key, Session session) {
-        sessions.put(key, session);
+        SESSIONS.put(key, session);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class SessionManager {
      * @param key the session ID to be removed
      */
     public static void deleteSession(String key) {
-        sessions.remove(key);
+        SESSIONS.remove(key);
     }
 
     /**
