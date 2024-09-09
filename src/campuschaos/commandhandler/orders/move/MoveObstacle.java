@@ -43,7 +43,6 @@ public class MoveObstacle implements GameOrder {
         }
 
         int[] targetPosition = new NewObstaclePosition().valid(arguments);
-
         Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
         Field targetCell = gameBoard[targetPosition[0]][targetPosition[1]];
         if (!targetCell.isItAccessible()) {

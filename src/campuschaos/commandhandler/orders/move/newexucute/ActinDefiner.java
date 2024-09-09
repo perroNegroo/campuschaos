@@ -46,10 +46,10 @@ public final class ActinDefiner {
         if (newCell instanceof ObstacleField || newCell instanceof ObstacleTownField) {
             return OBSTACLE;
         }
-        if (newCell instanceof PathField && ((PathField) newCell).getPlayerOnTheField() != null) {
+        if (newCell instanceof PathField pathField && pathField.getPlayerOnTheField() != null) {
             return PLAYER;
         }
-        if (newCell instanceof PathTownField && ((PathTownField) newCell).getPlayerOnTheField() != null) {
+        if (newCell instanceof PathTownField pathTownField && pathTownField.getPlayerOnTheField() != null) {
             return PLAYER;
         }
         if (newCell instanceof SecurityField && ((SecurityField) newCell).getPlayerOnTheField() == null) {
