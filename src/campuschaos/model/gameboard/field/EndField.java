@@ -39,6 +39,12 @@ public class EndField implements Field {
         return true;
     }
 
+    @Override
+    public boolean canObstacleBePLaced() {
+        return false;
+    }
+
+
 
     /**
      * Checks whether this end field represents a winning position.

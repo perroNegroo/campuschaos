@@ -41,6 +41,11 @@ public class ForestField implements Field {
         return false;
     }
 
+    @Override
+    public boolean canObstacleBePLaced() {
+        return false;
+    }
+
     /**
      * add a figure on the figures on forest.
      *

@@ -28,4 +28,9 @@ public class StartField extends GameField {
     public boolean isItAccessible() {
         return false;
     }
+
+    @Override
+    public boolean canObstacleBePLaced() {
+        return false;
+    }
 }

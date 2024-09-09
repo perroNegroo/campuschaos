@@ -26,4 +26,9 @@ public class ObstacleTownField extends GameField {
     public boolean isItAccessible() {
         return true;
     }
+
+    @Override
+    public boolean canObstacleBePLaced() {
+        return false;
+    }
 }

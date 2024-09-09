@@ -26,4 +26,9 @@ public class EmptyField implements Field {
     public boolean isItAccessible() {
         return false;
     }
+
+    @Override
+    public boolean canObstacleBePLaced() {
+        return false;
+    }
 }

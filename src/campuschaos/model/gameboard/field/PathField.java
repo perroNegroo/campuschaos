@@ -26,4 +26,9 @@ public class PathField extends GameField {
     public boolean isItAccessible() {
         return true;
     }
+
+    @Override
+    public boolean canObstacleBePLaced() {
+        return playerOnTheField == null;
+    }
 }
