@@ -1,4 +1,4 @@
-package campuschaos.game.orders;
+package campuschaos.commandhandler.orders;
 
 /**
  * The {@code GameOrder} interface defines the structure for executing game commands

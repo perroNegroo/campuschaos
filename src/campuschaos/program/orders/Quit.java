@@ -1,6 +1,6 @@
 package campuschaos.program.orders;
 
-import campuschaos.game.orders.GameOrder;
+import campuschaos.commandhandler.orders.GameOrder;
 
 /**
  * This class implements the order quit, that cuts the game at any moment

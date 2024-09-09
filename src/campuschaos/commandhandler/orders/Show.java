@@ -1,4 +1,4 @@
-package campuschaos.game.orders;
+package campuschaos.commandhandler.orders;
 
 import campuschaos.gameboard.field.Field;
 import campuschaos.program.session.Session;

@@ -1,4 +1,4 @@
-package campuschaos.game.orders.move.newexucute;
+package campuschaos.commandhandler.orders.move.newexucute;
 
 import campuschaos.gameboard.field.Field;
 import campuschaos.gameboard.field.PathField;

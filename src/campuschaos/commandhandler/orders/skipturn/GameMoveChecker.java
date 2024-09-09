@@ -1,4 +1,4 @@
-package campuschaos.game.orders.skipturn;
+package campuschaos.commandhandler.orders.skipturn;
 
 import campuschaos.game.player.Player;
 import campuschaos.game.player.figure.Figure;

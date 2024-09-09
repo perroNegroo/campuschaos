@@ -1,4 +1,4 @@
-package campuschaos.game.orders;
+package campuschaos.commandhandler.orders;
 
 import campuschaos.game.Game;
 import campuschaos.game.turn.Turn;

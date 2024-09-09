@@ -1,9 +1,9 @@
-package campuschaos.game.orders.move;
+package campuschaos.commandhandler.orders.move;
 
 
-import campuschaos.game.orders.GameOrder;
-import campuschaos.game.orders.move.movetests.NewObstaclePosition;
-import campuschaos.game.orders.move.movetests.ValidDirections;
+import campuschaos.commandhandler.orders.GameOrder;
+import campuschaos.commandhandler.orders.move.movetests.NewObstaclePosition;
+import campuschaos.commandhandler.orders.move.movetests.ValidDirections;
 
 import campuschaos.gameboard.field.Field;
 import campuschaos.gameboard.field.ObstacleField;

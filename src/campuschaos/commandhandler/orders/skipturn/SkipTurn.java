@@ -1,12 +1,12 @@
-package campuschaos.game.orders.skipturn;
+package campuschaos.commandhandler.orders.skipturn;
 
-import campuschaos.game.orders.GameOrder;
+import campuschaos.commandhandler.orders.GameOrder;
 import campuschaos.game.player.Player;
 import campuschaos.game.player.figure.Figure;
 import campuschaos.program.session.Session;
 import campuschaos.program.session.SessionManager;
 
-import static campuschaos.game.orders.skipturn.GameMoveChecker.canMoveWithBFS;
+import static campuschaos.commandhandler.orders.skipturn.GameMoveChecker.canMoveWithBFS;
 
 /**
  * The {@code SkipTurn} class implements the {@code GameOrder} interface to handle

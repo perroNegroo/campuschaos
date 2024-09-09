@@ -1,8 +1,8 @@
-package campuschaos.game.orders.move;
+package campuschaos.commandhandler.orders.move;
 
-import campuschaos.game.orders.GameOrder;
-import campuschaos.game.orders.move.movetests.LegalPath;
-import campuschaos.game.orders.move.movetests.ValidDirections;
+import campuschaos.commandhandler.orders.GameOrder;
+import campuschaos.commandhandler.orders.move.movetests.LegalPath;
+import campuschaos.commandhandler.orders.move.movetests.ValidDirections;
 import campuschaos.game.player.Player;
 import campuschaos.game.player.figure.Figure;
 import campuschaos.gameboard.field.Field;
@@ -13,11 +13,11 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 
-import static campuschaos.game.orders.move.newexucute.RespawnPlayerExecution.playerRespawn;
-import static campuschaos.game.orders.move.newexucute.StartingCellExecution.startingCell;
-import static campuschaos.game.orders.move.newexucute.ActinDefiner.actionDefiner;
-import static campuschaos.game.orders.move.newexucute.MoveObstacleExe.cellTypeChanger;
-import static campuschaos.game.orders.move.newexucute.SetFigure.setFigureOnTheNewCell;
+import static campuschaos.commandhandler.orders.move.newexucute.RespawnPlayerExecution.playerRespawn;
+import static campuschaos.commandhandler.orders.move.newexucute.StartingCellExecution.startingCell;
+import static campuschaos.commandhandler.orders.move.newexucute.ActinDefiner.actionDefiner;
+import static campuschaos.commandhandler.orders.move.newexucute.MoveObstacleExe.cellTypeChanger;
+import static campuschaos.commandhandler.orders.move.newexucute.SetFigure.setFigureOnTheNewCell;
 
 /**
  * The {@code NewMove} class implements the {@code GameOrder} interface and

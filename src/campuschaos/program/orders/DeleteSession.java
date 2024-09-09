@@ -1,6 +1,6 @@
 package campuschaos.program.orders;
 
-import campuschaos.game.orders.GameOrder;
+import campuschaos.commandhandler.orders.GameOrder;
 import campuschaos.program.session.SessionManager;
 
 /**

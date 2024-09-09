@@ -1,4 +1,4 @@
-package campuschaos.game.orders.move.movetests;
+package campuschaos.commandhandler.orders.move.movetests;
 
 /**
  * The {@code MoveTest} interface defines a contract for validating a move or action.

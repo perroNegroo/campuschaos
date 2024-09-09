@@ -1,7 +1,7 @@
 package campuschaos.program.orders;
 
-import campuschaos.game.orders.GameOrder;
-import campuschaos.game.orders.Show;
+import campuschaos.commandhandler.orders.GameOrder;
+import campuschaos.commandhandler.orders.Show;
 import campuschaos.program.session.Session;
 import campuschaos.program.session.SessionManager;
 import campuschaos.txtmanager.MatrixFromFile;

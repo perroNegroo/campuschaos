@@ -1,14 +1,14 @@
 package campuschaos.commandhandler;
 
-import campuschaos.game.orders.GameOrder;
-import campuschaos.game.orders.Show;
-import campuschaos.game.orders.Rematch;
-import campuschaos.game.orders.RollDice;
-import campuschaos.game.orders.move.MoveObstacle;
-import campuschaos.game.orders.NewFigure;
-import campuschaos.game.orders.skipturn.SkipTurn;
-import campuschaos.game.orders.CurrentPlayer;
-import campuschaos.game.orders.move.NewMove;
+import campuschaos.commandhandler.orders.GameOrder;
+import campuschaos.commandhandler.orders.Show;
+import campuschaos.commandhandler.orders.Rematch;
+import campuschaos.commandhandler.orders.RollDice;
+import campuschaos.commandhandler.orders.move.MoveObstacle;
+import campuschaos.commandhandler.orders.NewFigure;
+import campuschaos.commandhandler.orders.skipturn.SkipTurn;
+import campuschaos.commandhandler.orders.CurrentPlayer;
+import campuschaos.commandhandler.orders.move.NewMove;
 
 import campuschaos.program.orders.DeleteSession;
 import campuschaos.program.orders.ShowSession;

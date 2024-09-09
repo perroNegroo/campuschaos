@@ -1,4 +1,4 @@
-package campuschaos.game.orders.move.movetests;
+package campuschaos.commandhandler.orders.move.movetests;
 
 import campuschaos.program.session.SessionManager;
 
