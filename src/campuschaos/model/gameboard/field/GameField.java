@@ -37,7 +37,7 @@ public abstract class GameField implements Field {
     public abstract boolean isItAccessible();
 
     @Override
-    public abstract boolean canObstacleBePLaced();
+    public abstract boolean canObstacleorOrPlayerBePLaced();
     @Override
     public abstract boolean isPartOfTheTown();
 

@@ -33,7 +33,7 @@ public interface Field {
      * Determines if an obstacle can be placed or not.
      * @return {@code true} if the field is accessible; {@code false} otherwise
      */
-    boolean canObstacleBePLaced();
+    boolean canObstacleorOrPlayerBePLaced();
 
     /**
      * Determines if a cell is part of the town.

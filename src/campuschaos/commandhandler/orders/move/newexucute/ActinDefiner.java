@@ -34,12 +34,17 @@ public final class ActinDefiner {
         if (newCell instanceof ObstacleField || newCell instanceof ObstacleTownField) {
             return OBSTACLE;
         }
+        if (!newCell.canObstacleorOrPlayerBePLaced()) {
+            return PLAYER;
+        }
+        /*
         if (newCell instanceof PathField pathField && pathField.getPlayerOnTheField() != null) {
             return PLAYER;
         }
         if (newCell instanceof PathTownField pathTownField && pathTownField.getPlayerOnTheField() != null) {
             return PLAYER;
         }
+         */
         return "";
     }
 }

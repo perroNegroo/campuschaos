@@ -28,7 +28,7 @@ public class SecurityField extends GameField {
     }
 
     @Override
-    public boolean canObstacleBePLaced() {
+    public boolean canObstacleorOrPlayerBePLaced() {
         return false;
     }
 
