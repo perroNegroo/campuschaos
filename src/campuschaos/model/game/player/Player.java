@@ -51,6 +51,13 @@ public class Player {
     public ArrayList<Figure> getFigures() {
         return figures;
     }
+    /**
+     * removes the first figure on figure.
+     * @return deletes and return the first figure in figures
+     */
+    public Figure removeTheFirstFigureInFigures() {
+        return this.figures.remove(0);
+    }
 
     /**
      * Retrieves a specific figure that is currently in action, identified by its ID.

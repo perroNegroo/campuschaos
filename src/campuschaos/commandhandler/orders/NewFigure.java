@@ -57,7 +57,8 @@ public class NewFigure implements GameOrder {
         if (player.getFigures().isEmpty()) {
             return null;
         }
-        return player.getFigures().remove(0);
+        return player.removeTheFirstFigureInFigures();
+        //return player.getFigures().remove(0);
     }
     private void placeFigureOnBoard(Figure figure, Player player, Field[][] gameBoard) {
         int row = figure.getRowNumberStartPosition();
