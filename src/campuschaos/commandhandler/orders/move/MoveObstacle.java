@@ -44,20 +44,8 @@ public class MoveObstacle implements GameOrder {
 
         int[] targetPosition = new NewObstaclePosition().valid(arguments);
         Field targetCell = SessionManager.getActiveSession().getGame().getCell(targetPosition[0], targetPosition[1]);
-        if (!targetCell.isItAccessible()) {
-            return false;
-        }
 
-
-        if (!(targetCell instanceof PathField) && !(targetCell instanceof PathTownField)) {
-            return false;
-        }
-
-        if (targetCell instanceof PathField pathField && pathField.getPlayerOnTheField() != null) {
-            return false;
-        }
-
-        return !(targetCell instanceof PathTownField pathTownField) || pathTownField.getPlayerOnTheField() == null;
+        return targetCell.canObstacleBePLaced();
     }
 
     @Override
@@ -83,10 +71,5 @@ public class MoveObstacle implements GameOrder {
             gameBoard[rowPosition][colPosition] = new ObstacleTownField(OBSTACLE_SIGNATURE.toLowerCase());
         }
     }
-
-
-
-
-
 
 }
