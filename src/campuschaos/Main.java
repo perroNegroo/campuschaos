@@ -1,6 +1,6 @@
 package campuschaos;
 
-import campuschaos.commandhandler.CommandHandler;
+import campuschaos.command.CommandHandler;
 
 /**
  * The main class of the application, which starts the user interface.
