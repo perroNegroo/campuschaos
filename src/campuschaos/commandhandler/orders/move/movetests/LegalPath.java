@@ -19,7 +19,6 @@ public class LegalPath {
     private static final String DOWN = "down";
     private static final String LEFT = "left";
     private static final String RIGHT = "right";
-    private static final String ERR_INVALID_DIRECTIONS = "Invalid direction: ";
     private final Set<List<Integer>> coordinatesMoves = new HashSet<>();
 
     /**
@@ -43,7 +42,6 @@ public class LegalPath {
                 break;
             }
 
-            //Direction direction = Direction.fromString(directions[i + 1]);
             int numberOfSteps = parseInteger(directions[i]);
 
             if (stepsTaken + numberOfSteps == maxSteps) {
@@ -139,19 +137,6 @@ public class LegalPath {
      */
     public Set<List<Integer>> getCoordinatesMoves() {
         return coordinatesMoves;
-    }
-    private enum Direction {
-        UP, DOWN, LEFT, RIGHT;
-
-        public static Direction fromString(String direction) {
-            return switch (direction.toLowerCase()) {
-                case LegalPath.UP -> UP;
-                case LegalPath.DOWN -> DOWN;
-                case LegalPath.LEFT -> LEFT;
-                case LegalPath.RIGHT -> RIGHT;
-                default -> throw new IllegalArgumentException(ERR_INVALID_DIRECTIONS + direction);
-            };
-        }
     }
 
 }
