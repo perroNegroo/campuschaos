@@ -44,7 +44,7 @@ public final class RespawnPlayerExecution {
         if (newCell instanceof PathTownField && ((PathTownField) newCell).getFigureOnTheField() != null) {
             Figure figure = ((PathTownField) newCell).getFigureOnTheField();
             ForestField forestField = forestFieldGetter();
-            assert forestField != null;
+
             forestField.addFigureInTheForest(figure);
             figure.assignRowAndColumnNumber(forestRowPosition, forestColPosition);
 
@@ -72,6 +72,6 @@ public final class RespawnPlayerExecution {
             }
             rowNumber++;
         }
-        return null;
+        return new ForestField();
     }
 }
