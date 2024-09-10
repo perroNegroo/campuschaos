@@ -12,7 +12,7 @@ import campuschaos.model.session.SessionManager;
  * @author uktup
  */
 public class Show implements GameOrder {
-    private static final String SPACE = " ";
+    private static final String EMPTY_CELL_SIGNATURE = " ";
 
     @Override
     public void execute(String[] arguments) {
@@ -50,7 +50,7 @@ public class Show implements GameOrder {
     private String keepLeadingSpaces(String input) {
         int leadingSpaces = countLeadingSpaces(input);
         String trimmedString = input.trim();
-        return SPACE.repeat(leadingSpaces) + trimmedString;
+        return EMPTY_CELL_SIGNATURE.repeat(leadingSpaces) + trimmedString;
     }
 
     private int countLeadingSpaces(String input) {
