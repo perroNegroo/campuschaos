@@ -50,7 +50,6 @@ public final class SetFigure {
     }
 
     private static void handleWinningCondition(EndField endField, Player player, Figure figure) {
-        //endField.setPlayerOnTheField(player);
         endField.setFigureOnTheField(figure);
         endField.setItAWinner(true);
         SessionManager.getActiveSession().getGame().getTurn().setDidSomeoneWin(true);
