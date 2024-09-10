@@ -42,7 +42,7 @@ public class ForestField implements Field {
     }
 
     @Override
-    public boolean canObstacleorOrPlayerBePLaced() {
+    public boolean canObstacleOrPlayerBePLaced() {
         return false;
     }
 

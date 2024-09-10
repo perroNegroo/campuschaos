@@ -28,7 +28,7 @@ public class PathField extends GameField {
     }
 
     @Override
-    public boolean canObstacleorOrPlayerBePLaced() {
+    public boolean canObstacleOrPlayerBePLaced() {
         return playerOnTheField == null;
     }
 

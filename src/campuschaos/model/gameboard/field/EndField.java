@@ -38,7 +38,7 @@ public class EndField implements Field {
     }
 
     @Override
-    public boolean canObstacleorOrPlayerBePLaced() {
+    public boolean canObstacleOrPlayerBePLaced() {
         return false;
     }
 

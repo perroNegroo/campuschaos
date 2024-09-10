@@ -28,7 +28,7 @@ public class EmptyField implements Field {
     }
 
     @Override
-    public boolean canObstacleorOrPlayerBePLaced() {
+    public boolean canObstacleOrPlayerBePLaced() {
         return false;
     }
 

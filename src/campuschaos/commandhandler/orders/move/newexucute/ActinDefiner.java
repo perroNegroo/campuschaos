@@ -28,7 +28,7 @@ public final class ActinDefiner {
         if (newCell.isItAccessible() && !newCell.isItJumpable()) {
             cellTypeChanger(newPosition);
         }
-        if (!newCell.canObstacleorOrPlayerBePLaced()) {
+        if (!newCell.canObstacleOrPlayerBePLaced()) {
             playerRespawn(newPosition);
         }
 
