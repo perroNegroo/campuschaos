@@ -11,7 +11,6 @@ import java.util.Arrays;
 public class Turn {
 
     private boolean didSomeoneWin = false;
-    private boolean isTurnCompleted = false;
     private boolean obstacleDoesNotNeedToBeMoved = true;
     private boolean didTheDieRolled = false;
     private boolean didThePlayerMoved = false;
@@ -47,11 +46,7 @@ public class Turn {
      * @return {@code true} if the turn is completed, {@code false} otherwise
      */
     public boolean isTurnCompleted() {
-        if (didTheDieRolled && didThePlayerMoved && obstacleDoesNotNeedToBeMoved) {
-            isTurnCompleted = true;
-            return true;
-        }
-        return false;
+        return didTheDieRolled && didThePlayerMoved && obstacleDoesNotNeedToBeMoved;
     }
 
     /**
@@ -60,29 +55,10 @@ public class Turn {
      */
     public void turnReset() {
         this.dieValue = null;
-        this.isTurnCompleted = false;
         this.obstacleDoesNotNeedToBeMoved = true;
         this.didTheDieRolled = false;
         this.didThePlayerMoved = false;
         this.obstaclePosition = new Integer[] {null, null};
-    }
-
-    /**
-     * Returns whether the turn is completed.
-     *
-     * @return {@code true} if the turn is completed, {@code false} otherwise
-     */
-    public boolean isIsTurnCompleted() {
-        return isTurnCompleted;
-    }
-
-    /**
-     * Sets the turn completion status.
-     *
-     * @param isTurnCompleted the new turn completion status
-     */
-    public void setIsTurnCompleted(boolean isTurnCompleted) {
-        this.isTurnCompleted = isTurnCompleted;
     }
 
     /**
