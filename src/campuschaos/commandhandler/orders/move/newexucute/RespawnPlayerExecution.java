@@ -30,7 +30,6 @@ public final class RespawnPlayerExecution {
 
         if (newCell.getClass().equals(PathField.class)) {
             pathFielHandler((PathField) newCell, currentPlayerId);
-
         }
         if (newCell.getClass().equals(PathTownField.class)) {
             pathTownHandler((PathTownField) newCell, currentPlayerId);
