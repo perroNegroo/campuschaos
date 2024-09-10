@@ -24,6 +24,10 @@ import java.util.TreeSet;
  */
 public class Game {
     private static final String TURN_MESSAGE_FORMAT = "It's player %s's turn.%n";
+    private static final String PATH_FIELD_SIGNATURE = "P";
+    private static final String PATH_TOWN_FIELD_SIGNATURE = "p";
+    private static final String OBSTACLE_FIELD_SIGNATURE = "O";
+    private static final String OBSTACLE_TOWN_FIELD_SIGNATURE = "o";
     private final HashMap<String, Player> players;
     private final Field[][] gameBoard;
     private final int numberOfPlayers;
@@ -115,9 +119,9 @@ public class Game {
      */
     public void setObstacle(int rowPosition, int colPosition) {
         if (gameBoard[rowPosition][colPosition].isPartOfTheTown()) {
-            gameBoard[rowPosition][colPosition] = new ObstacleTownField("o");
+            gameBoard[rowPosition][colPosition] = new ObstacleTownField(OBSTACLE_TOWN_FIELD_SIGNATURE);
         } else {
-            gameBoard[rowPosition][colPosition] = new ObstacleField("O");
+            gameBoard[rowPosition][colPosition] = new ObstacleField(OBSTACLE_FIELD_SIGNATURE);
         }
     }
     /**
@@ -127,9 +131,9 @@ public class Game {
      */
     public void removeObstacle(int rowPosition, int colPosition) {
         if (gameBoard[rowPosition][colPosition].isPartOfTheTown()) {
-            gameBoard[rowPosition][colPosition] = new PathTownField("p");
+            gameBoard[rowPosition][colPosition] = new PathTownField(PATH_TOWN_FIELD_SIGNATURE);
         } else {
-            gameBoard[rowPosition][colPosition] = new PathField("P");
+            gameBoard[rowPosition][colPosition] = new PathField(PATH_FIELD_SIGNATURE);
         }
     }
 
