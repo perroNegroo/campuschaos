@@ -1,7 +1,6 @@
 package campuschaos.commandhandler.orders.skipturn;
 
 import campuschaos.model.game.player.Player;
-import campuschaos.model.game.player.figure.Figure;
 import campuschaos.model.gameboard.field.Field;
 import campuschaos.model.gameboard.field.PathField;
 import campuschaos.model.gameboard.field.PathTownField;
