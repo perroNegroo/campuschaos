@@ -69,7 +69,7 @@ public class LegalPath {
 
     private boolean validateMovement(String direction, int numberOfSteps, Field[][] gameBoard, int startRow, int startColumn) {
         for (int step = 1; step <= numberOfSteps; step++) {
-            int[] newPosition = updatePosition(direction, startRow, startColumn, step);
+            int[] newPosition = updatedPosition(direction, startRow, startColumn, step);
 
             int newRow = newPosition[0];
             int newColumn = newPosition[1];
@@ -84,10 +84,18 @@ public class LegalPath {
     }
 
     private int[] calculateNewPosition(String direction, int numberOfSteps, int row, int column) {
-        return updatePosition(direction, row, column, numberOfSteps);
+        return updatedPosition(direction, row, column, numberOfSteps);
     }
 
-    private int[] updatePosition(String direction, int row, int column, int steps) {
+    /**
+     * this method calculates the relative position according to the given direction.
+     * @param direction direction to move
+     * @param row current row position
+     * @param column current column position
+     * @param steps number of steps taken in the given direction
+     * @return the relative position according to the given direction
+     */
+    public static int[] updatedPosition(String direction, int row, int column, int steps) {
         int newRow = row;
         int newColumn = column;
 

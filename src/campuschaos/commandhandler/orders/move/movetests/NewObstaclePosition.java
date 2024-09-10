@@ -2,6 +2,8 @@ package campuschaos.commandhandler.orders.move.movetests;
 
 import campuschaos.model.session.SessionManager;
 
+import static campuschaos.commandhandler.orders.move.movetests.LegalPath.updatedPosition;
+
 /**
  * The {@code NewObstaclePosition} class implements the {@code MoveTest} interface,
  * providing a method to calculate the new position of an obstacle based on a series of directions.
@@ -23,6 +25,7 @@ public class NewObstaclePosition implements MoveTest {
         for (int index = 0; index < directions.length; index += 2) {
             String direction = directions[index + 1];
             int numberOfSteps = parseInteger(directions[index]);
+            /*
             switch (direction) {
                 case UP:
                     targetObstacleRowPosition -= numberOfSteps;
@@ -39,6 +42,12 @@ public class NewObstaclePosition implements MoveTest {
                 default:
                     break;
             }
+             */
+
+            int[] targetObstaclePosition = updatedPosition(direction, targetObstacleRowPosition, targetObstacleColPosition, numberOfSteps);
+            targetObstacleRowPosition = targetObstaclePosition[0];
+            targetObstacleColPosition = targetObstaclePosition[1];
+
         }
         return new int[] {targetObstacleRowPosition, targetObstacleColPosition};
     }
