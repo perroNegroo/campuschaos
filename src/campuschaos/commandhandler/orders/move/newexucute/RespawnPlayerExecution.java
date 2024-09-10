@@ -28,7 +28,7 @@ public final class RespawnPlayerExecution {
         Field newCell = SessionManager.getActiveSession().getGame().getCell(newRowValue, newColValue);
         String currentPlayerId = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
 
-        if (newCell.getClass().isInstance(PathField.class) && newCell.canObstacleorOrPlayerBePLaced()) {
+        if (newCell.getClass().isInstance(PathField.class)) {
             pathFielHandler((PathField) newCell, currentPlayerId);
             return;
 
@@ -62,10 +62,26 @@ public final class RespawnPlayerExecution {
 
     }
     private static void pathFielHandler(PathField pathField, String currentPlayerId) {
+        if (pathField.getPlayerOnTheField() == null) {
+            return;
+        }
         Figure figure = pathField.getFigureOnTheField();
         pathField.getPlayerOnTheField().removeFigureInFiguresOnAction(figure);
         pathField.getPlayerOnTheField().addFigureInFigures(figure);
         String playerOnTheCell = pathField.getPlayerOnTheField().getPlayerId().toUpperCase();
+        System.out.printf(MESSAGE_FORMAT, currentPlayerId, playerOnTheCell);
+    }
+    private static void pathTownHandler(PathTownField pathTownField, String currentPlayerId) {
+        if (pathTownField.getPlayerOnTheField() != null) {
+            return;
+        }
+        Figure figure = pathTownField.getFigureOnTheField();
+        ForestField forestField = forestFieldGetter();
+
+        forestField.addFigureInTheForest(figure);
+        figure.assignRowAndColumnNumber(forestRowPosition, forestColPosition);
+
+        String playerOnTheCell = pathTownField.getPlayerOnTheField().getPlayerId().toUpperCase();
         System.out.printf(MESSAGE_FORMAT, currentPlayerId, playerOnTheCell);
     }
 
