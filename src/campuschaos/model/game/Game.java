@@ -80,11 +80,6 @@ public class Game {
                 if (cell.getClass().equals(EndField.class)) {
                     return !((EndField) cell).isItAWinner();
                 }
-                /*
-                if (cell instanceof EndField) {
-                    return !((EndField) cell).isItAWinner();
-                }
-                 */
             }
         }
         return false;
