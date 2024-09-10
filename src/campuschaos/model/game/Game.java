@@ -84,6 +84,18 @@ public class Game {
         }
         return false;
     }
+    /**
+     * Returns a copy of the game-board.
+     *
+     * @return a 2D array representing the game-board
+     */
+    public Field[][] getGameBoardCopy() {
+        Field[][] gridCopy = new Field[gameBoard.length][gameBoard[0].length];
+        for (int i = 0; i < gameBoard.length; i++) {
+            System.arraycopy(gameBoard[i], 0, gridCopy[i], 0, gameBoard[0].length);
+        }
+        return gridCopy;
+    }
 
     /**
      * Returns the current state of the game-board.

@@ -44,7 +44,7 @@ public final class GameMoveChecker {
      * @return true if the figure can move based on the dice value, false otherwise
      */
     public static boolean canMoveWithBFS(Figure figure, int startRow, int startCol) {
-        Field[][] board = SessionManager.getActiveSession().getGame().getGameBoard();
+        Field[][] board = SessionManager.getActiveSession().getGame().getGameBoardCopy();
         int diceValue = SessionManager.getActiveSession().getGame().getTurn().getDieValue();
         int numRows = board.length;
         int numCols = board[0].length;
