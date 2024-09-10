@@ -17,9 +17,9 @@ import java.util.List;
 public class ShowSession implements GameOrder {
     private static final String ACTIVE_SESSION_INDICATOR = "*";
     private static final String INACTIVE_SESSION_INDICATOR = "";
-    private static final String FORMAT = "%s%s -> Players: %s | Map: %s%s%n";
+    private static final String FORMAT_SHOW_SESSION = "%s%s -> Players: %s | Map: %s%s%n";
     private static final String SEED = " | Seed: ";
-    private static final String DELIMITER = ",";
+    private static final String PLAYERS_DELIMITER = ",";
     private static final String ERR_MESSAGE = "Error, there are more give arguments than allowed";
 
     @Override
@@ -42,12 +42,12 @@ public class ShowSession implements GameOrder {
 
     private void showSession(String id) {
         Session session = SessionManager.getSessions().get(id);
-        String players = String.join(DELIMITER, session.getPlayersId()).toUpperCase();
+        String players = String.join(PLAYERS_DELIMITER, session.getPlayersId()).toUpperCase();
         String mapPath = session.getMapPath();
         Long seed = session.getSeed();
         boolean isActiveSession = session.equals(SessionManager.getActiveSession());
 
-        System.out.printf(FORMAT,
+        System.out.printf(FORMAT_SHOW_SESSION,
                 id,
                 isActiveSession ? ACTIVE_SESSION_INDICATOR : INACTIVE_SESSION_INDICATOR,
                 players,
