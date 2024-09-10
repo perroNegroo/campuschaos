@@ -102,7 +102,14 @@ public class CommandHandler {
     }
 
     private void executeCommandWithArguments(GameOrder commandExecutor, String[] arguments) {
-        errorManager(commandExecutor, arguments);
+        if (!commandExecutor.availability()) {
+            System.out.printf(ERROR_COMMAND_AVAILABILITY, commandExecutor.getClass().getSimpleName());
+            return;
+        }
+        if (!commandExecutor.argumentsTester(arguments)) {
+            System.out.printf(ERROR_COMMAND_ARGUMENTS, commandExecutor.getClass().getSimpleName());
+            return;
+        }
         commandExecutor.execute(arguments);
         /*
         if (commandExecutor.availability() && commandExecutor.argumentsTester(arguments)) {
@@ -111,14 +118,6 @@ public class CommandHandler {
             System.out.printf(ERROR_COMMAND, commandExecutor.getClass().getSimpleName());
         }
          */
-    }
-    private void errorManager(GameOrder commandExecutor, String[] arguments) {
-        if (!commandExecutor.availability()) {
-            System.out.printf(ERROR_COMMAND_AVAILABILITY, commandExecutor.getClass().getSimpleName());
-        }
-        if (!commandExecutor.argumentsTester(arguments)) {
-            System.out.printf(ERROR_COMMAND_ARGUMENTS, commandExecutor.getClass().getSimpleName());
-        }
     }
 }
 
