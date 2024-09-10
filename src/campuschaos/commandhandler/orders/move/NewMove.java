@@ -13,10 +13,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 
-//import static campuschaos.commandhandler.orders.move.newexucute.RespawnPlayerExecution.playerRespawn;
 import static campuschaos.commandhandler.orders.move.newexucute.StartingCellExecution.startingCell;
 import static campuschaos.commandhandler.orders.move.newexucute.ActinDefiner.actionDefiner;
-//import static campuschaos.commandhandler.orders.move.newexucute.MoveObstacleExe.cellTypeChanger;
 import static campuschaos.commandhandler.orders.move.newexucute.SetFigure.setFigureOnTheNewCell;
 
 /**
