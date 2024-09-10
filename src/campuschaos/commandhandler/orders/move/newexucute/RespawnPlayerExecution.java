@@ -29,15 +29,15 @@ public final class RespawnPlayerExecution {
         String currentPlayerId = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
 
 
-        if (newCell instanceof PathField)  {
-            Figure figure = ((PathField) newCell).getFigureOnTheField();
-            ((PathField) newCell).getPlayerOnTheField().removeFigureInFiguresOnAction(figure);
+        if (newCell instanceof PathField pathField && pathField.getPlayerOnTheField() != null)  {
+            Figure figure = pathField.getFigureOnTheField();
+            pathField.getPlayerOnTheField().removeFigureInFiguresOnAction(figure);
             //((PathField) newCell).getPlayerOnTheField().getFiguresOnAction().remove(figure);
-            ((PathField) newCell).getPlayerOnTheField().addFigureInFigures(figure);
+            pathField.getPlayerOnTheField().addFigureInFigures(figure);
 
-            String playerOnTheCell = ((PathField) newCell).getPlayerOnTheField().getPlayerId().toUpperCase();
+            String playerOnTheCell = pathField.getPlayerOnTheField().getPlayerId().toUpperCase();
             System.out.printf(MESSAGE_FORMAT, currentPlayerId, playerOnTheCell);
-
+            return;
         }
 
 
