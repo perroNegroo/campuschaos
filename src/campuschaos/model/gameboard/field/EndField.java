@@ -10,7 +10,6 @@ import campuschaos.model.game.player.figure.Figure;
  */
 public class EndField implements Field {
     private static final String SIGNATURE = "T";
-    private Player playerOnTheField = null;
     private boolean isItAWinner = false;
     private Figure figureOnTheField = null;
 
@@ -70,21 +69,11 @@ public class EndField implements Field {
     }
 
     /**
-     * Gets the {@code Player} currently occupying the end field.
-     *
-     * @return the {@code Player} on the field, or {@code null} if no player is on the field
-     */
-    public Player getPlayerOnTheField() {
-        return playerOnTheField;
-    }
-
-    /**
      * Sets the {@code Player} to occupy the end field.
      *
      * @param playerOnTheField the {@code Player} to set on the field
      */
     public void setPlayerOnTheField(Player playerOnTheField) {
-        this.playerOnTheField = playerOnTheField;
     }
 
     /**
