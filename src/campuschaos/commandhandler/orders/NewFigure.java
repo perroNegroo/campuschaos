@@ -3,7 +3,7 @@ package campuschaos.commandhandler.orders;
 import campuschaos.model.game.Game;
 import campuschaos.model.game.player.Player;
 import campuschaos.model.game.player.figure.Figure;
-import campuschaos.model.gameboard.field.Field;
+//import campuschaos.model.gameboard.field.Field;
 import campuschaos.model.gameboard.field.StartField;
 import campuschaos.model.session.Session;
 import campuschaos.model.session.SessionManager;
@@ -49,7 +49,7 @@ public class NewFigure implements GameOrder {
             return false;
         }
 
-        Field startField = getStartFieldForPlayer(activePlayer, currentSession.getGame());
+        StartField startField = getStartFieldForPlayer(activePlayer, currentSession.getGame());
 
         return isStartFieldAvailable(startField);
     }
@@ -79,14 +79,14 @@ public class NewFigure implements GameOrder {
         return player.getFigures().isEmpty();
     }
 
-    private Field getStartFieldForPlayer(Player player, Game game) {
+    private StartField getStartFieldForPlayer(Player player, Game game) {
         int startRow = player.getStartRowNumber();
         int startCol = player.getStartColNumber();
-        return game.getCell(startRow, startCol);
+        return (StartField) game.getCell(startRow, startCol);
     }
 
-    private boolean isStartFieldAvailable(Field startField) {
-        return startField instanceof StartField && ((StartField) startField).getPlayerOnTheField() == null;
+    private boolean isStartFieldAvailable(StartField startField) {
+        return startField.getPlayerOnTheField() == null;
     }
 
 }
