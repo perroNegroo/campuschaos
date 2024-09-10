@@ -31,7 +31,7 @@ public class EndField implements Field {
 
     @Override
     public boolean isItJumpable() {
-        return true;
+        return false;
     }
 
     @Override
