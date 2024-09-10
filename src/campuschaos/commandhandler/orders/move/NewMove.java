@@ -13,6 +13,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 
+import static campuschaos.commandhandler.orders.move.movetests.LegalPath.updatedPosition;
 import static campuschaos.commandhandler.orders.move.newexucute.StartingCellExecution.startingCell;
 import static campuschaos.commandhandler.orders.move.newexucute.ActinDefiner.actionDefiner;
 import static campuschaos.commandhandler.orders.move.newexucute.SetFigure.setFigureOnTheNewCell;
@@ -120,6 +121,7 @@ public class NewMove implements GameOrder {
         for (int index = 0; index < directions.length; index += 2) {
             String direction = directions[index + 1];
             int numberOfSteps = parseInteger(directions[index]);
+            /*
             switch (direction) {
                 case UP:
                     newRowPosition -= numberOfSteps;
@@ -137,6 +139,10 @@ public class NewMove implements GameOrder {
                     break;
 
             }
+             */
+            int[] newPosition = updatedPosition(direction, newRowPosition, newColPosition, numberOfSteps);
+            newRowPosition = newPosition[0];
+            newColPosition = newPosition[1];
         }
         return new int[] {newRowPosition, newColPosition};
     }
