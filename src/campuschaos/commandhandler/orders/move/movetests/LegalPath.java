@@ -64,27 +64,6 @@ public class LegalPath {
 
         return true;
     }
-
-    private boolean validateMovement(String direction, int numberOfSteps, Field[][] gameBoard, int startRow, int startColumn) {
-        for (int step = 1; step <= numberOfSteps; step++) {
-            int[] newPosition = updatedPosition(direction, startRow, startColumn, step);
-
-            int newRow = newPosition[0];
-            int newColumn = newPosition[1];
-
-            if (!isCellInbound(gameBoard, newRow, newColumn) || !gameBoard[newRow][newColumn].isItJumpable()) {
-                return false;
-            }
-
-            coordinatesMoves.add(Arrays.asList(newRow, newColumn));
-        }
-        return true;
-    }
-
-    private int[] calculateNewPosition(String direction, int numberOfSteps, int row, int column) {
-        return updatedPosition(direction, row, column, numberOfSteps);
-    }
-
     /**
      * this method calculates the relative position according to the given direction.
      * @param direction direction to move
@@ -116,6 +95,27 @@ public class LegalPath {
 
         return new int[]{newRow, newColumn};
     }
+
+    private boolean validateMovement(String direction, int numberOfSteps, Field[][] gameBoard, int startRow, int startColumn) {
+        for (int step = 1; step <= numberOfSteps; step++) {
+            int[] newPosition = updatedPosition(direction, startRow, startColumn, step);
+
+            int newRow = newPosition[0];
+            int newColumn = newPosition[1];
+
+            if (!isCellInbound(gameBoard, newRow, newColumn) || !gameBoard[newRow][newColumn].isItJumpable()) {
+                return false;
+            }
+
+            coordinatesMoves.add(Arrays.asList(newRow, newColumn));
+        }
+        return true;
+    }
+
+    private int[] calculateNewPosition(String direction, int numberOfSteps, int row, int column) {
+        return updatedPosition(direction, row, column, numberOfSteps);
+    }
+
 
 
     private boolean isCellInbound(Field[][] gameBoard, int rowNumber, int colNumber) {
