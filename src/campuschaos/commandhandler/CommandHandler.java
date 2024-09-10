@@ -40,6 +40,8 @@ public class CommandHandler {
     private static final String COMMAND_SKIP_TURN = "skip turn";
     private static final String COMMAND_QUIT = "quit";
     private static final String ERROR_UNKNOWN_COMMAND = "Error, Unknown command: ";
+    private static final String ERROR_COMMAND_AVAILABILITY = "Error, %s command is not available in the current state of the game.%n";
+    private static final String ERROR_COMMAND_ARGUMENTS = "Error, %s command arguments are incorrect.%n";
     private static final String ERROR_COMMAND = "Error, %s is not available or arguments are incorrect.%n";
     private static final String SPACE = " ";
 
@@ -100,10 +102,22 @@ public class CommandHandler {
     }
 
     private void executeCommandWithArguments(GameOrder commandExecutor, String[] arguments) {
+        errorManager(commandExecutor, arguments);
+        commandExecutor.execute(arguments);
+        /*
         if (commandExecutor.availability() && commandExecutor.argumentsTester(arguments)) {
             commandExecutor.execute(arguments);
         } else {
             System.out.printf(ERROR_COMMAND, commandExecutor.getClass().getSimpleName());
+        }
+         */
+    }
+    private void errorManager(GameOrder commandExecutor, String[] arguments) {
+        if (!commandExecutor.availability()) {
+            System.out.printf(ERROR_COMMAND_AVAILABILITY, commandExecutor.getClass().getSimpleName());
+        }
+        if (!commandExecutor.argumentsTester(arguments)) {
+            System.out.printf(ERROR_COMMAND_ARGUMENTS, commandExecutor.getClass().getSimpleName());
         }
     }
 }
