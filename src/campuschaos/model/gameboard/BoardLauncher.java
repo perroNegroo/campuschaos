@@ -31,7 +31,6 @@ public final class BoardLauncher {
     private static final Set<String> ALPHABET_SET = Set.of(
             "a", "b", "c", "d", "e", "g", "h", "i", "j", "k", "l", "m", "n", "q", "r", "s", "u", "v", "w", "x", "y"
     );
-    private static final String ERROR_MESSAGE = "Error, Matrix cannot be null or empty";
 
 
     private BoardLauncher() { }
