@@ -57,7 +57,7 @@ public final class RespawnPlayerExecution {
     }
 
     private static ForestField forestFieldGetter() {
-        Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
+        Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoardCopy();
         int rowNumber = 0;
         for (Field[] row: gameBoard) {
             int colNumber = 0;
