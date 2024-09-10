@@ -63,7 +63,9 @@ public class NewFigure implements GameOrder {
         int row = figure.getRowNumberStartPosition();
         int col = figure.getColumnNumberStartPosition();
 
-        StartField startField = (StartField) gameBoard[row][col];
+        StartField startField = (StartField) SessionManager.getActiveSession().getGame().getCell(row, col);
+
+        //StartField startField = (StartField) gameBoard[row][col];
         startField.setPlayerOnTheField(player);
         startField.setFigureOnTheField(figure);
 
