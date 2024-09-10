@@ -61,8 +61,8 @@ public class Move implements GameOrder {
         }
         //check if the directions are Valid
         final String[] directions = Arrays.copyOfRange(arguments, 1, arguments.length);
-        ValidDirections validDirections = new ValidDirections();
-        if (!validDirections.valid(directions)) {
+
+        if (!new ValidDirections().valid(directions)) {
             return false;
         }
         // is the summ all commands same as the Die
