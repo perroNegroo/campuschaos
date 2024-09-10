@@ -70,17 +70,21 @@ public class NewFigure implements GameOrder {
         // Set the figure's current position on the board
         figure.assignRowAndColumnNumber(row, col);
     }
+
     private boolean isSessionInvalid(Session session) {
         return session == null || session.getGame().getTurn().didSomeoneWin();
     }
+
     private boolean isPlayerInactive(Player player) {
         return player.getFigures().isEmpty();
     }
+
     private Field getStartFieldForPlayer(Player player, Game game) {
         int startRow = player.getStartRowNumber();
         int startCol = player.getStartColNumber();
         return game.getCell(startRow, startCol);
     }
+
     private boolean isStartFieldAvailable(Field startField) {
         return startField instanceof StartField && ((StartField) startField).getPlayerOnTheField() == null;
     }
