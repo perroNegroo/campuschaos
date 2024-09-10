@@ -67,7 +67,7 @@ public class Player {
     }
 
     /**
-     * Retrieves a specific figure that is currently in action, identified by its ID.
+     * Retrieves a specific figure currently in action, identified by its ID.
      *
      * @param id the ID of the figure to retrieve
      * @return the {@code Figure} with the specified ID, or {@code null} if no such figure is found

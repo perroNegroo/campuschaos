@@ -3,7 +3,7 @@ package campuschaos.model.game.turn;
 import java.util.Arrays;
 
 /**
- * The {@code Turn} class represents a single turn in the campuschaos.commandhandler.game, managing the state of
+ * The {@code Turn} class represents a single turn in the game, managing the state of
  * various actions such as rolling the die, moving the player, and handling obstacles.
  * It determines when a turn is completed based on these actions.
  * @author uktup
