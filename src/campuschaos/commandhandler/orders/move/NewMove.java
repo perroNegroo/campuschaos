@@ -34,7 +34,7 @@ public class NewMove implements GameOrder {
     private static final int MIN_BOUND_ARGUMENTS = 3;
     @Override
     public void execute(String[] arguments) {
-        Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
+        //Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
         String figureId = arguments[0];
         final String[] directions = Arrays.copyOfRange(arguments, 1, arguments.length);
 
@@ -43,8 +43,8 @@ public class NewMove implements GameOrder {
 
         int oldRowPosition = chosenFigure.getRowNumberCurrentPosition();
         int oldColPosition = chosenFigure.getColumnNumberCurrentPosition();
-        Field oldCell = gameBoard[oldRowPosition][oldColPosition];
-
+        //Field oldCell = gameBoard[oldRowPosition][oldColPosition];
+        Field oldCell = SessionManager.getActiveSession().getGame().getCell(oldRowPosition, oldColPosition);
         int [] newPosition = newPosition(chosenFigure, directions);
 
         actionDefiner(newPosition);
@@ -88,8 +88,6 @@ public class NewMove implements GameOrder {
 
         // checking that the landing Cell is accessible
         int[] targetPosition = newPosition(chosenFigure, directions);
-        //Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
-        //Field targetCell = gameBoard[targetPosition[0]][targetPosition[1]];
         Field targetCell = SessionManager.getActiveSession().getGame().getCell(targetPosition[0], targetPosition[1]);
         if (!targetCell.isItAccessible()) {
             return false;
