@@ -29,12 +29,9 @@ public class NewMove implements GameOrder {
     private static final String DOWN = "down";
     private static final String LEFT = "left";
     private static final String RIGHT = "right";
-    private static final String OBSTACLE_IN_THE_CELL = "obstacle";
-    private static final String PLAYER_IN_THE_CELL = "player";
     private static final int MIN_BOUND_ARGUMENTS = 3;
     @Override
     public void execute(String[] arguments) {
-        //Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
         String figureId = arguments[0];
         final String[] directions = Arrays.copyOfRange(arguments, 1, arguments.length);
 
@@ -43,7 +40,6 @@ public class NewMove implements GameOrder {
 
         int oldRowPosition = chosenFigure.getRowNumberCurrentPosition();
         int oldColPosition = chosenFigure.getColumnNumberCurrentPosition();
-        //Field oldCell = gameBoard[oldRowPosition][oldColPosition];
         Field oldCell = SessionManager.getActiveSession().getGame().getCell(oldRowPosition, oldColPosition);
         int [] newPosition = newPosition(chosenFigure, directions);
 
