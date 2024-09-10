@@ -3,7 +3,7 @@ package campuschaos.model.txtmanager;
 
 import campuschaos.model.txtmanager.tests.Test2X2;
 import campuschaos.model.txtmanager.tests.TestNoIsolatedField;
-import campuschaos.model.txtmanager.tests.TestUniqueEndfield;
+import campuschaos.model.txtmanager.tests.TestUniqueEndField;
 import campuschaos.model.txtmanager.tests.TestValidNumberOfPlayers;
 import campuschaos.model.txtmanager.tests.TestForestAndTown;
 
@@ -29,7 +29,7 @@ public final class GameBoardTestManager {
         if (!new TestNoIsolatedField().test(matrix)) {
             return false;
         }
-        if (!new TestUniqueEndfield().test(matrix)) {
+        if (!new TestUniqueEndField().test(matrix)) {
             return false;
         }
         if (!new TestValidNumberOfPlayers().test(matrix)) {
