@@ -16,7 +16,7 @@ public class TestUniqueForestField implements Test {
      * Determines if the given symbol is unique on the game-board.
      * @param matrix game-board
      * @param signature game symbol to be searched in the game-board
-     * @return if the symbol is unique
+     * @return {@code true} if the symbol is unique
      */
     public static boolean isItUnique(String[][] matrix, String signature) {
         int forestCount = 0;
