@@ -1,4 +1,4 @@
-package campuschaos.model.session;
+package campuschaos.model.session.utils;
 
 import java.util.TreeSet;
 

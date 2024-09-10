@@ -2,6 +2,8 @@ package campuschaos.model.session;
 
 import campuschaos.model.game.Game;
 import campuschaos.model.game.player.Player;
+import campuschaos.model.session.utils.ActivePlayersIds;
+import campuschaos.model.session.utils.MaxNumberOfPlayersGetter;
 import campuschaos.model.txtmanager.MatrixFromFile;
 
 import java.util.Arrays;

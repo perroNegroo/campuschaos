@@ -10,8 +10,8 @@ import campuschaos.model.gameboard.field.ObstacleTownField;
 import campuschaos.model.gameboard.field.ObstacleField;
 import campuschaos.model.gameboard.field.PathField;
 import campuschaos.model.gameboard.field.PathTownField;
-import campuschaos.model.session.ActivePlayersIds;
-import campuschaos.model.session.MaxNumberOfPlayersGetter;
+import campuschaos.model.session.utils.ActivePlayersIds;
+import campuschaos.model.session.utils.MaxNumberOfPlayersGetter;
 
 import java.util.HashMap;
 import java.util.TreeSet;
