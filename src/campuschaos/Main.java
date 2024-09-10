@@ -15,7 +15,7 @@ public final class Main {
     /**
      * The main method of the application.
      *
-     * @param args command line arguments are ignored.
+     * @param args if arguments given, program would not start.
      */
     public static void main(String[] args) {
         if (args.length != 0) {
