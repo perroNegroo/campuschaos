@@ -77,9 +77,14 @@ public class Game {
     public boolean isThereWinner() {
         for (Field[] row : gameBoard) {
             for (Field cell : row) {
+                if (cell.getClass().equals(EndField.class)) {
+                    return !((EndField) cell).isItAWinner();
+                }
+                /*
                 if (cell instanceof EndField) {
                     return !((EndField) cell).isItAWinner();
                 }
+                 */
             }
         }
         return false;
