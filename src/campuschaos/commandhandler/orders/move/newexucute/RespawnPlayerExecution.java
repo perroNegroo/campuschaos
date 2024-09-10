@@ -33,20 +33,10 @@ public final class RespawnPlayerExecution {
             return;
 
         }
-        /*
-        if (newCell instanceof PathField pathField && pathField.getPlayerOnTheField() != null)  {
-            Figure figure = pathField.getFigureOnTheField();
-            pathField.getPlayerOnTheField().removeFigureInFiguresOnAction(figure);
-            //((PathField) newCell).getPlayerOnTheField().getFiguresOnAction().remove(figure);
-            pathField.getPlayerOnTheField().addFigureInFigures(figure);
-
-            String playerOnTheCell = pathField.getPlayerOnTheField().getPlayerId().toUpperCase();
-            System.out.printf(MESSAGE_FORMAT, currentPlayerId, playerOnTheCell);
-            return;
+        if (newCell.getClass().equals(PathTownField.class)) {
+            pathTownHandler((PathTownField) newCell, currentPlayerId);
         }
-         */
-
-
+        /*
         if (newCell instanceof PathTownField && ((PathTownField) newCell).getFigureOnTheField() != null) {
             Figure figure = ((PathTownField) newCell).getFigureOnTheField();
             ForestField forestField = forestFieldGetter();
@@ -59,6 +49,8 @@ public final class RespawnPlayerExecution {
             //System.out.println("Player " + currentPlayerId + " has hit Player " + playerOnTheCell + ".");
 
         }
+
+         */
 
     }
     private static void pathFielHandler(PathField pathField, String currentPlayerId) {
