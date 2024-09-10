@@ -29,7 +29,7 @@ public final class RespawnPlayerExecution {
         String currentPlayerId = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
 
 
-        if (newCell instanceof PathField && ((PathField) newCell).getFigureOnTheField() != null)  {
+        if (newCell instanceof PathField)  {
             Figure figure = ((PathField) newCell).getFigureOnTheField();
             ((PathField) newCell).getPlayerOnTheField().removeFigureInFiguresOnAction(figure);
             //((PathField) newCell).getPlayerOnTheField().getFiguresOnAction().remove(figure);
