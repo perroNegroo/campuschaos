@@ -1,13 +1,5 @@
 package campuschaos.commandhandler.orders.move.newexucute;
 
-/*
-import campuschaos.model.gameboard.field.Field;
-import campuschaos.model.gameboard.field.ObstacleField;
-import campuschaos.model.gameboard.field.ObstacleTownField;
-import campuschaos.model.gameboard.field.PathTownField;
-import campuschaos.model.gameboard.field.PathField;
-
- */
 import campuschaos.model.session.SessionManager;
 
 /**
@@ -16,8 +8,6 @@ import campuschaos.model.session.SessionManager;
  * @author uktup
  */
 public final class MoveObstacleExe {
-    private static final String PATH_FIELD_SIGNATURE = "P";
-    private static final String PATH_TOWN_FIELD_SIGNATURE = "p";
     private MoveObstacleExe() { }
 
     /**

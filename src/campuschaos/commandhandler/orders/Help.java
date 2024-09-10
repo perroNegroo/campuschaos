@@ -28,7 +28,7 @@ public class Help implements GameOrder {
         SKIP_TURN("Skips the current player's turn."),
         START_SESSION("Starts a new game session."),
         SWITCH_SESSION("Switches to a different game session."),
-        QUIT("Ends the execution of the game");
+        QUIT("Ends the execution of the game.");
 
         private final String description;
 
