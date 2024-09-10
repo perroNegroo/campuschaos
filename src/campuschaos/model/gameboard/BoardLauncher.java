@@ -45,7 +45,6 @@ public final class BoardLauncher {
     public static Field[][] lauchBoard(String[][] matrix) {
         if (matrix == null || matrix.length == 0 || matrix[0].length == 0) {
             return null;
-            //throw new IllegalArgumentException(ERROR_MESSAGE);
         }
 
         Field[][] gameBoard = new Field[matrix.length][matrix[0].length];

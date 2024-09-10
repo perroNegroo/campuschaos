@@ -52,9 +52,6 @@ public class Session {
         return game;
     }
 
-
-
-
     /**
      * Retrieves the unique identifier for this session.
      *
