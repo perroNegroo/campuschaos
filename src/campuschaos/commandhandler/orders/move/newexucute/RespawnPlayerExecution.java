@@ -26,8 +26,9 @@ public final class RespawnPlayerExecution {
         int newRowValue = newPosition[0];
         int newColValue = newPosition[1];
 
-        Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
-        Field newCell = gameBoard[newRowValue][newColValue];
+        //Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
+        //Field newCell = gameBoard[newRowValue][newColValue];
+        Field newCell = SessionManager.getActiveSession().getGame().getCell(newRowValue, newColValue);
         String currentPlayerId = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
 
 
