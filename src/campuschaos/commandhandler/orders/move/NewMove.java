@@ -14,9 +14,9 @@ import java.util.List;
 import java.util.Set;
 
 import static campuschaos.commandhandler.orders.move.utils.LegalPath.updatedPosition;
-import static campuschaos.commandhandler.orders.move.newexucute.StartingCellExecution.startingCell;
-import static campuschaos.commandhandler.orders.move.newexucute.ActinDefiner.actionDefiner;
-import static campuschaos.commandhandler.orders.move.newexucute.SetFigure.setFigureOnTheNewCell;
+import static campuschaos.commandhandler.orders.move.methodstoexecute.StartingCellExecution.startingCell;
+import static campuschaos.commandhandler.orders.move.methodstoexecute.ActinDefiner.actionDefiner;
+import static campuschaos.commandhandler.orders.move.methodstoexecute.SetFigure.setFigureOnTheNewCell;
 
 /**
  * The {@code NewMove} class implements the {@code GameOrder} interface and

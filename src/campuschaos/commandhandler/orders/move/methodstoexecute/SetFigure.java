@@ -1,4 +1,4 @@
-package campuschaos.commandhandler.orders.move.newexucute;
+package campuschaos.commandhandler.orders.move.methodstoexecute;
 
 import campuschaos.model.game.player.Player;
 import campuschaos.model.game.player.figure.Figure;

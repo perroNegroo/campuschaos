@@ -1,10 +1,10 @@
-package campuschaos.commandhandler.orders.move.newexucute;
+package campuschaos.commandhandler.orders.move.methodstoexecute;
 
 import campuschaos.model.gameboard.field.Field;
 import campuschaos.model.session.SessionManager;
 
-import static campuschaos.commandhandler.orders.move.newexucute.MoveObstacleExe.cellTypeChanger;
-import static campuschaos.commandhandler.orders.move.newexucute.RespawnPlayerExecution.playerRespawn;
+import static campuschaos.commandhandler.orders.move.methodstoexecute.MoveObstacleExe.cellTypeChanger;
+import static campuschaos.commandhandler.orders.move.methodstoexecute.RespawnPlayerExecution.playerRespawn;
 
 /**
  * The {@code ActinDefiner} class provides a utility method to determine the type of action
