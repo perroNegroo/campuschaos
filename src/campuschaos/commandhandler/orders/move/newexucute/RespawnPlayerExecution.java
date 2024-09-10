@@ -30,6 +30,16 @@ public final class RespawnPlayerExecution {
         Field newCell = gameBoard[newRowValue][newColValue];
         String currentPlayerId = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
 
+        if (newCell.canObstacleorOrPlayerBePLaced() && !newCell.isPartOfTheTown()) {
+            Figure figure = ((PathField) newCell).getFigureOnTheField();
+            ((PathField) newCell).getPlayerOnTheField().removeFigureInFiguresOnAction(figure);
+            //((PathField) newCell).getPlayerOnTheField().getFiguresOnAction().remove(figure);
+            ((PathField) newCell).getPlayerOnTheField().addFigureInFigures(figure);
+
+            String playerOnTheCell = ((PathField) newCell).getPlayerOnTheField().getPlayerId().toUpperCase();
+            System.out.printf(MESSAGE_FORMAT, currentPlayerId, playerOnTheCell);
+        }
+        /*
         if (newCell instanceof PathField && ((PathField) newCell).getFigureOnTheField() != null)  {
             Figure figure = ((PathField) newCell).getFigureOnTheField();
             ((PathField) newCell).getPlayerOnTheField().removeFigureInFiguresOnAction(figure);
@@ -40,6 +50,8 @@ public final class RespawnPlayerExecution {
             System.out.printf(MESSAGE_FORMAT, currentPlayerId, playerOnTheCell);
 
         }
+
+         */
         if (newCell instanceof PathTownField && ((PathTownField) newCell).getFigureOnTheField() != null) {
             Figure figure = ((PathTownField) newCell).getFigureOnTheField();
             ForestField forestField = forestFieldGetter();
