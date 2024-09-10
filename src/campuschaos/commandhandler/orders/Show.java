@@ -31,7 +31,7 @@ public class Show implements GameOrder {
     }
 
     private void gameBoardPrinter() {
-        Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
+        Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoardCopy();
 
         for (Field[] row : gameBoard) {
             String rowOutput = buildRowOutput(row);
