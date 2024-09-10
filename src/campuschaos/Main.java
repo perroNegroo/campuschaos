@@ -22,8 +22,7 @@ public final class Main {
             System.err.println(ERR_MESSAGE);
             return;
         }
-        CommandHandler commandHandler = new CommandHandler();
         System.out.println(WELCOME_MESSAGE);
-        commandHandler.start();
+        new CommandHandler().start();
     }
 }
