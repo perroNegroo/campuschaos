@@ -64,7 +64,7 @@ public final class RespawnPlayerExecution {
         System.out.printf(MESSAGE_FORMAT, currentPlayerId, playerOnTheCell);
     }
     private static void pathTownHandler(PathTownField pathTownField, String currentPlayerId) {
-        if (pathTownField.getPlayerOnTheField() != null) {
+        if (pathTownField.getPlayerOnTheField() == null) {
             return;
         }
         Figure figure = pathTownField.getFigureOnTheField();
