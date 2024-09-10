@@ -25,7 +25,7 @@ public class NewFigure implements GameOrder {
         Figure nextFigure = getNextFigure(currentPlayer);
 
         assert nextFigure != null; // it is already checked that nextFigure is not null
-        placeFigureOnBoard(nextFigure, currentPlayer, currentGame.getGameBoard());
+        placeFigureOnBoard(nextFigure, currentPlayer);
         currentPlayer.addFigureInFiguresOnAction(nextFigure);
         System.out.println(nextFigure.getFigureId().toUpperCase());
     }
@@ -59,13 +59,11 @@ public class NewFigure implements GameOrder {
         }
         return player.removeTheFirstFigureInFigures();
     }
-    private void placeFigureOnBoard(Figure figure, Player player, Field[][] gameBoard) {
+    private void placeFigureOnBoard(Figure figure, Player player) {
         int row = figure.getRowNumberStartPosition();
         int col = figure.getColumnNumberStartPosition();
 
         StartField startField = (StartField) SessionManager.getActiveSession().getGame().getCell(row, col);
-
-        //StartField startField = (StartField) gameBoard[row][col];
         startField.setPlayerOnTheField(player);
         startField.setFigureOnTheField(figure);
 
