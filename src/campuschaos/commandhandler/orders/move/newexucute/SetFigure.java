@@ -34,6 +34,7 @@ public final class SetFigure {
         Figure chosenFigure = currentPlayer.getSpecificFigureOnAction(figureId.toLowerCase());
         chosenFigure.assignRowAndColumnNumber(newRowPosition, newColPosition);
 
+
         if (newCell instanceof GameField gameField) {
             setPlayerAndFigureOnField(gameField, currentPlayer, chosenFigure);
         }
