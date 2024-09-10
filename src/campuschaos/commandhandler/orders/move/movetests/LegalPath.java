@@ -43,7 +43,7 @@ public class LegalPath {
                 break;
             }
 
-            Direction direction = Direction.fromString(directions[i + 1]);
+            //Direction direction = Direction.fromString(directions[i + 1]);
             int numberOfSteps = parseInteger(directions[i]);
 
             if (stepsTaken + numberOfSteps == maxSteps) {
