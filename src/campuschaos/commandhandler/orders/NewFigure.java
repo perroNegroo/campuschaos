@@ -3,7 +3,6 @@ package campuschaos.commandhandler.orders;
 import campuschaos.model.game.Game;
 import campuschaos.model.game.player.Player;
 import campuschaos.model.game.player.figure.Figure;
-//import campuschaos.model.gameboard.field.Field;
 import campuschaos.model.gameboard.field.StartField;
 import campuschaos.model.session.Session;
 import campuschaos.model.session.SessionManager;
