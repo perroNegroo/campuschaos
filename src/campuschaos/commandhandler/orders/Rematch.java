@@ -6,7 +6,7 @@ import campuschaos.model.session.SessionManager;
 /**
  * The {@code Rematch} class implements the {@code GameOrder} interface to handle the
  * rematch functionality within the game. This class is responsible for executing the
- * rematch command, which typically resets the game state for a new a game session
+ * rematch command, which typically resets the game state for a new game session
  * with the same players and settings.
  * @author uktup
  */
