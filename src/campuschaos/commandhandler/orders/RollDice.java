@@ -20,15 +20,8 @@ public class RollDice implements GameOrder {
 
     @Override
     public void execute(String[] arguments) {
-        Session currentSession = SessionManager.getActiveSession();
-        Turn currentTurn = currentSession.getGame().getTurn();
-
-        int dieValue;
-        if (isValidSingleArgument(arguments)) {
-            dieValue = parseInteger(arguments[0]);
-        } else {
-            dieValue = rollDieWithRandom(currentSession);
-        }
+        Turn currentTurn = SessionManager.getActiveSession().getGame().getTurn();
+        int dieValue = dieValue(arguments);
         rollDie(currentTurn, dieValue);
     }
     @Override
@@ -58,6 +51,16 @@ public class RollDice implements GameOrder {
 
     private boolean isValidSingleArgument(String[] arguments) {
         return arguments.length == 1;
+    }
+    private int dieValue(String[] arguments) {
+        Session currentSession = SessionManager.getActiveSession();
+        int dieValue;
+        if (isValidSingleArgument(arguments)) {
+            dieValue = parseInteger(arguments[0]);
+        } else {
+            dieValue = rollDieWithRandom(currentSession);
+        }
+        return dieValue;
     }
 
     private void rollDie(Turn turn, int dieValue) {
