@@ -16,7 +16,7 @@ public class CurrentPlayer implements GameOrder {
     public void execute(String[] arguments) {
         Player currentPlayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
         String dieValue = getDieValue();
-        System.out.println(String.format(PLAYER_TURN_MESSAGE, currentPlayer.getPlayerId().toUpperCase(), dieValue));
+        System.out.printf(PLAYER_TURN_MESSAGE, currentPlayer.getPlayerId().toUpperCase(), dieValue);
     }
     @Override
     public boolean argumentsTester(String[] arguments) {
