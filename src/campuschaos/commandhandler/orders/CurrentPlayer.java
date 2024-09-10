@@ -11,7 +11,7 @@ import campuschaos.model.session.SessionManager;
  */
 public class CurrentPlayer implements GameOrder {
     private static final String UNKNOWN_DIE_VALUE = "?";
-    private static final String PLAYER_TURN_MESSAGE = "It's player %s's turn. Dice Roll: %s";
+    private static final String PLAYER_TURN_MESSAGE = "It's player %s's turn. Dice Roll: %s%n";
     @Override
     public void execute(String[] arguments) {
         Player currentPlayer = SessionManager.getActiveSession().getGame().getCurrentPlayer();
