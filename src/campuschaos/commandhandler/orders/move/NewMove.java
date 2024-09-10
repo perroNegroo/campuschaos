@@ -24,10 +24,6 @@ import static campuschaos.commandhandler.orders.move.newexucute.SetFigure.setFig
  * @author uktup
  */
 public class NewMove implements GameOrder {
-    private static final String UP = "up";
-    private static final String DOWN = "down";
-    private static final String LEFT = "left";
-    private static final String RIGHT = "right";
     private static final int MIN_BOUND_ARGUMENTS = 3;
     @Override
     public void execute(String[] arguments) {
@@ -121,25 +117,6 @@ public class NewMove implements GameOrder {
         for (int index = 0; index < directions.length; index += 2) {
             String direction = directions[index + 1];
             int numberOfSteps = parseInteger(directions[index]);
-            /*
-            switch (direction) {
-                case UP:
-                    newRowPosition -= numberOfSteps;
-                    break;
-                case DOWN:
-                    newRowPosition += numberOfSteps;
-                    break;
-                case LEFT:
-                    newColPosition -= numberOfSteps;
-                    break;
-                case RIGHT:
-                    newColPosition += numberOfSteps;
-                    break;
-                default:
-                    break;
-
-            }
-             */
             int[] newPosition = updatedPosition(direction, newRowPosition, newColPosition, numberOfSteps);
             newRowPosition = newPosition[0];
             newColPosition = newPosition[1];
