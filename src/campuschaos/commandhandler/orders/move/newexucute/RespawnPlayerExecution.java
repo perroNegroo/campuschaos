@@ -36,21 +36,6 @@ public final class RespawnPlayerExecution {
         if (newCell.getClass().equals(PathTownField.class)) {
             pathTownHandler((PathTownField) newCell, currentPlayerId);
         }
-        /*
-        if (newCell instanceof PathTownField && ((PathTownField) newCell).getFigureOnTheField() != null) {
-            Figure figure = ((PathTownField) newCell).getFigureOnTheField();
-            ForestField forestField = forestFieldGetter();
-
-            forestField.addFigureInTheForest(figure);
-            figure.assignRowAndColumnNumber(forestRowPosition, forestColPosition);
-
-            String playerOnTheCell = ((PathTownField) newCell).getPlayerOnTheField().getPlayerId().toUpperCase();
-            System.out.printf(MESSAGE_FORMAT, currentPlayerId, playerOnTheCell);
-            //System.out.println("Player " + currentPlayerId + " has hit Player " + playerOnTheCell + ".");
-
-        }
-
-         */
 
     }
     private static void pathFielHandler(PathField pathField, String currentPlayerId) {
