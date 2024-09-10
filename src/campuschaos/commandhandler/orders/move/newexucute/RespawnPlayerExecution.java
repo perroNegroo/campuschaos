@@ -28,7 +28,7 @@ public final class RespawnPlayerExecution {
         Field newCell = SessionManager.getActiveSession().getGame().getCell(newRowValue, newColValue);
         String currentPlayerId = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
 
-        if (newCell.getClass().isInstance(PathField.class)) {
+        if (newCell.getClass().equals(PathField.class)) {
             pathFielHandler((PathField) newCell, currentPlayerId);
             return;
 
