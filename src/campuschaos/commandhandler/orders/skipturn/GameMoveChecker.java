@@ -46,16 +46,13 @@ public final class GameMoveChecker {
         int diceValue = SessionManager.getActiveSession().getGame().getTurn().getDieValue();
         int numRows = board.length;
         int numCols = board[0].length;
-        // Start position of the figure
-        //int startRow = figure.getRowNumberCurrentPosition();
-        //int startCol = figure.getColumnNumberCurrentPosition();
-        // Directions for moving (up, down, left, right)
+
         int[] rowDir = {-1, 1, 0, 0};
         int[] colDir = {0, 0, -1, 1};
         // BFS Queue to explore each position
         Queue<Position> queue = new LinkedList<>();
         boolean[][] visited = new boolean[numRows][numCols];
-        // Enqueue the start position
+
         queue.add(new Position(startRow, startCol, 0));
         visited[startRow][startCol] = true;
 
@@ -66,13 +63,14 @@ public final class GameMoveChecker {
                 Field landingCell = board[current.row][current.col];
                 Player player = SessionManager.getActiveSession().getGame().getCurrentPlayer();
                 if (landingCell.isItAccessible()) {
-                    if (landingCell instanceof PathField && ((PathField) landingCell).getPlayerOnTheField() == player
-                        || landingCell instanceof PathTownField && ((PathTownField) landingCell).getPlayerOnTheField() == player) {
+                    //to avoid unsafe cast, it is used instanceof.
+                    if (landingCell instanceof PathField pathField && pathField.getPlayerOnTheField() == player
+                        || landingCell instanceof PathTownField pathTownField && pathTownField.getPlayerOnTheField() == player) {
                         continue;
                     }
-                    return true; // A valid move is found
+                    return true;
                 }
-                continue; // If not accessible, continue checking other positions
+                continue;
             }
             // Explore all 4 possible directions (up, down, left, right)
             for (int i = 0; i < ALL_DIRECTIONS_NUMBER; i++) {
@@ -82,11 +80,10 @@ public final class GameMoveChecker {
 
                 // Check if the new position is within the bounds of the board
                 if (newRow >= 0 && newRow < numRows && newCol >= 0 && newCol < numCols) {
-                    // If this position has not been visited and it's valid for movement
+
                     if (!visited[newRow][newCol]) {
                         Field nextField = board[newRow][newCol];
 
-                        // For the first diceValue-1 steps, the field must be jumpable
                         if (newSteps < diceValue && nextField.isItJumpable()) {
                             visited[newRow][newCol] = true;
                             queue.add(new Position(newRow, newCol, newSteps));
@@ -98,7 +95,6 @@ public final class GameMoveChecker {
                 }
             }
         }
-        // No valid move found after exploring all possibilities
         return false;
     }
 }
