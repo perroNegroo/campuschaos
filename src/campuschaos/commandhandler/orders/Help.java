@@ -42,7 +42,7 @@ public class Help implements GameOrder {
     }
     private static final String TARGET_DELIMITER = "_";
     private static final String DELIMITER = " ";
-    private static final String FORMAT = "%s: %s%n";
+    private static final String FORMAT_HELP_MESSAGE = "%s: %s%n";
     private final TreeMap<String, Command> commands = new TreeMap<>();
     @Override
     public void execute(String[] arguments) {
@@ -63,7 +63,7 @@ public class Help implements GameOrder {
         for (Map.Entry<String, Command> entry : commands.entrySet()) {
             Command command = entry.getValue();
             if (isCommandAvailable(command)) {
-                System.out.printf(FORMAT, entry.getKey(), command.getDescription());
+                System.out.printf(FORMAT_HELP_MESSAGE, entry.getKey(), command.getDescription());
             }
         }
     }
