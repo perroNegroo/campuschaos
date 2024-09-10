@@ -26,7 +26,7 @@ public class TestValidNumberOfPlayers implements Test {
 
     private boolean validateMatrixString(String[][] matrix) {
         Set<String> uniqueLetters = new HashSet<>();
-        int avalibleCells = 0;
+        int availableCells = 0;
         for (String[] strings : matrix) {
             for (String cell : strings) {
                 if (VALID_PLAYER_ID.contains(cell) && cell != null && !cell.isEmpty()) {
@@ -37,13 +37,13 @@ public class TestValidNumberOfPlayers implements Test {
                 }
                 assert cell != null;
                 if (NOT_VALID_PLAYER_ID.contains(cell.toLowerCase())) {
-                    avalibleCells++;
+                    availableCells++;
                 }
             }
         }
 
         int uniqueCount = uniqueLetters.size();
-        if (uniqueCount * NUMBER_OF_FIGURES > avalibleCells) {
+        if (uniqueCount * NUMBER_OF_FIGURES > availableCells) {
             return false;
         }
         return uniqueCount >= MIN_BOUND_PLAYER_NUMBER && uniqueCount <= MAX_BOUND_PLAYER_NUMBER;
