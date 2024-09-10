@@ -22,16 +22,11 @@ public final class StartingCellExecution {
      * @param figureId gives the id of the current figure.
      */
     public static void startingCell(Field oldCell, String figureId) {
-        if (oldCell.getClass().isInstance(GameField.class)) {
-            ((GameField) oldCell).setPlayerOnTheField(null);
-            ((GameField) oldCell).setFigureOnTheField(null);
-        }
-        /*
+        // intsaceof use to avoid unsafe casting
         if (oldCell instanceof GameField) {
             ((GameField) oldCell).setPlayerOnTheField(null);
             ((GameField) oldCell).setFigureOnTheField(null);
         }
-         */
         if (oldCell instanceof StartField) {
             ((StartField) oldCell).setPlayerOnTheField(null);
             ((StartField) oldCell).setFigureOnTheField(null);
