@@ -1,6 +1,5 @@
 package campuschaos.model.gameboard.field;
 
-import campuschaos.model.game.player.Player;
 import campuschaos.model.game.player.figure.Figure;
 
 /**
@@ -66,14 +65,6 @@ public class EndField implements Field {
      */
     public void setItAWinner(boolean itAWinner) {
         isItAWinner = itAWinner;
-    }
-
-    /**
-     * Sets the {@code Player} to occupy the end field.
-     *
-     * @param playerOnTheField the {@code Player} to set on the field
-     */
-    public void setPlayerOnTheField(Player playerOnTheField) {
     }
 
     /**
