@@ -23,7 +23,6 @@ public class NewFigure implements GameOrder {
         Player currentPlayer = currentGame.getCurrentPlayer();
         Figure nextFigure = getNextFigure(currentPlayer);
 
-        //assert nextFigure != null; // it is already checked that nextFigure is not null
         placeFigureOnBoard(nextFigure, currentPlayer);
         currentPlayer.addFigureInFiguresOnAction(nextFigure);
         System.out.println(nextFigure.getFigureId().toUpperCase());
