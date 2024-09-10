@@ -19,11 +19,11 @@ import static campuschaos.commandhandler.orders.move.methodstoexecute.ActinDefin
 import static campuschaos.commandhandler.orders.move.methodstoexecute.SetFigure.setFigureOnTheNewCell;
 
 /**
- * The {@code NewMove} class implements the {@code GameOrder} interface and
+ * The {@code Move} class implements the {@code GameOrder} interface and
  * handles the logic for moving a figure on the game board based on the provided directions.
  * @author uktup
  */
-public class NewMove implements GameOrder {
+public class Move implements GameOrder {
     private static final int MIN_BOUND_ARGUMENTS = 3;
     @Override
     public void execute(String[] arguments) {

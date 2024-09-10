@@ -4,11 +4,11 @@ import campuschaos.commandhandler.orders.GameOrder;
 import campuschaos.commandhandler.orders.Show;
 import campuschaos.commandhandler.orders.Rematch;
 import campuschaos.commandhandler.orders.RollDice;
+import campuschaos.commandhandler.orders.move.Move;
 import campuschaos.commandhandler.orders.move.MoveObstacle;
 import campuschaos.commandhandler.orders.NewFigure;
 import campuschaos.commandhandler.orders.skipturn.SkipTurn;
 import campuschaos.commandhandler.orders.CurrentPlayer;
-import campuschaos.commandhandler.orders.move.NewMove;
 
 import campuschaos.commandhandler.orders.DeleteSession;
 import campuschaos.commandhandler.orders.ShowSession;
@@ -86,7 +86,7 @@ public class CommandHandler {
             case COMMAND_HELP -> executeCommandWithArguments(new Help(), arguments);
             case COMMAND_SHOW -> executeCommandWithArguments(new Show(), arguments);
             case COMMAND_REMATCH -> executeCommandWithArguments(new Rematch(), arguments);
-            case COMMAND_MOVE -> executeCommandWithArguments(new NewMove(), arguments);
+            case COMMAND_MOVE -> executeCommandWithArguments(new Move(), arguments);
             case COMMAND_START_SESSION -> new StartSession().execute(arguments);
             case COMMAND_DELETE_SESSION -> executeCommandWithArguments(new DeleteSession(), arguments);
             case COMMAND_SHOW_SESSION -> executeCommandWithArguments(new ShowSession(), arguments);

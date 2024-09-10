@@ -1,9 +1,9 @@
 package campuschaos.commandhandler.orders;
 
+import campuschaos.commandhandler.orders.move.Move;
 import campuschaos.commandhandler.orders.skipturn.SkipTurn;
 
 import campuschaos.commandhandler.orders.move.MoveObstacle;
-import campuschaos.commandhandler.orders.move.NewMove;
 
 import java.util.Map;
 import java.util.TreeMap;
@@ -87,7 +87,7 @@ public class Help implements GameOrder {
             case ROLL_DICE -> new RollDice().availability();
             case SHOW -> new Show().availability();
             case SKIP_TURN -> new SkipTurn().availability();
-            case MOVE -> new NewMove().availability();
+            case MOVE -> new Move().availability();
             case MOVE_OBSTACLE -> new MoveObstacle().availability();
             case DELETE_SESSION -> new DeleteSession().availability();
             case HELP -> new Help().availability();
