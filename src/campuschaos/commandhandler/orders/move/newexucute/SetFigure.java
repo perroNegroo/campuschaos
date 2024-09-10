@@ -34,11 +34,11 @@ public final class SetFigure {
         Figure chosenFigure = currentPlayer.getSpecificFigureOnAction(figureId.toLowerCase());
         chosenFigure.assignRowAndColumnNumber(newRowPosition, newColPosition);
 
-
+        //to avoid unsafe casting
         if (newCell instanceof GameField gameField) {
             setPlayerAndFigureOnField(gameField, currentPlayer, chosenFigure);
         }
-
+        //to avoid unsafe casting
         if (newCell instanceof EndField endField) {
             handleWinningCondition(endField, currentPlayer, chosenFigure);
         }

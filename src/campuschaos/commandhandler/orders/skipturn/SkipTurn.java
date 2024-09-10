@@ -30,14 +30,14 @@ public class SkipTurn implements GameOrder {
         if (currentPlayer.getFiguresOnAction().isEmpty()) {
             int startRow = currentPlayer.getStartRowNumber();
             int startCol = currentPlayer.getStartColNumber();
-            if (canMoveWithBFS(null, startRow, startCol)) {
+            if (canMoveWithBFS(startRow, startCol)) {
                 return false;
             }
         }
         for (Figure figure: currentPlayer.getFiguresOnAction()) {
             int startRow = figure.getRowNumberCurrentPosition();
             int startCol = figure.getColumnNumberCurrentPosition();
-            if (canMoveWithBFS(figure, startRow, startCol)) {
+            if (canMoveWithBFS(startRow, startCol)) {
                 return false;
             }
         }
