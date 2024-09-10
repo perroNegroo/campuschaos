@@ -32,7 +32,7 @@ public class LegalPath {
     public boolean test(Figure chosenFigure, String[] directions) {
         int currentRowPosition = chosenFigure.getRowNumberCurrentPosition();
         int currentColumnPosition = chosenFigure.getColumnNumberCurrentPosition();
-        final Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
+        final Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoardCopy();
         final int maxSteps = SessionManager.getActiveSession().getGame().getTurn().getDieValue();
 
         int stepsTaken = 0;
