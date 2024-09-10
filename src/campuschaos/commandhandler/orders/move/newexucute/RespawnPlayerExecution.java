@@ -30,7 +30,7 @@ public final class RespawnPlayerExecution {
         Field newCell = gameBoard[newRowValue][newColValue];
         String currentPlayerId = SessionManager.getActiveSession().getGame().getCurrentPlayer().getPlayerId().toUpperCase();
 
-        if (newCell.canObstacleorOrPlayerBePLaced() && !newCell.isPartOfTheTown()) {
+        if (!newCell.canObstacleorOrPlayerBePLaced() && !newCell.isPartOfTheTown()) {
             Figure figure = ((PathField) newCell).getFigureOnTheField();
             ((PathField) newCell).getPlayerOnTheField().removeFigureInFiguresOnAction(figure);
             //((PathField) newCell).getPlayerOnTheField().getFiguresOnAction().remove(figure);
