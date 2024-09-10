@@ -79,7 +79,7 @@ public class NewFigure implements GameOrder {
     private Field getStartFieldForPlayer(Player player, Game game) {
         int startRow = player.getStartRowNumber();
         int startCol = player.getStartColNumber();
-        return game.getGameBoard()[startRow][startCol];
+        return game.getCell(startRow, startCol);
     }
     private boolean isStartFieldAvailable(Field startField) {
         return startField instanceof StartField && ((StartField) startField).getPlayerOnTheField() == null;
