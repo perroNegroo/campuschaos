@@ -23,23 +23,18 @@ public final class GameBoardTestManager {
      * @return true if the matrix is valid.
      */
     public static boolean gameBoardTester(String[][] matrix)  {
-        Test2X2 test2X2 = new Test2X2();
-        TestNoIsolatedField noIsolatedField = new TestNoIsolatedField();
-        TestUniqueEndfield uniqueEndField = new TestUniqueEndfield();
-        TestValidNumberOfPlayers validNumberOfPlayers = new TestValidNumberOfPlayers();
-        TestForestAndTown testForestAndTown = new TestForestAndTown();
-        if (!test2X2.test(matrix)) {
+        if (!new Test2X2().test(matrix)) {
             return false;
         }
-        if (!noIsolatedField.test(matrix)) {
+        if (!new TestNoIsolatedField().test(matrix)) {
             return false;
         }
-        if (!uniqueEndField.test(matrix)) {
+        if (!new TestUniqueEndfield().test(matrix)) {
             return false;
         }
-        if (!validNumberOfPlayers.test(matrix)) {
+        if (!new TestValidNumberOfPlayers().test(matrix)) {
             return false;
         }
-        return testForestAndTown.test(matrix);
+        return  new TestForestAndTown().test(matrix);
     }
 }
