@@ -22,7 +22,7 @@ public class Session {
     private int sessionNumber;
     private Long seed;
     private Random randomGenerator;
-    private Game game;
+    private final Game game;
     private final String[] playersId;
 
     /**
@@ -52,14 +52,8 @@ public class Session {
         return game;
     }
 
-    /**
-     * Sets the {@code Game} instance for this session.
-     *
-     * @param game the {@code Game} object to set
-     */
-    public void setGame(Game game) {
-        this.game = game;
-    }
+
+
 
     /**
      * Retrieves the unique identifier for this session.
