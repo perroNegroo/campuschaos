@@ -50,13 +50,13 @@ public class LegalPath {
                 numberOfSteps--;
             }
 
-            if (!validateMovement(direction, numberOfSteps, gameBoard,
+            if (!validateMovement(directions[i + 1], numberOfSteps, gameBoard,
                     currentRowPosition, currentColumnPosition)) {
                 return false;
             }
 
             // Update the position after moving
-            int[] newPosition = calculateNewPosition(direction, numberOfSteps,
+            int[] newPosition = calculateNewPosition(directions[i + 1], numberOfSteps,
                     currentRowPosition, currentColumnPosition);
             currentRowPosition = newPosition[0];
             currentColumnPosition = newPosition[1];
@@ -67,7 +67,7 @@ public class LegalPath {
         return true;
     }
 
-    private boolean validateMovement(Direction direction, int numberOfSteps, Field[][] gameBoard, int startRow, int startColumn) {
+    private boolean validateMovement(String direction, int numberOfSteps, Field[][] gameBoard, int startRow, int startColumn) {
         for (int step = 1; step <= numberOfSteps; step++) {
             int[] newPosition = updatePosition(direction, startRow, startColumn, step);
 
@@ -83,11 +83,11 @@ public class LegalPath {
         return true;
     }
 
-    private int[] calculateNewPosition(Direction direction, int numberOfSteps, int row, int column) {
+    private int[] calculateNewPosition(String direction, int numberOfSteps, int row, int column) {
         return updatePosition(direction, row, column, numberOfSteps);
     }
 
-    private int[] updatePosition(Direction direction, int row, int column, int steps) {
+    private int[] updatePosition(String direction, int row, int column, int steps) {
         int newRow = row;
         int newColumn = column;
 
