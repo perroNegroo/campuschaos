@@ -83,7 +83,8 @@ public class Move implements GameOrder {
         if (!targetCell.isItAccessible()) {
             return false;
         }
-        // checking that we do not repeat cell
+
+        // checking that figure don't step in the same cell
         Set<List<Integer>> coordinatesMoves = legalPath.getCoordinatesMoves();
         coordinatesMoves.add(Arrays.asList(targetPosition[0], targetPosition[1]));
         final int dieValue = SessionManager.getActiveSession().getGame().getTurn().getDieValue();
