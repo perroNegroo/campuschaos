@@ -1,8 +1,8 @@
 package campuschaos.commandhandler.orders.move.newexucute;
 
 import campuschaos.model.gameboard.field.Field;
-import campuschaos.model.gameboard.field.ObstacleField;
-import campuschaos.model.gameboard.field.ObstacleTownField;
+//import campuschaos.model.gameboard.field.ObstacleField;
+//import campuschaos.model.gameboard.field.ObstacleTownField;
 import campuschaos.model.session.SessionManager;
 
 import static campuschaos.commandhandler.orders.move.newexucute.MoveObstacleExe.cellTypeChanger;
@@ -30,7 +30,12 @@ public final class ActinDefiner {
         int newColPosition = newPosition[1];
         Field newCell = SessionManager.getActiveSession().getGame().getCell(newRowPosition, newColPosition);
 
+        /*
         if (newCell instanceof ObstacleField || newCell instanceof ObstacleTownField) {
+            cellTypeChanger(newPosition);
+        }
+         */
+        if (newCell.isItAccessible() && !newCell.isItJumpable()) {
             cellTypeChanger(newPosition);
         }
         if (!newCell.canObstacleorOrPlayerBePLaced()) {
