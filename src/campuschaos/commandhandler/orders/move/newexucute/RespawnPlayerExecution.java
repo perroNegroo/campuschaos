@@ -57,13 +57,12 @@ public final class RespawnPlayerExecution {
     }
 
     private static ForestField forestFieldGetter() {
-        //aca se cambio a copy
         Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoardCopy();
         int rowNumber = 0;
         for (Field[] row: gameBoard) {
             int colNumber = 0;
             for (Field cell: row) {
-                if (cell instanceof ForestField) {
+                if (cell.getClass().equals(ForestField.class)) {
                     forestRowPosition = rowNumber;
                     forestColPosition = colNumber;
                     return (ForestField) cell;
