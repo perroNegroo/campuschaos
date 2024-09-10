@@ -88,8 +88,9 @@ public class NewMove implements GameOrder {
 
         // checking that the landing Cell is accessible
         int[] targetPosition = newPosition(chosenFigure, directions);
-        Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
-        Field targetCell = gameBoard[targetPosition[0]][targetPosition[1]];
+        //Field[][] gameBoard = SessionManager.getActiveSession().getGame().getGameBoard();
+        //Field targetCell = gameBoard[targetPosition[0]][targetPosition[1]];
+        Field targetCell = SessionManager.getActiveSession().getGame().getCell(targetPosition[0], targetPosition[1]);
         if (!targetCell.isItAccessible()) {
             return false;
         }
