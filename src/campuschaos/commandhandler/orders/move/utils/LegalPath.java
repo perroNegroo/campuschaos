@@ -1,4 +1,4 @@
-package campuschaos.commandhandler.orders.move.movetests;
+package campuschaos.commandhandler.orders.move.utils;
 
 import campuschaos.model.game.player.figure.Figure;
 import campuschaos.model.gameboard.field.Field;

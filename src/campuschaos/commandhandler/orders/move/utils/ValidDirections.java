@@ -1,4 +1,4 @@
-package campuschaos.commandhandler.orders.move.movetests;
+package campuschaos.commandhandler.orders.move.utils;
 
 import java.util.HashSet;
 import java.util.Set;

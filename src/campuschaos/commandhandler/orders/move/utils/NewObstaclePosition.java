@@ -1,8 +1,8 @@
-package campuschaos.commandhandler.orders.move.movetests;
+package campuschaos.commandhandler.orders.move.utils;
 
 import campuschaos.model.session.SessionManager;
 
-import static campuschaos.commandhandler.orders.move.movetests.LegalPath.updatedPosition;
+import static campuschaos.commandhandler.orders.move.utils.LegalPath.updatedPosition;
 
 /**
  * The {@code NewObstaclePosition} class implements the {@code MoveTest} interface,

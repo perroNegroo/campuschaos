@@ -1,8 +1,8 @@
 package campuschaos.commandhandler.orders.move;
 
 import campuschaos.commandhandler.orders.GameOrder;
-import campuschaos.commandhandler.orders.move.movetests.LegalPath;
-import campuschaos.commandhandler.orders.move.movetests.ValidDirections;
+import campuschaos.commandhandler.orders.move.utils.LegalPath;
+import campuschaos.commandhandler.orders.move.utils.ValidDirections;
 import campuschaos.model.game.player.Player;
 import campuschaos.model.game.player.figure.Figure;
 import campuschaos.model.gameboard.field.Field;
@@ -13,7 +13,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 
-import static campuschaos.commandhandler.orders.move.movetests.LegalPath.updatedPosition;
+import static campuschaos.commandhandler.orders.move.utils.LegalPath.updatedPosition;
 import static campuschaos.commandhandler.orders.move.newexucute.StartingCellExecution.startingCell;
 import static campuschaos.commandhandler.orders.move.newexucute.ActinDefiner.actionDefiner;
 import static campuschaos.commandhandler.orders.move.newexucute.SetFigure.setFigureOnTheNewCell;

@@ -2,8 +2,8 @@ package campuschaos.commandhandler.orders.move;
 
 
 import campuschaos.commandhandler.orders.GameOrder;
-import campuschaos.commandhandler.orders.move.movetests.NewObstaclePosition;
-import campuschaos.commandhandler.orders.move.movetests.ValidDirections;
+import campuschaos.commandhandler.orders.move.utils.NewObstaclePosition;
+import campuschaos.commandhandler.orders.move.utils.ValidDirections;
 
 import campuschaos.model.gameboard.field.Field;
 import campuschaos.model.session.Session;
