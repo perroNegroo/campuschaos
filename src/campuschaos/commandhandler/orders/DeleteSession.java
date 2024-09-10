@@ -13,16 +13,11 @@ public class DeleteSession implements GameOrder {
     @Override
     public void execute(String[] arguments) {
         String sessionId = arguments[0];
+
         isCurrentSessionDeleted(sessionId);
         SessionManager.deleteSession(sessionId);
         System.out.println(sessionId);
     }
-    private void isCurrentSessionDeleted(String sessionId) {
-        if (SessionManager.getActiveSession().getId().equals(sessionId)) {
-            SessionManager.setActiveSession(null);
-        }
-    }
-
     @Override
     public boolean argumentsTester(String[] arguments) {
         return correctArguments(arguments);
@@ -38,5 +33,10 @@ public class DeleteSession implements GameOrder {
     }
     private boolean isAvailable() {
         return !SessionManager.getSessions().isEmpty();
+    }
+    private void isCurrentSessionDeleted(String sessionId) {
+        if (SessionManager.getActiveSession().getId().equals(sessionId)) {
+            SessionManager.setActiveSession(null);
+        }
     }
 }
