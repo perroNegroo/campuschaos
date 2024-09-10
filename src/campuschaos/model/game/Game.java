@@ -25,7 +25,7 @@ import java.util.TreeSet;
 public class Game {
     private static final String TURN_MESSAGE_FORMAT = "It's player %s's turn.%n";
     private final HashMap<String, Player> players;
-    private Field[][] gameBoard;
+    private final Field[][] gameBoard;
     private final int numberOfPlayers;
     private final String[] playersId;
     private Player currentPlayer;
@@ -98,15 +98,6 @@ public class Game {
     }
 
     /**
-     * Returns the current state of the game-board.
-     *
-     * @return a 2D array representing the game-board
-     */
-    public Field[][] getGameBoard() {
-        return gameBoard;
-    }
-
-    /**
      *  Given a pair of coordinates, returns a cell from the gameBoard.
      * @param rowPosition of the game-board
      * @param colPosition of the game-board
@@ -142,18 +133,6 @@ public class Game {
         }
     }
 
-
-
-    /**
-     * Sets the game board to a new state.
-     *
-     * @param gameBoard a 2D array representing the new state of the game board
-     */
-
-    public void setGameBoard(Field[][] gameBoard) {
-        //borrar no tiene usos
-        this.gameBoard = gameBoard;
-    }
 
     /**
      * Returns the current turn object, managing turn-specific state.
